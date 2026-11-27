@@ -81,7 +81,7 @@ function summary(rows) {          // rows = byCh của tháng (đã lọc team h
 }
 
 /* ---------- vẽ ---------- */
-function render() {
+let render = function () {
   const all = inMonth(D.byCh), mine = inSale(all);
   const vids = inMonth(D.rated), vmine = inSale(vids);
   const A = summary(all), T = summary(mine);
@@ -100,7 +100,7 @@ function render() {
   $('ket-qua-team').hidden = !S.sale;
   if (S.sale) {
     set('team-name', S.sale); set('t-active', fNum(T.active)); set('t-total', fNum(T.total)); set('t-videos', fNum(T.videos));
-    set('t-views', fNum(T.views)); set('t-hot', fNum(gMine.cao)); set('t-nochan', fNum(T.nochan));
+    set('t-views', fNum(T.views)); set('t-hot', fNum(gMine.cao)); set('t-nochan', fNum(T.nochan)); set('t-count', fNum(mine.length));
     const order = {bad: 0, '': 1, good: 2};
     const tb = $('team-table'); tb.replaceChildren();
     for (const r of [...mine].sort((a, b) => (order[a.tone] - order[b.tone]) || ((b.views || 0) - (a.views || 0)))) {
@@ -192,6 +192,34 @@ function render() {
     }
   }
 
+  // theo tuần
+  const wk = (d) => Math.min(4, Math.ceil(Number(d.slice(8, 10)) / 7));
+  const W = [1, 2, 3, 4].map((w) => ({w, v: vmine.filter((v) => wk(v.date) === w)}));
+  const wMax = Math.max(1, ...W.map((x) => sumv(x.v, 'views')));
+  const nowW = capY === yy && capM === mm ? wk(D.at) : 0;
+  const range = ['1–7', '8–14', '15–21', '22–' + daysTotal];
+  const wc = $('week-cards'); wc.replaceChildren();
+  for (const x of W) {
+    const views = sumv(x.v, 'views'), inter = sumv(x.v, 'inter'), op = x.v.filter((v) => v.oppo).length;
+    const c = el('div', 'tk-wk' + (x.w === nowW ? ' now' : ''));
+    const h3 = el('h3', '', 'Tuần ' + x.w + ' · ' + range[x.w - 1] + '/' + String(mm).padStart(2, '0') + ' ');
+    if (x.w === nowW) h3.append(el('span', '', '· đang chạy'));
+    else if (nowW && x.w > nowW) h3.append(el('span', '', '· chưa tới'));
+    const bar = el('div', 'tk-wbar'); const f = el('div'); f.style.width = (views / wMax * 100) + '%'; bar.append(f);
+    c.append(h3, el('span', 'tk-big', fNum(views)), el('small', '', 'view'), bar,
+      el('small', '', fNum(x.v.length) + ' video · ' + fNum(op) + ' video OPPO'), el('small', '', 'tương tác ' + fPct(views ? inter / views : null)));
+    wc.append(c);
+  }
+  const wtb = $('week-table'); wtb.replaceChildren();
+  const pgW = mine.filter((r) => r.state !== 'Chưa có kênh').map((r) => {
+    const own = vmine.filter((v) => v.handle === r.handle);
+    return {r, ws: [1, 2, 3, 4].map((w) => { const a = own.filter((v) => wk(v.date) === w); return {n: a.length, views: sumv(a, 'views')}; }), tot: sumv(own, 'views'), n: own.length};
+  }).sort((a, b) => b.tot - a.tot);
+  const wcell = (o) => { const s = el('span'); s.append(document.createTextNode(fNum(o.views))); s.append(el('small', '', o.n + ' video')); return s; };
+  for (const x of pgW) {
+    wtb.append(row([[x.r.name, '', 'PG'], [x.r.sale, '', 'Team Sale'], ...x.ws.map((o, i) => [wcell(o), 'n', 'Tuần ' + (i + 1)]), [wcell({views: x.tot, n: x.n}), 'n', 'Cả tháng']]));
+  }
+
   drawDaily(vmine, daysTotal);
 
   // cần xử lý
@@ -215,6 +243,7 @@ function render() {
   }
 }
 
+;
 function renderChannels(mine) {
   const q = S.q.trim().toLowerCase();
   const rows = mine.filter((r) => !q || (r.name + ' ' + r.handle).toLowerCase().includes(q));
@@ -267,7 +296,7 @@ function drawDaily(vmine, total) {
 /* ---------- điều khiển ---------- */
 function pickSale(s, scroll) {
   S.sale = s; try { localStorage.setItem('kvh_sale', s); } catch (e) {}
-  $('chon-sale').value = s; render();
+  $('chon-sale').value = s; if (s) TAB = 'tong'; render();
   if (scroll && s) $('ket-qua-team').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 function fillControls() {
@@ -302,5 +331,20 @@ for (const th of document.querySelectorAll('.tk-channels th[data-sort]')) th.que
   renderChannels(inSale(inMonth(D.byCh)));
 });
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => D && drawDaily(inSale(inMonth(D.rated)), new Date(Date.UTC(+S.month.slice(3), +S.month.slice(0, 2), 0)).getUTCDate()), 200); });
+/* thẻ (tab): mỗi lần chỉ hiện một phần trang */
+let TAB = (location.hash || '').slice(1);
+function showTab(t, push) {
+  const ok = ['tong', 'top', 'oppo', 'chat', 'ds'];
+  if (!ok.includes(t)) t = 'tong';
+  TAB = t;
+  for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== t || (s.id === 'ket-qua-team' && !S.sale);
+  for (const b of document.querySelectorAll('.tk-nav button')) b.classList.toggle('on', b.dataset.go === t);
+  if (push) { history.replaceState(null, '', '#' + t); $('the-trang').scrollIntoView({block: 'start'}); }
+  if (t === 'chat' && D) drawDaily(inSale(inMonth(D.rated)), new Date(Date.UTC(+S.month.slice(3), +S.month.slice(0, 2), 0)).getUTCDate());
+}
+for (const b of document.querySelectorAll('.tk-nav button')) b.addEventListener('click', () => showTab(b.dataset.go, true));
+const _render = render;
+render = function () { _render(); showTab(TAB, false); };
+showTab(TAB, false);
 load(false);
 })();
