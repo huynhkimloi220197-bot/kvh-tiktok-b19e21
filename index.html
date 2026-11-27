@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>TikTok PGs Khu vực Huế</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="tk">
+  <header class="tk-hero" id="tong-quan">
+    <span class="tk-tag"><i class="tk-dot"></i>OPPO · Khu vực Huế · Kênh TikTok của PG</span>
+    <h1>TikTok PGs Khu vực Huế</h1>
+    <p class="tk-sum">Tháng <b id="s-month">—</b>: <b id="s-active">—</b>/<b id="s-readable">—</b> kênh có đăng, <b id="s-videos">—</b> video, <b class="r" id="s-views">—</b> view, có <b class="r" id="s-hot">—</b> video trên 1.000 view.</p>
+    <p class="tk-meta">Số lấy lúc <b id="captured">—</b>, robot tự cập nhật mỗi sáng khoảng 6h. <span class="tk-warn" id="partial" hidden>Tháng đang chạy, chỉ để theo dõi, chưa dùng để chấm điểm.</span></p>
+    <div class="tk-ctl">
+      <label>Tháng<select id="chon-thang"></select></label>
+      <label>Team Sale<select id="chon-sale"></select></label>
+      <button type="button" class="tk-btn" id="nut-tai-lai">↻ Tải lại số mới nhất</button>
+      <span class="tk-ok" id="reload-msg" hidden>Đã tải lại số mới nhất.</span>
+    </div>
+  </header>
+
+  <section class="tk-card tk-teamview" id="ket-qua-team" hidden>
+    <h2>Kết quả team <span id="team-name">—</span></h2>
+    <p class="tk-sum2">Tháng này team có <b id="t-active">—</b>/<b id="t-total">—</b> kênh có đăng, <b id="t-videos">—</b> video, <b id="t-views">—</b> view, <b id="t-hot">—</b> video trên 1.000 view. Còn <b id="t-nochan">—</b> PG chưa có kênh.</p>
+    <div class="tk-scroll"><table><thead><tr><th>PG</th><th>Kênh</th><th class="n">Video</th><th class="n">View</th><th class="n">Tương tác</th><th class="n">🔥</th><th class="n">✅</th><th class="n">🧊</th><th>Đăng gần nhất</th><th>Tình hình</th></tr></thead><tbody id="team-table"></tbody></table></div>
+  </section>
+
+  <section class="tk-kpis" id="chi-so">
+    <div class="tk-kpi r"><small>View</small><span class="tk-big" id="k-views">—</span><small>Trung bình <span id="k-avg">—</span> view/video</small></div>
+    <div class="tk-kpi"><small>Video đã đăng</small><span class="tk-big" id="k-videos">—</span><small>Gồm cả bài ảnh</small></div>
+    <div class="tk-kpi c"><small>Tỷ lệ tương tác</small><span class="tk-big" id="k-er">—</span><small>(Tim + bình luận + chia sẻ) ÷ view</small></div>
+    <div class="tk-kpi"><small>Kênh có đăng</small><span class="tk-big"><span id="k-active">—</span>/<span id="k-total">—</span></span><small>Trên số kênh đọc được</small></div>
+  </section>
+
+  <section class="tk-two">
+    <div class="tk-card" id="theo-sale">
+      <h2>Xếp hạng team Sale</h2>
+      <p class="tk-note">Thanh dài = nhiều view. Bấm tên Sale để xem riêng team đó.</p>
+      <div class="tk-team" id="sale-bars"></div>
+    </div>
+    <div class="tk-card" id="top-pg">
+      <h2>Top 10 PG nhiều view</h2>
+      <p class="tk-note">Tổng view các video đăng trong tháng.</p>
+      <div class="tk-rank" id="pg-rank"></div>
+    </div>
+  </section>
+
+  <section class="tk-card tk-best" id="top-truyen-thong">
+    <h2>🏆 Top 10 PG làm tốt truyền thông TikTok</h2>
+    <p class="tk-note">Chỉ tính video về OPPO, xét PG có từ 3 video OPPO trong tháng. Điểm 100 gồm: đều tay 30 (đủ 15 video OPPO/tháng), lượt xem 40 (view trung bình mỗi video OPPO gấp đôi mức chung), tương tác 30 (tỷ lệ 8%).</p>
+    <div class="tk-srank" id="score-rank"></div>
+  </section>
+
+  <section class="tk-card tk-oppo" id="video-oppo">
+    <h2>Video về OPPO và chất lượng</h2>
+    <p class="tk-sum2">Tháng này có <b id="o-videos">—</b> video về OPPO, chiếm <b id="o-share">—</b> tổng số video. Mỗi video OPPO trung bình <b id="o-avg">—</b> view, video khác <b id="o-avg-other">—</b> view. Tỷ lệ tương tác video OPPO <b id="o-er">—</b>.</p>
+    <div class="tk-groups">
+      <div class="tk-g hot"><small>🔥 Video OPPO trên 1.000 view</small><span class="tk-big" id="o-cao">—</span></div>
+      <div class="tk-g mid"><small>✅ Video OPPO 300–1.000 view</small><span class="tk-big" id="o-giua">—</span></div>
+      <div class="tk-g"><small>🧊 Video OPPO dưới 300 view sau 2 ngày</small><span class="tk-big" id="o-thap">—</span></div>
+    </div>
+    <details open><summary>Bảng video về OPPO (xếp theo view)</summary><div class="tk-scroll"><table><thead><tr><th>Ngày</th><th>PG</th><th>Team Sale</th><th class="n">View</th><th class="n">Tim</th><th class="n">Bình luận</th><th class="n">Tương tác</th><th>Nhóm</th><th>Hashtag</th><th>Nhận xét</th><th>Video</th></tr></thead><tbody id="oppo-table"></tbody></table></div></details>
+    <p class="tk-note">Video về OPPO là video có hashtag chứa OPPO, FINDX, COLOROS, RENO hoặc KHAMPHA trong caption.</p>
+  </section>
+
+  <section class="tk-card" id="nhom-video">
+    <h2>Chất lượng tất cả video</h2>
+    <p class="tk-note">Xếp theo view từng video trong tháng. Video mới đăng chưa tới 2 ngày được để ở nhóm giữa, chờ thêm. Nhận xét viết theo luật cố định, không dùng AI.</p>
+    <div class="tk-groups">
+      <div class="tk-g hot"><small>🔥 Trên 1.000 view</small><span class="tk-big" id="g-cao">—</span><small>Video mẫu, nhân bản cho team</small></div>
+      <div class="tk-g mid"><small>✅ Từ 300 đến 1.000 view</small><span class="tk-big" id="g-giua">—</span><small>Đạt chuẩn, kèm video mới đăng</small></div>
+      <div class="tk-g"><small>🧊 Dưới 300 view sau 2 ngày</small><span class="tk-big" id="g-thap">—</span><small>Cần sửa 3 giây đầu</small></div>
+    </div>
+    <details><summary>🔥 Video trên 1.000 view</summary><div class="tk-scroll"><table><thead><tr><th>Ngày</th><th>PG</th><th class="n">View</th><th class="n">Tương tác</th><th>Nhận xét</th><th>Video</th></tr></thead><tbody id="list-cao"></tbody></table></div></details>
+    <details><summary>✅ Video từ 300 đến 1.000 view</summary><div class="tk-scroll"><table><thead><tr><th>Ngày</th><th>PG</th><th class="n">View</th><th class="n">Tương tác</th><th>Nhận xét</th><th>Video</th></tr></thead><tbody id="list-giua"></tbody></table></div></details>
+    <details><summary>🧊 Video dưới 300 view sau 2 ngày</summary><div class="tk-scroll"><table><thead><tr><th>Ngày</th><th>PG</th><th class="n">View</th><th class="n">Tương tác</th><th>Nhận xét</th><th>Video</th></tr></thead><tbody id="list-thap"></tbody></table></div></details>
+  </section>
+
+  <section class="tk-card" id="nhip-dang">
+    <h2>Nhịp đăng mỗi ngày</h2>
+    <p class="tk-note">Số video đăng mỗi ngày trong tháng. Cột đỏ là ngày đăng nhiều. Rê chuột hoặc chạm vào cột để xem số.</p>
+    <div class="tk-fig" id="daily-chart"></div>
+  </section>
+
+  <section class="tk-card" id="can-xu-ly">
+    <h2>Cần xử lý</h2>
+    <div class="tk-todo">
+      <div><h3>Không đăng trong tháng: <span id="n-silent">—</span> kênh</h3><ul class="tk-chips" id="list-silent"></ul></div>
+      <div><h3>TikTok báo không tìm thấy: <span id="n-missing">—</span> kênh</h3><ul class="tk-chips" id="list-missing"></ul></div>
+      <div><h3>PG đang làm chưa có kênh: <span id="n-nochannel">—</span> bạn</h3><ul class="tk-chips" id="list-nochannel"></ul></div>
+    </div>
+    <p class="tk-note">PG đổi kênh hoặc mới có kênh: báo anh Lợi để cập nhật vào danh sách, sáng hôm sau robot tự đọc kênh mới.</p>
+  </section>
+
+  <details id="theo-kenh">
+    <summary>Chi tiết từng kênh</summary>
+    <div class="tk-ctl" style="padding:0 14px 12px"><label>Tìm kênh<input id="tim-kenh" type="search" placeholder="Tên PG hoặc @kênh"></label></div>
+    <div class="tk-scroll"><table class="tk-channels"><thead><tr>
+      <th data-sort="name"><button type="button">PG</button></th><th data-sort="handle"><button type="button">Kênh</button></th><th data-sort="sale"><button type="button">Team Sale</button></th><th data-sort="state"><button type="button">Trạng thái</button></th>
+      <th class="n" data-sort="videos"><button type="button">Video</button></th><th class="n" data-sort="views" aria-sort="descending"><button type="button">View</button></th><th class="n" data-sort="likes"><button type="button">Tim</button></th><th class="n" data-sort="comments"><button type="button">Bình luận</button></th><th class="n" data-sort="shares"><button type="button">Chia sẻ</button></th><th class="n" data-sort="er"><button type="button">Tương tác</button></th><th class="n" data-sort="followers"><button type="button">Follower</button></th><th data-sort="last_post"><button type="button">Đăng gần nhất</button></th><th>Ghi chú</th>
+    </tr></thead><tbody id="channels-table"></tbody></table></div>
+  </details>
+
+  <details id="video">
+    <summary>Tất cả video trong tháng</summary>
+    <div class="tk-scroll"><table><thead><tr><th>Ngày</th><th>PG</th><th>Loại</th><th class="n">View</th><th class="n">Tim</th><th class="n">Bình luận</th><th class="n">Chia sẻ</th><th class="n">Lưu</th><th>Video</th></tr></thead><tbody id="videos-table"></tbody></table></div>
+  </details>
+
+  <details id="cach-doc-so">
+    <summary>Cách đọc số và độ tin cậy</summary>
+    <ul class="tk-how">
+      <li>Nguồn: trang kênh TikTok công khai của từng PG, đọc bằng công cụ mã nguồn mở yt-dlp, không đăng nhập. Chỉ tính PG đang làm theo danh sách PG và danh sách nhân sự mới nhất (bỏ PG đã nghỉ, thai sản, OFF).</li>
+      <li>View, tim, bình luận, chia sẻ là tổng đến lúc lấy số của video đăng trong tháng, không phải phần tăng thêm trong tháng. Video đã xóa hoặc đã ẩn không được tính. View từ 10.000 trở lên có thể đã được TikTok làm tròn.</li>
+      <li>Số tự cập nhật mỗi sáng khoảng 6h khi máy chạy robot đang bật.</li>
+      <li id="do-tin-cay">—</li>
+    </ul>
+  </details>
+</div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
