@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
 <title>TikTok PGs Khu vực Huế</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="tk">
@@ -27,6 +27,7 @@
     <button type="button" data-go="tong" class="on">Tổng quan</button>
     <button type="button" data-go="top">Top PG</button>
     <button type="button" data-go="oppo">Video OPPO</button>
+    <button type="button" data-go="nd">Nội dung kênh</button>
     <button type="button" data-go="chat">Chất lượng</button>
     <button type="button" data-go="ds">Danh sách</button>
   </nav>
@@ -83,6 +84,17 @@
     <p class="tk-note">Video về OPPO là video có hashtag chứa OPPO, FINDX, COLOROS, RENO hoặc KHAMPHA trong caption.</p>
   </section>
 
+  <section class="tk-card tk-nd" id="noi-dung-kenh" data-tab="nd">
+    <h2>Nội dung kênh: giữ hay xây lại</h2>
+    <p class="tk-sum2"><span id="nd-scope">—</span>: <b id="nd-total">—</b> kênh, <b class="g" id="nd-giu">—</b> giữ kênh, <b class="y" id="nd-don">—</b> giữ nhưng dọn nội dung, <b class="r" id="nd-lon">—</b> nội dung lộn xộn, <b id="nd-chua">—</b> chưa đánh giá.</p>
+    <p class="tk-note">Chọn Team Sale ở trên để xem từng kênh của team. Tính trên video đăng từ <span id="nd-tu">—</span> đến <span id="nd-den">—</span>, robot tự tính lại mỗi sáng. Tỉ lệ OPPO tính trên video có chữ hoặc hashtag: từ 70% thì giữ kênh, từ 40% đến 69% giữ nhưng dọn nội dung, dưới 40% là lộn xộn. Kênh lộn xộn có từ 1.000 follower nên giữ và chuyển hẳn sang OPPO, dưới 1.000 thì xây kênh mới. Ngưỡng đã duyệt ngày 28/11/2026.</p>
+    <div class="tk-ndleg"><span><i class="k-giu"></i>Giữ kênh</span><span><i class="k-don"></i>Giữ, dọn nội dung</span><span><i class="k-lon"></i>Nội dung lộn xộn</span><span><i class="k-chua"></i>Chưa đánh giá</span></div>
+    <div class="tk-ndsales" id="nd-sales"></div>
+    <div class="tk-ndleg"><span><i class="k-oppo"></i>Nội dung OPPO</span><span><i class="k-canhan"></i>Cá nhân, trend</span><span><i class="k-trong"></i>Không có chữ</span><span><i class="k-cuahang"></i>Cửa hàng chung</span><span><i class="k-doithu"></i>Hãng khác</span></div>
+    <div class="tk-ndlist" id="nd-list"></div>
+    <p class="tk-note">Chỉ đọc chữ và hashtag của video, chưa xem hình và lời nói. Follower là số đọc ngày 05/11/2026; kênh thêm sau ngày đó chưa có số follower.</p>
+  </section>
+
   <section class="tk-card" id="nhom-video" data-tab="chat">
     <h2>Chất lượng tất cả video</h2>
     <p class="tk-note">Xếp theo view từng video trong tháng. Video mới đăng chưa tới 2 ngày được để ở nhóm giữa, chờ thêm. Nhận xét viết theo luật cố định, không dùng AI.</p>
@@ -136,6 +148,6 @@
     </ul>
   </details>
 </div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

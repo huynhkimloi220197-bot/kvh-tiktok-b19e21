@@ -334,7 +334,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 /* thẻ (tab): mỗi lần chỉ hiện một phần trang */
 let TAB = (location.hash || '').slice(1);
 function showTab(t, push) {
-  const ok = ['tong', 'top', 'oppo', 'chat', 'ds'];
+  const ok = ['tong', 'top', 'oppo', 'nd', 'chat', 'ds'];
   if (!ok.includes(t)) t = 'tong';
   TAB = t;
   for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== t || (s.id === 'ket-qua-team' && !S.sale);
@@ -343,8 +343,64 @@ function showTab(t, push) {
   if (t === 'chat' && D) drawDaily(inSale(inMonth(D.rated)), new Date(Date.UTC(+S.month.slice(3), +S.month.slice(0, 2), 0)).getUTCDate());
 }
 for (const b of document.querySelectorAll('.tk-nav button')) b.addEventListener('click', () => showTab(b.dataset.go, true));
+/* Nội dung kênh: giữ, dọn nội dung, lộn xộn hay chưa đánh giá, theo team Sale */
+let NDD = null;
+const ND = [['giu', 'Giữ kênh'], ['don', 'Giữ, dọn nội dung'], ['lon', 'Nội dung lộn xộn'], ['chua', 'Chưa đánh giá']];
+const ND_ORDER = {lon: 0, don: 1, chua: 2, giu: 3};
+const ND_PILL = {giu: 'ok', don: 'warn', lon: 'bad', chua: 'mute'};
+const ND_MIX = [['oppo', 'Nội dung OPPO'], ['canhan', 'Cá nhân, trend'], ['trong', 'Không có chữ'], ['cuahang', 'Cửa hàng chung'], ['doithu', 'Hãng khác']];
+const ndCount = (rows) => { const g = {total: rows.length, giu: 0, don: 0, lon: 0, chua: 0}; for (const r of rows) g[r.group] += 1; return g; };
+function renderND() {
+  const list = $('nd-list'), sales = $('nd-sales');
+  if (!list || !sales) return;
+  list.replaceChildren(); sales.replaceChildren();
+  if (!NDD) { list.append(el('p', 'tk-note', 'Chưa tải được dữ liệu nội dung kênh, thử bấm tải lại.')); return; }
+  const all = NDD.kenh, mine = S.sale ? all.filter((r) => r.sale === S.sale) : all;
+  const c = ndCount(mine);
+  set('nd-scope', S.sale ? 'Team ' + S.sale : 'Cả khu vực');
+  for (const k of ['total', 'giu', 'don', 'lon', 'chua']) set('nd-' + k, fNum(c[k]));
+  set('nd-tu', fDate(NDD.tu)); set('nd-den', fDate(NDD.den));
+  if (!S.sale) {
+    const by = new Map();
+    for (const r of all) { const a = by.get(r.sale) || []; a.push(r); by.set(r.sale, a); }
+    const rows = [...by.entries()].map(([s, a]) => ({sale: s, ...ndCount(a)})).sort((a, b) => b.total - a.total);
+    const max = Math.max(1, ...rows.map((r) => r.total));
+    for (const r of rows) {
+      const line = el('div', 'tk-ndsale');
+      const b = el('button', 'tk-pick', r.sale); b.type = 'button'; b.onclick = () => pickSale(r.sale, false);
+      const wrap = el('div'); const bar = el('div', 'tk-ndbar'); bar.style.width = (r.total / max * 100) + '%';
+      for (const [k, lab] of ND) if (r[k]) { const s = el('span', 'k-' + k, String(r[k])); s.style.flexGrow = r[k]; s.setAttribute('aria-label', lab + ': ' + r[k]); bar.append(s); }
+      wrap.append(bar);
+      line.append(b, wrap, el('span', 'tk-tval', r.total + ' kênh')); sales.append(line);
+    }
+  }
+  const rows = [...mine].sort((a, b) => ND_ORDER[a.group] - ND_ORDER[b.group] || (a.oppo_share ?? 2) - (b.oppo_share ?? 2));
+  for (const r of rows) {
+    const line = el('div', 'tk-ndrow');
+    const pn = el('div', 'tk-pn'); pn.append(el('b', '', r.name));
+    const sub = el('span'); sub.append(link('https://www.tiktok.com/' + r.handle, r.handle), document.createTextNode(' · ' + r.sale + (r.followers ? ' · ' + fNum(r.followers) + ' follower' : '')));
+    pn.append(sub);
+    const mid = el('div');
+    if (r.videos) {
+      const mix = el('div', 'tk-ndmix'); mix.setAttribute('role', 'img');
+      mix.setAttribute('aria-label', ND_MIX.filter(([k]) => r[k]).map(([k, lab]) => lab + ' ' + r[k]).join(', '));
+      for (const [k] of ND_MIX) if (r[k]) { const sp = el('span', 'k-' + k); sp.style.flexGrow = r[k]; mix.append(sp); }
+      mid.append(mix, el('div', 'tk-ndcap', r.oppo + '/' + r.captioned + ' video có chữ là OPPO' + (r.oppo_share !== null ? ' (' + Math.round(r.oppo_share * 100) + '%)' : '')
+        + (r.canhan ? ', ' + r.canhan + ' cá nhân, trend' : '') + (r.trong ? ', ' + r.trong + ' không có chữ' : '')));
+    } else mid.append(el('div', 'tk-ndcap', r.read_error ? 'Robot chưa đọc được kênh này' : 'Chưa có video trong khoảng này'));
+    const go = el('div', 'tk-ndgo'); go.append(el('span', 'tk-pill ' + ND_PILL[r.group], r.decision), el('span', '', r.proposal));
+    line.append(pn, mid, go); list.append(line);
+  }
+  if (!rows.length) list.append(el('p', 'tk-note', 'Team này chưa có kênh trong phần đánh giá nội dung.'));
+}
+async function loadND() {
+  NDD = await fetch('data/noi_dung.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).catch(() => null);
+  renderND();
+}
+$('nut-tai-lai').addEventListener('click', () => loadND());
 const _render = render;
-render = function () { _render(); showTab(TAB, false); };
+render = function () { _render(); renderND(); showTab(TAB, false); };
+loadND();
 showTab(TAB, false);
 load(false);
 })();
