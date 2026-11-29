@@ -334,7 +334,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 /* thẻ (tab): mỗi lần chỉ hiện một phần trang */
 let TAB = (location.hash || '').slice(1);
 function showTab(t, push) {
-  const ok = ['tong', 'top', 'oppo', 'nd', 'chat', 'ds'];
+  const ok = ['tong', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
   if (!ok.includes(t)) t = 'tong';
   TAB = t;
   for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== t || (s.id === 'ket-qua-team' && !S.sale);
@@ -401,6 +401,78 @@ $('nut-tai-lai').addEventListener('click', () => loadND());
 const _render = render;
 render = function () { _render(); renderND(); showTab(TAB, false); };
 loadND();
+/* Đề xuất xây dựng kênh: theo team Sale, đề xuất + gợi ý nội dung + tiến độ tháng */
+let DXD = null;
+const DX = [['doi', 'Thay đổi kênh', 'bad'], ['giu', 'Giữ kênh, dọn nội dung', 'warn'], ['duytri', 'Duy trì, đẩy mạnh', 'cy'], ['tot', 'Đang làm tốt', 'ok'], ['chua', 'Chưa có kênh / chưa đánh giá', 'mute']];
+const DX_ST = {dat: ['Đạt', 'ok'], dung: ['Đúng nhịp', 'cy'], cham: ['Chậm nhịp', 'bad'], chua: ['Chưa làm', 'mute']};
+function renderDX() {
+  const list = $('dx-list'), sales = $('dx-sales');
+  if (!list || !sales) return;
+  list.replaceChildren(); sales.replaceChildren();
+  if (!DXD) { list.append(el('p', 'tk-note', 'Chưa tải được dữ liệu đề xuất, thử bấm tải lại.')); return; }
+  const all = DXD.pg, mine = S.sale ? all.filter((r) => r.sale === S.sale) : all;
+  const cnt = (rows) => { const c = {total: rows.length, s_dat: 0, s_dung: 0, s_cham: 0, s_chua: 0}; for (const [k] of DX) c[k] = 0; for (const r of rows) { c[r.group] += 1; c['s_' + r.progress.status] += 1; } return c; };
+  const c = cnt(mine);
+  set('dx-scope', S.sale ? 'Team ' + S.sale : 'Cả khu vực');
+  for (const k of ['total', 'doi', 'giu', 'duytri', 'tot', 'chua']) set('dx-' + k, fNum(c[k]));
+  for (const k of ['dat', 'dung', 'cham']) set('dx-' + k, fNum(c['s_' + k]));
+  set('dx-chuaxong', fNum(c.s_chua));
+  set('dx-thang', DXD.thang); set('dx-thang2', DXD.thang); set('dx-ngay', DXD.ngay_trong_thang + '/' + DXD.so_ngay); set('dx-can', String(DXD.can));
+  set('dx-moc', fDate(DXD.moc_ngay)); set('dx-fngay', fDate(DXD.follow_ngay));
+  const mua = $('dx-mua'); mua.replaceChildren(); for (const t of DXD.mua) mua.append(el('li', '', t));
+  if (!S.sale) {
+    const by = new Map();
+    for (const r of all) { const a = by.get(r.sale) || []; a.push(r); by.set(r.sale, a); }
+    const head = el('div', 'tk-dxs head'); head.append(el('span', '', 'Team Sale'), ...DX.map(([k, lab, cl]) => el('span', 'tk-pill ' + cl, lab.split(',')[0].split(' /')[0])), el('span', '', 'Tiến độ tháng'));
+    sales.append(head);
+    for (const [s, a] of [...by.entries()].sort((x, y) => y[1].length - x[1].length)) {
+      const k = cnt(a), line = el('div', 'tk-dxs');
+      const b = el('button', 'tk-pick', s + ' (' + a.length + ')'); b.type = 'button'; b.onclick = () => pickSale(s, false);
+      line.append(b, ...DX.map(([g]) => el('span', k[g] ? 'n' : 'n z', String(k[g]))), el('span', 'tk-dxp', k.s_dat + ' đạt · ' + k.s_dung + ' đúng nhịp · ' + k.s_cham + ' chậm'));
+      sales.append(line);
+    }
+  }
+  for (const [g, lab, cl] of DX) {
+    const rows = mine.filter((r) => r.group === g);
+    if (!rows.length) continue;
+    const box = el('details', 'tk-dxg'); if (g !== 'tot') box.open = !!S.sale || g === 'doi';
+    const sm = el('summary'); sm.append(el('span', 'tk-pill ' + cl, lab), document.createTextNode(' ' + rows.length + ' PG'));
+    box.append(sm);
+    rows.sort((a, b) => ({cham: 0, chua: 1, dung: 2, dat: 3}[a.progress.status] - {cham: 0, chua: 1, dung: 2, dat: 3}[b.progress.status]) || a.name.localeCompare(b.name, 'vi'));
+    for (const r of rows) {
+      const card = el('div', 'tk-dxc');
+      const top = el('div', 'tk-dxt');
+      const pn = el('div', 'tk-pn'); pn.append(el('b', '', r.name));
+      const sub = el('span');
+      if (r.main) sub.append(link('https://www.tiktok.com/' + r.main, r.main));
+      const mk = r.kenh.find((k) => k.handle === r.main);
+      sub.append(document.createTextNode((r.main ? ' · ' : '') + r.sale + (mk && mk.f !== null && mk.f !== undefined ? ' · ' + fNum(mk.f) + ' follow' : '')));
+      pn.append(sub);
+      const p = r.progress, st = DX_ST[p.status];
+      const pr = el('div', 'tk-dxpr');
+      const tr = el('div', 'tk-track'); const bar = el('div', 'tk-bar'); bar.style.width = Math.min(100, (p.o_thang || 0) / 8 * 100) + '%'; tr.append(bar);
+      pr.append(el('span', 'tk-pill ' + st[1], st[0]), tr, el('small', '', p.text));
+      top.append(pn, pr); card.append(top);
+      card.append(el('p', 'tk-dxr', r.reason));
+      if (mk && mk.n) card.append(el('p', 'tk-note', 'Từ ' + fDay(DXD.tu) + ': ' + mk.o + ' video OPPO, ' + mk.canhan + ' video cá nhân / khác' + (mk.trong ? ', ' + mk.trong + ' video không có chữ' : '')));
+      if (r.actions.length) { const ul = el('ul', 'tk-dxa'); for (const a of r.actions) ul.append(el('li', '', a)); card.append(ul); }
+      const id = el('details', 'tk-dxi'); id.append(el('summary', '', 'Gợi ý nội dung')); const ul2 = el('ul'); for (const t of r.ideas) ul2.append(el('li', '', t)); id.append(ul2); card.append(id);
+      if (p.group_moc !== r.group) card.append(el('p', 'tk-note', 'Ngày ' + fDate(DXD.moc_ngay) + ' xếp nhóm: ' + p.label_moc));
+      if (p.kenh_moi && p.kenh_moi.length) card.append(el('p', 'tk-ok', 'Đã có kênh mới: ' + p.kenh_moi.join(', ')));
+      box.append(card);
+    }
+    list.append(box);
+  }
+  if (!mine.length) list.append(el('p', 'tk-note', 'Team này chưa có PG trong phần đề xuất.'));
+}
+async function loadDX() {
+  DXD = await fetch('data/de_xuat.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).catch(() => null);
+  renderDX();
+}
+$('nut-tai-lai').addEventListener('click', () => loadDX());
+const _render2 = render;
+render = function () { _render2(); renderDX(); showTab(TAB, false); };
+loadDX();
 showTab(TAB, false);
 load(false);
 })();

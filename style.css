@@ -179,3 +179,28 @@ html,body{margin:0;background:#000}
   .tk table td:empty{display:none}
   .tk-chips li{font-size:12px}
 }
+
+/* Đề xuất xây dựng kênh */
+.tk-nav button.tk-dxbtn{background:var(--red);color:#fff;font-weight:800}
+.tk-nav button.tk-dxbtn.on{box-shadow:0 0 0 2px var(--cyan)}
+.tk-pill.cy{background:rgba(37,244,238,.10);color:#9ff8f5}.tk-pill.mute{background:#2a2a2a;color:var(--mute)}
+.tk-sum2 b.y{color:var(--gold)}.tk-sum2 b.g{color:var(--cyan)}.tk-sum2 b.r{color:var(--red)}
+.tk-dxsales{display:flex;flex-direction:column;gap:4px}
+.tk-dxs{display:grid;grid-template-columns:minmax(9rem,1.6fr) repeat(5,minmax(2.6rem,.6fr)) minmax(9rem,1.4fr);gap:6px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--card2);font-size:14px}
+.tk-dxs.head{background:none;font-size:11px;color:var(--mute)}.tk-dxs.head .tk-pill{font-size:10px;padding:1px 5px;text-align:center}
+.tk-dxs .n{text-align:center;font-weight:800}.tk-dxs .n.z{color:#555;font-weight:400}
+.tk-dxp{font-size:12px;color:var(--mute)}
+.tk-dxmua ul,.tk-dxi ul,.tk-dxa{margin:6px 0 4px;padding-left:20px;font-size:14px;line-height:1.5}
+.tk-dxmua{padding:2px 12px}.tk-dxmua summary,.tk-dxg>summary,.tk-dxi summary{cursor:pointer;padding:8px 0;font-weight:700}
+.tk-dxlist{display:flex;flex-direction:column;gap:10px}
+.tk-dxg{padding:4px 12px 10px}
+.tk-dxc{background:#121212;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.tk-dxt{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,18rem);gap:12px;align-items:center}
+.tk-dxpr{display:flex;flex-direction:column;gap:4px}.tk-dxpr .tk-pill{align-self:flex-start}.tk-dxpr small{font-size:12px;color:var(--mute)}
+.tk-dxr{margin:0;font-size:14px}
+.tk-dxi{background:none!important}.tk-dxi summary{font-size:13px;color:var(--cyan);padding:2px 0}
+.tk-dxhelp{padding:4px 14px 12px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:6px}.tk-dxhelp p{margin:0}
+@media(max-width:600px){
+ .tk-dxs{grid-template-columns:1fr repeat(5,2.1rem);font-size:13px}.tk-dxs .tk-dxp,.tk-dxs.head span:last-child{display:none}
+ .tk-dxt{grid-template-columns:1fr}
+}

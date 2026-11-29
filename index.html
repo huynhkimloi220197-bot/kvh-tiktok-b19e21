@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
 <title>TikTok PGs Khu vực Huế</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div class="tk">
@@ -25,6 +25,7 @@
 
   <nav class="tk-nav" id="the-trang" aria-label="Các phần của trang">
     <button type="button" data-go="tong" class="on">Tổng quan</button>
+    <button type="button" data-go="dx" class="tk-dxbtn">Đề xuất xây kênh</button>
     <button type="button" data-go="top">Top PG</button>
     <button type="button" data-go="oppo">Video OPPO</button>
     <button type="button" data-go="nd">Nội dung kênh</button>
@@ -95,6 +96,22 @@
     <p class="tk-note">Chỉ đọc chữ và hashtag của video, chưa xem hình và lời nói. Follower là số đọc ngày 05/11/2026; kênh thêm sau ngày đó chưa có số follower.</p>
   </section>
 
+  <section class="tk-card tk-dx" id="de-xuat-kenh" data-tab="dx">
+    <h2>Đề xuất xây dựng kênh · tháng <span id="dx-thang">—</span> và năm 2027</h2>
+    <p class="tk-sum2"><span id="dx-scope">—</span>: <b id="dx-total">—</b> PG · <b class="r" id="dx-doi">—</b> thay đổi kênh · <b class="y" id="dx-giu">—</b> giữ kênh, dọn nội dung · <b id="dx-duytri">—</b> duy trì, đẩy mạnh · <b class="g" id="dx-tot">—</b> đang làm tốt · <b id="dx-chua">—</b> chưa có kênh / chưa đánh giá</p>
+    <p class="tk-sum2">Tiến độ tháng <span id="dx-thang2">—</span>: <b class="g" id="dx-dat">—</b> đạt 8 video OPPO · <b id="dx-dung">—</b> đúng nhịp · <b class="r" id="dx-cham">—</b> chậm nhịp · <b id="dx-chuaxong">—</b> chưa có kênh / chưa khai báo kênh mới. Hôm nay là ngày <span id="dx-ngay">—</span>, cần <b id="dx-can">—</b> video OPPO tới hôm nay để kịp 8 video trong tháng.</p>
+    <div class="tk-dxsales" id="dx-sales"></div>
+    <details class="tk-dxmua"><summary>Gợi ý nội dung chung cho tháng 12 và Tết 2027</summary><ul id="dx-mua"></ul></details>
+    <div class="tk-dxlist" id="dx-list"></div>
+    <details><summary>Cách xếp nhóm và đo tiến độ</summary><div class="tk-dxhelp">
+      <p><b>Thay đổi kênh:</b> dưới 50% video có chữ là OPPO và dưới 2.000 follow thì lập kênh mới chỉ đăng OPPO. PG đã có kênh OPPO mà vẫn đăng bán hàng ở kênh cá nhân thì dồn về kênh OPPO.</p>
+      <p><b>Giữ kênh, dọn nội dung:</b> 50% đến 69% video là OPPO; hoặc dưới 50% nhưng đã từ 2.000 follow (giữ vì mốc 1 của HO cần 2.000 follow, lập kênh mới sẽ về 0).</p>
+      <p><b>Duy trì, đẩy mạnh:</b> từ 70% video là OPPO nhưng chưa đủ 8 video OPPO trong 30 ngày hoặc chưa tới 1.000 follow. <b>Đang làm tốt:</b> từ 70% OPPO, từ 8 video OPPO trong 30 ngày và từ 1.000 follow.</p>
+      <p><b>Tiến độ:</b> robot đếm video OPPO trong tháng mỗi sáng, so với nhịp 8 video / tháng (mốc 1 HO). PG được đề xuất lập kênh mới thì đo trên kênh mới, khi PG đã gửi link. Mốc so sánh là ngày <span id="dx-moc">—</span>.</p>
+      <p>Video OPPO là video có chữ hoặc hashtag nhắc OPPO, Reno, Find, Color OS, dòng A. Robot chỉ đọc chữ, chưa xem hình và lời nói. Follow đọc ngày <span id="dx-fngay">—</span> cho một phần kênh, kênh còn lại là số ngày 05/11/2026.</p>
+    </div></details>
+  </section>
+
   <section class="tk-card" id="nhom-video" data-tab="chat">
     <h2>Chất lượng tất cả video</h2>
     <p class="tk-note">Xếp theo view từng video trong tháng. Video mới đăng chưa tới 2 ngày được để ở nhóm giữa, chờ thêm. Nhận xét viết theo luật cố định, không dùng AI.</p>
@@ -148,6 +165,6 @@
     </ul>
   </details>
 </div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
