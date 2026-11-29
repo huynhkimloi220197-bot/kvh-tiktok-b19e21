@@ -405,6 +405,65 @@ loadND();
 let DXD = null;
 const DX = [['doi', 'Thay đổi kênh', 'bad'], ['giu', 'Giữ kênh, dọn nội dung', 'warn'], ['duytri', 'Duy trì, đẩy mạnh', 'cy'], ['tot', 'Đang làm tốt', 'ok'], ['chua', 'Chưa có kênh / chưa đánh giá', 'mute']];
 const DX_ST = {dat: ['Đạt', 'ok'], dung: ['Đúng nhịp', 'cy'], cham: ['Chậm nhịp', 'bad'], chua: ['Chưa làm', 'mute']};
+/* bảng chi tiết từng Sale: mỗi kênh 1 dòng, tải được Excel (CSV) */
+const DX_ORD = {doi: 0, giu: 1, duytri: 2, tot: 3, chua: 4};
+const DX_CL = {doi: 'bad', giu: 'warn', duytri: 'cy', tot: 'ok', chua: 'mute'};
+const pc = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+function dxRows(pgs) {
+  const out = [];
+  for (const r of [...pgs].sort((a, b) => DX_ORD[a.group] - DX_ORD[b.group] || a.name.localeCompare(b.name, 'vi'))) {
+    const ks = r.kenh.length ? [...r.kenh].sort((a, b) => (b.handle === r.main) - (a.handle === r.main)) : [null];
+    for (const k of ks) {
+      const phu = k && k.handle !== r.main;
+      out.push({r, k, name: r.name, sale: r.sale, handle: k ? k.handle : '', f: k ? k.f : null,
+        n: k ? k.n : null, o: k ? k.o : null, ca: k ? k.canhan : null, tr: k ? k.trong : null,
+        po: k ? pc(k.o, k.cap) : '—', pca: k ? pc(k.canhan, k.cap) : '—', ot: k ? k.o_thang : null,
+        de: phu ? (r.short.startsWith('Dồn') ? 'Dừng đăng, dồn về ' + r.main : 'Kênh phụ') : r.short,
+        g: phu ? 'mute' : DX_CL[r.group], tt: phu ? '' : r.progress.text});
+    }
+  }
+  return out;
+}
+const DX_COLS = [['PG', 'name'], ['Kênh TikTok', 'handle'], ['Follow', 'f'], ['Video từ ' , 'n'], ['Video OPPO', 'o'], ['Video cá nhân, khác', 'ca'], ['Không có chữ', 'tr'], ['% OPPO', 'po'], ['% cá nhân', 'pca'], ['Video OPPO tháng này', 'ot'], ['Đề xuất', 'de'], ['Tiến độ', 'tt']];
+function dxTable(pgs) {
+  const wrap = el('div', 'tk-scroll tk-dxtab'), t = el('table'), th = el('thead'), tr = el('tr');
+  for (const [lab] of DX_COLS) tr.append(el('th', '', lab === 'Video từ ' ? 'Video từ ' + fDay(DXD.tu) : lab));
+  th.append(tr); t.append(th);
+  const tb = el('tbody');
+  for (const x of dxRows(pgs)) {
+    const de = el('span', 'tk-pill ' + x.g, x.de);
+    const h = x.handle ? link('https://www.tiktok.com/' + x.handle, x.handle) : el('span', 'tk-note', 'Chưa có kênh');
+    tb.append(row([[x.name, 'nm', 'PG'], [h, '', 'Kênh'], [fNum(x.f), 'n', 'Follow'], [fNum(x.n), 'n', 'Video từ ' + fDay(DXD.tu)], [fNum(x.o), 'n', 'Video OPPO'],
+      [fNum(x.ca), 'n', 'Cá nhân, khác'], [fNum(x.tr), 'n', 'Không có chữ'], [x.po, 'n b', '% OPPO'], [x.pca, 'n', '% cá nhân'], [fNum(x.ot), 'n', 'OPPO tháng này'], [de, '', 'Đề xuất'], [x.tt, 'sm', 'Tiến độ']]));
+  }
+  t.append(tb); wrap.append(t); return wrap;
+}
+function dxCsv(pgs, ten) {
+  const q = (v) => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
+  const lines = [['Sale', ...DX_COLS.map(([l]) => l === 'Video từ ' ? 'Video từ ' + fDay(DXD.tu) : l), 'Lý do', 'Việc cần làm'].map(q).join(',')];
+  for (const x of dxRows(pgs)) lines.push([x.sale, ...DX_COLS.map(([, k]) => x[k]), x.handle === x.r.main || !x.handle ? x.r.reason : '', x.handle === x.r.main || !x.handle ? x.r.actions.join('; ') : ''].map(q).join(','));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], {type: 'text/csv;charset=utf-8'}));
+  a.download = 'De_xuat_xay_kenh_' + ten.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/\s+/g, '_') + '_' + DXD.den.split('-').reverse().join('') + '.csv';
+  document.body.append(a); a.click(); a.remove();
+}
+function renderDXBang(mine) {
+  const box = $('dx-bang'); box.replaceChildren();
+  const by = new Map();
+  for (const r of mine) { const a = by.get(r.sale) || []; a.push(r); by.set(r.sale, a); }
+  const head = el('div', 'tk-dxbh'); head.append(el('h3', '', 'Bảng chi tiết từng Sale'));
+  const all = el('button', 'tk-btn tk-sm', '⬇ Tải Excel ' + (S.sale ? 'team này' : 'cả khu vực')); all.type = 'button';
+  all.onclick = () => dxCsv(mine, S.sale || 'KV_Hue'); head.append(all); box.append(head);
+  box.append(el('p', 'tk-note', '% OPPO và % cá nhân tính trên video có chữ. Mỗi kênh một dòng; PG có 2 kênh thì kênh phụ ghi ở dòng dưới.'));
+  for (const [s, a] of [...by.entries()].sort((x, y) => y[1].length - x[1].length)) {
+    const d = el('details', 'tk-dxsale'); d.open = !!S.sale;
+    const sm = el('summary'); const c = {}; for (const r of a) c[r.short] = (c[r.short] || 0) + 1;
+    sm.append(el('b', '', 'Team ' + s), document.createTextNode(' · ' + a.length + ' PG · ' + Object.entries(c).map(([k, v]) => v + ' ' + k[0].toLowerCase() + k.slice(1)).join(' · ')));
+    d.append(sm);
+    const b = el('button', 'tk-btn tk-sm tk-ghost', '⬇ Tải Excel team ' + s); b.type = 'button'; b.onclick = () => dxCsv(a, s);
+    d.append(dxTable(a), b); box.append(d);
+  }
+}
 function renderDX() {
   const list = $('dx-list'), sales = $('dx-sales');
   if (!list || !sales) return;
@@ -419,6 +478,7 @@ function renderDX() {
   set('dx-chuaxong', fNum(c.s_chua));
   set('dx-thang', DXD.thang); set('dx-thang2', DXD.thang); set('dx-ngay', DXD.ngay_trong_thang + '/' + DXD.so_ngay); set('dx-can', String(DXD.can));
   set('dx-moc', fDate(DXD.moc_ngay)); set('dx-fngay', fDate(DXD.follow_ngay));
+  renderDXBang(mine);
   const mua = $('dx-mua'); mua.replaceChildren(); for (const t of DXD.mua) mua.append(el('li', '', t));
   if (!S.sale) {
     const by = new Map();
