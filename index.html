@@ -27,6 +27,7 @@
   <nav class="tk-nav" id="the-trang" aria-label="Các phần của trang">
     <button type="button" data-go="tong" class="on">Tổng quan</button>
     <button type="button" data-go="dx" class="tk-dxbtn">Đề xuất xây kênh</button>
+    <button type="button" data-go="v20" class="tk-dxbtn">Tiến độ 20 video</button>
     <button type="button" data-go="top">Top PG</button>
     <button type="button" data-go="oppo">Video OPPO</button>
     <button type="button" data-go="nd">Nội dung kênh</button>
@@ -61,6 +62,22 @@
     </section>
 
   
+
+  <section class="tk-card tk-v20" id="tien-do-20" data-tab="v20">
+    <h2>Tiến độ 20 video xây kênh · tháng <span id="v20-thang">—</span></h2>
+    <p class="tk-sum2"><span id="v20-scope">—</span> · tính <b id="v20-tag">—</b>. <span id="v20-nhip">—</span></p>
+    <div class="tk-kpis">
+      <div class="tk-kpi c"><small>Đạt 20 video</small><span class="tk-big" id="v20-dat">—</span><small>PG</small></div>
+      <div class="tk-kpi"><small>Đúng nhịp</small><span class="tk-big" id="v20-dung">—</span><small>PG chưa đủ 20 nhưng kịp tiến độ</small></div>
+      <div class="tk-kpi r"><small>Chậm nhịp</small><span class="tk-big" id="v20-cham">—</span><small>Trong đó <span id="v20-zero">—</span> PG chưa có video nào</small></div>
+      <div class="tk-kpi"><small>Tổng video / mục tiêu</small><span class="tk-big"><span id="v20-tong">—</span>/<span id="v20-mt">—</span></span><small>Đạt <span id="v20-pct">—</span> mục tiêu cả nhóm</small></div>
+    </div>
+    <h3>Theo team Sale</h3>
+    <div class="tk-scroll"><table><thead><tr><th>Team Sale</th><th>PG</th><th>Đạt 20</th><th>Đúng nhịp</th><th>Chậm nhịp</th><th>Video TB / PG</th><th>Tiến độ team</th></tr></thead><tbody id="v20-team"></tbody></table></div>
+    <h3>Từng PG</h3>
+    <div class="tk-scroll"><table><thead><tr><th>PG</th><th>Team Sale</th><th>Kênh</th><th>Video đạt</th><th>Tiến độ</th><th>Còn thiếu</th><th>Cần mỗi ngày</th><th>Mọi video trong tháng</th><th>Trạng thái</th></tr></thead><tbody id="v20-pg"></tbody></table></div>
+    <p class="tk-note">Video đạt là video trong tháng có gắn hashtag đang chọn ở ô Hashtag phía trên (chọn "Tất cả video" để đếm mọi video). Robot đếm lại mỗi sáng. PG chưa có kênh hoặc kênh không tìm thấy: báo anh Lợi để cập nhật kênh.</p>
+  </section>
 
   <section class="tk-card tk-best" id="top-truyen-thong" data-tab="top">
     <h2>🏆 Top 10 PG làm tốt truyền thông TikTok</h2>

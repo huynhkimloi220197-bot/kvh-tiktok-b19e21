@@ -346,7 +346,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 /* thẻ (tab): mỗi lần chỉ hiện một phần trang */
 let TAB = (location.hash || '').slice(1);
 function showTab(t, push) {
-  const ok = ['tong', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
+  const ok = ['tong', 'v20', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
   if (!ok.includes(t)) t = 'tong';
   TAB = t;
   for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== t || (s.id === 'ket-qua-team' && !S.sale);
@@ -545,6 +545,51 @@ $('nut-tai-lai').addEventListener('click', () => loadDX());
 const _render2 = render;
 render = function () { _render2(); renderDX(); showTab(TAB, false); };
 loadDX();
+/* Tiến độ 20 video xây kênh: theo tháng + hashtag + team đang chọn */
+const V20 = 20;
+function renderV20() {
+  if (!D) return;
+  const [mm, yy] = S.month.split('/').map(Number);
+  const days = new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+  const capM = Number(D.at.slice(5, 7)), capY = Number(D.at.slice(0, 4)), capD = Number(D.at.slice(8, 10));
+  const cur = capY === yy && capM === mm, past = yy * 12 + mm < capY * 12 + capM;
+  const d = cur ? capD : past ? days : 0, can = Math.ceil(V20 * d / days), left = Math.max(1, days - d + (cur ? 1 : 0));
+  const allN = {}; if (RAW) for (const v of RAW.v) if (v.month === S.month) allN[v.handle] = (allN[v.handle] || 0) + 1;
+  const rows = inSale(inMonth(D.byCh)).map((r) => {
+    const n = r.videos || 0, nok = r.state === 'Chưa có kênh' || r.state === 'Không tìm thấy';
+    const st = nok ? r.state : n >= V20 ? 'Đạt' : n >= can ? 'Đúng nhịp' : 'Chậm nhịp';
+    return {...r, n, nok, st, thieu: Math.max(0, V20 - n), moi: n >= V20 || nok || past ? null : (V20 - n) / left, all: allN[r.handle] || 0};
+  });
+  const cnt = (k) => rows.filter((r) => r.st === k).length;
+  const ok = rows.filter((r) => !r.nok), tong = ok.reduce((a, r) => a + Math.min(V20, r.n), 0);
+  set('v20-thang', S.month); set('v20-scope', S.sale ? 'Team ' + S.sale + ': ' + rows.length + ' PG' : 'Cả khu vực: ' + rows.length + ' PG');
+  set('v20-tag', S.tag ? 'video gắn ' + tagName() : 'mọi video');
+  set('v20-nhip', past ? 'Tháng đã kết thúc, mỗi PG cần đủ 20 video.' : 'Hôm nay là ngày ' + d + '/' + days + ', cần ' + can + ' video tới hôm nay để kịp 20 video trong tháng.');
+  set('v20-dat', fNum(cnt('Đạt'))); set('v20-dung', fNum(cnt('Đúng nhịp'))); set('v20-cham', fNum(cnt('Chậm nhịp')));
+  set('v20-zero', fNum(ok.filter((r) => !r.n).length)); set('v20-tong', fNum(tong)); set('v20-mt', fNum(ok.length * V20));
+  set('v20-pct', ok.length ? Math.round(tong / (ok.length * V20) * 100) + '%' : '—');
+  const bar = (p) => { const t = el('div', 'tk-track'); const b = el('div', 'tk-bar'); b.style.width = Math.min(100, p) + '%'; t.append(b); const w = el('div', 'tk-v20bar'); w.append(t, el('small', '', Math.round(p) + '%')); return w; };
+  const pill = (st) => el('span', 'tk-pill ' + (st === 'Đạt' ? 'ok' : st === 'Đúng nhịp' ? 'cy' : st === 'Chậm nhịp' ? 'bad' : 'mute'), st);
+  // theo team
+  const teams = {}; for (const r of rows) (teams[r.sale] = teams[r.sale] || []).push(r);
+  const tb = $('v20-team'); tb.replaceChildren();
+  for (const [t, rs] of Object.entries(teams).sort((a, b) => a[0].localeCompare(b[0], 'vi'))) {
+    const o = rs.filter((r) => !r.nok), sum = o.reduce((a, r) => a + Math.min(V20, r.n), 0);
+    const c = (k) => rs.filter((r) => r.st === k).length;
+    tb.append(row([[t, '', 'Team Sale'], [fNum(rs.length), 'n', 'PG'], [fNum(c('Đạt')), 'n', 'Đạt 20'], [fNum(c('Đúng nhịp')), 'n', 'Đúng nhịp'], [fNum(c('Chậm nhịp')), 'n', 'Chậm nhịp'],
+      [o.length ? (o.reduce((a, r) => a + r.n, 0) / o.length).toFixed(1).replace('.', ',') : '—', 'n', 'Video TB / PG'], [bar(o.length ? sum / (o.length * V20) * 100 : 0), '', 'Tiến độ team']]));
+  }
+  // từng PG
+  const ord = {'Chậm nhịp': 0, 'Đúng nhịp': 1, 'Đạt': 2, 'Không tìm thấy': 3, 'Chưa có kênh': 4};
+  rows.sort((a, b) => ord[a.st] - ord[b.st] || a.n - b.n || a.name.localeCompare(b.name, 'vi'));
+  const pb = $('v20-pg'); pb.replaceChildren();
+  for (const r of rows) pb.append(row([[r.name, '', 'PG'], [r.sale, '', 'Team Sale'], [r.handle ? (r.handle[0] === '@' ? r.handle : '@' + r.handle) : '—', '', 'Kênh'],
+    [r.nok ? '—' : r.n + '/' + V20, 'n b', 'Video đạt'], [r.nok ? '—' : bar(r.n / V20 * 100), '', 'Tiến độ'], [r.nok ? '—' : fNum(r.thieu), 'n', 'Còn thiếu'],
+    [r.moi === null ? '—' : r.moi.toFixed(1).replace('.', ','), 'n', 'Cần mỗi ngày'], [r.nok ? '—' : fNum(r.all), 'n', 'Mọi video trong tháng'], [pill(r.st), '', 'Trạng thái']]));
+  if (!rows.length) pb.append(row([['Chưa có PG trong phạm vi đang chọn.', '', '']]));
+}
+const _render3 = render;
+render = function () { _render3(); renderV20(); showTab(TAB, false); };
 showTab(TAB, false);
 load(false);
 })();
