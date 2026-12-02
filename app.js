@@ -15,15 +15,21 @@ const set = (id, text) => { const e = $(id); if (e) e.textContent = text; };
 const row = (cells) => { const tr = el('tr'); for (const [v, cls, lab] of cells) { const td = el('td', cls || ''); if (lab) td.dataset.l = lab; if (v instanceof Node) td.append(v); else td.textContent = v; tr.append(td); } return tr; };
 
 let D = null;                                  // tất cả số đã tính
-const S = {month: '', sale: '', sort: 'views', dir: -1, q: ''};
+const S = {month: '', sale: '', sort: 'views', dir: -1, q: '', tag: '#oppomientrung'};
+// hashtag theo dõi: mặc định #OPPOMIENTRUNG
+const TAGS = [['#oppomientrung', '#OPPOMIENTRUNG'], ['#oppohue', '#OPPOHUE'], ['#oppoquangtri', '#OPPOQUANGTRI'], ['#oppoquangbinh', '#OPPOQUANGBINH'], ['', 'Tất cả video']];
+const hasTag = (v, t) => !t || (v.tags || '').toLowerCase().split(/\s+/).includes(t);
+const tagName = () => (TAGS.find((x) => x[0] === S.tag) || ['', ''])[1];
+let RAW = null;
 try { S.sale = localStorage.getItem('kvh_sale') || ''; } catch (e) {}
 
 /* ---------- tính toán (giống trang trên Claude) ---------- */
-function build(channels, videos, meta) {
+function build(channels, videos, meta, allVideos) {
   const at = (channels[0] && channels[0].captured_at) || '';
   const today = Date.parse(at.slice(0, 10));
-  const months = [...new Set(videos.map((v) => v.month))].sort((a, b) => mkey(a).localeCompare(mkey(b)));
-  if (!months.length) months.push(at.slice(5, 7) + '/' + at.slice(0, 4));
+  const months = [...new Set((allVideos || videos).map((v) => v.month))].sort((a, b) => mkey(a).localeCompare(mkey(b)));
+  const curM = at.slice(5, 7) + '/' + at.slice(0, 4);   // luôn có tháng hiện tại, kể cả khi chưa có video
+  if (at && !months.includes(curM)) months.push(curM);
   // từng video
   const mid = {};
   for (const m of months) { const s = videos.filter((v) => v.month === m).map((v) => v.views).sort((a, b) => a - b); mid[m] = s.length ? s[Math.floor(s.length / 2)] : 0; }
@@ -55,7 +61,7 @@ function build(channels, videos, meta) {
     let status, tone = '';
     if (state === 'Chưa có kênh') { status = 'Chưa khai báo kênh TikTok'; tone = 'bad'; }
     else if (state === 'Không tìm thấy') { status = 'TikTok không tìm thấy kênh, kiểm tra lại tên kênh'; tone = 'bad'; }
-    else if (!n) { status = 'Chưa đăng video tháng này'; tone = 'bad'; }
+    else if (!n) { status = S.tag ? 'Chưa có video gắn ' + tagName() + ' tháng này' : 'Chưa đăng video tháng này'; tone = 'bad'; }
     else if (idle !== null && idle >= 5) { status = 'Đã ' + idle + ' ngày chưa đăng'; tone = 'bad'; }
     else if (g.cao) { status = 'Có video trên 1.000 view, giữ cách làm'; tone = 'good'; }
     else if (n >= 3 && g.thap > g.cao + g.giua) status = 'Đa số video dưới 300 view, cần sửa 3 giây đầu';
@@ -309,8 +315,9 @@ async function load(again) {
   const t = '?t=' + Date.now();
   const [c, v, m] = await Promise.all(['data/channels.json', 'data/videos.json', 'data/meta.json'].map((p) => fetch(p + t, {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).catch(() => null)));
   if (!c || !v) { set('captured', 'chưa tải được số, thử bấm tải lại'); return; }
+  RAW = {c, v, m};
   const keep = S.month;
-  D = build(c, v, m);
+  D = build(c, v.filter((x) => hasTag(x, S.tag)), m, v);
   S.month = keep && D.months.includes(keep) ? keep : D.months[D.months.length - 1];
   fillControls(); render();
   const dt = $('do-tin-cay');
@@ -320,6 +327,11 @@ async function load(again) {
 }
 
 $('chon-thang').addEventListener('change', (e) => { S.month = e.target.value; render(); });
+$('chon-tag').replaceChildren(...TAGS.map(([v, t]) => new Option(t, v))); $('chon-tag').value = S.tag;
+$('chon-tag').addEventListener('change', (e) => {
+  S.tag = e.target.value; if (!RAW) return;
+  D = build(RAW.c, RAW.v.filter((x) => hasTag(x, S.tag)), RAW.m, RAW.v); render();
+});
 $('chon-sale').addEventListener('change', (e) => pickSale(e.target.value, true));
 $('nut-tai-lai').addEventListener('click', async (e) => { e.target.disabled = true; await load(true); e.target.disabled = false; });
 $('tim-kenh').addEventListener('input', (e) => { S.q = e.target.value; renderChannels(inSale(inMonth(D.byCh))); });
