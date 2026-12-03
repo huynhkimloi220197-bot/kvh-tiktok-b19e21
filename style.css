@@ -222,3 +222,6 @@ html,body{margin:0;background:#000}
 }
 .tk-v20 h3{margin:16px 0 6px;font-size:15px}
 .tk-v20bar{display:flex;align-items:center;gap:8px;min-width:8rem}.tk-v20bar .tk-track{flex:1}.tk-v20bar small{font-size:12px;color:var(--mute);min-width:2.5rem;text-align:right}
+
+.tk-mt{display:flex;flex-direction:column;gap:8px;background:var(--card2);border-radius:14px;padding:14px}
+.tk-mt h3{margin:0;font-size:16px}

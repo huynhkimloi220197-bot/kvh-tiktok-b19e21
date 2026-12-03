@@ -189,6 +189,18 @@ let render = function () {
       [v.comment, 'w', 'Nhận xét'], [link(v.link, 'Xem ▶'), '', '']]));
   }
 
+  // rà soát: có hashtag tỉnh nhưng thiếu #OPPOMIENTRUNG (đọc từ toàn bộ video, không theo ô Hashtag)
+  const TINH = /#oppo(quangtri|quangbinh|hue)(?![a-z0-9_])/, MT = /#oppomientrung(?![a-z0-9_])/;
+  const coTinh = inSale(inMonth(RAW ? RAW.v : [])).filter((v) => TINH.test((v.tags || '').toLowerCase()));
+  const thieu = coTinh.filter((v) => !MT.test((v.tags || '').toLowerCase())).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const soPG = new Set(thieu.map((v) => v.name)).size;
+  $('mt-sum').innerHTML = !coTinh.length ? 'Tháng này chưa có video gắn hashtag tỉnh.' : thieu.length
+    ? `<b class="r">${fNum(thieu.length)}</b> / ${fNum(coTinh.length)} video có hashtag tỉnh nhưng <b class="r">thiếu #OPPOMIENTRUNG</b>, của ${soPG} PG. Nhắc các bạn thêm hashtag vào caption.`
+    : `<b class="g">Đủ cả</b>: ${fNum(coTinh.length)} video có hashtag tỉnh đều đã gắn #OPPOMIENTRUNG.`;
+  $('mt-wrap').hidden = !thieu.length;
+  const mb = $('mt-table'); mb.replaceChildren();
+  for (const v of thieu) mb.append(row([[fDay(v.date), '', 'Ngày'], [v.name, '', 'PG'], [v.sale, '', 'Team'], [v.tags, 'w', 'Hashtag'], [link(v.link, 'Xem ▶'), '', '']]));
+
   // chất lượng tất cả video
   set('g-cao', fNum(gMine.cao)); set('g-giua', fNum(gMine.giua)); set('g-thap', fNum(gMine.thap));
   for (const k of ['cao', 'giua', 'thap']) {
