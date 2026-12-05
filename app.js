@@ -15,10 +15,15 @@ const set = (id, text) => { const e = $(id); if (e) e.textContent = text; };
 const row = (cells) => { const tr = el('tr'); for (const [v, cls, lab] of cells) { const td = el('td', cls || ''); if (lab) td.dataset.l = lab; if (v instanceof Node) td.append(v); else td.textContent = v; tr.append(td); } return tr; };
 
 let D = null;                                  // tất cả số đã tính
-const S = {month: '', sale: '', sort: 'views', dir: -1, q: '', tag: '#oppomientrung'};
-// hashtag theo dõi: mặc định #OPPOMIENTRUNG
-const TAGS = [['#oppomientrung', '#OPPOMIENTRUNG'], ['#oppohue', '#OPPOHUE'], ['#oppoquangtri', '#OPPOQUANGTRI'], ['#oppoquangbinh', '#OPPOQUANGBINH'], ['', 'Tất cả video']];
-const hasTag = (v, t) => !t || (v.tags || '').toLowerCase().split(/\s+/).includes(t);
+const S = {month: '', sale: '', sort: 'views', dir: -1, q: '', tag: 'kv'};
+// hashtag theo dõi: mặc định video có 1 trong 4 hashtag OPPO của KV
+const TAG_KV = ['#oppomientrung', '#oppohue', '#oppoquangtri', '#oppoquangbinh'];
+const TAGS = [['kv', '1 trong 4 hashtag OPPO KV'], ['#oppomientrung', '#OPPOMIENTRUNG'], ['#oppohue', '#OPPOHUE'], ['#oppoquangtri', '#OPPOQUANGTRI'], ['#oppoquangbinh', '#OPPOQUANGBINH'], ['', 'Tất cả video']];
+const hasTag = (v, t) => {
+  if (!t) return true;
+  const tu = (v.tags || '').toLowerCase().split(/[^#\p{L}\p{N}_]+/u);
+  return t === 'kv' ? TAG_KV.some((x) => tu.includes(x)) : tu.includes(t);
+};
 const tagName = () => (TAGS.find((x) => x[0] === S.tag) || ['', ''])[1];
 let RAW = null;
 try { S.sale = localStorage.getItem('kvh_sale') || ''; } catch (e) {}
