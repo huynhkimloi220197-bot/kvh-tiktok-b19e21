@@ -225,3 +225,7 @@ html,body{margin:0;background:#000}
 
 .tk-mt{display:flex;flex-direction:column;gap:8px;background:var(--card2);border-radius:14px;padding:14px}
 .tk-mt h3{margin:0;font-size:16px}
+
+/* nút sang Xưởng Dựng Video (mở tab mới) */
+.tk-xuong{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+@media(max-width:600px){.tk-ctl .tk-xuong{flex:1 1 100%}}
