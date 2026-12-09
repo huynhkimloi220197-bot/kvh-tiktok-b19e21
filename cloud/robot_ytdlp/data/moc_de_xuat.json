@@ -1,0 +1,546 @@
+{
+ "ngay": "2026-11-29",
+ "pg": {
+  "15070054": {
+   "group": "duytri",
+   "handles": [
+    "@lan.oppo6",
+    "@lanoppo123"
+   ],
+   "f": 2,
+   "share": 1.0
+  },
+  "17080095": {
+   "group": "duytri",
+   "handles": [
+    "@emmybandienthoai"
+   ],
+   "f": 167,
+   "share": 0.818
+  },
+  "17110343": {
+   "group": "duytri",
+   "handles": [
+    "@kt599143"
+   ],
+   "f": 11,
+   "share": 0.9
+  },
+  "18050090": {
+   "group": "duytri",
+   "handles": [
+    "@thyphm.95"
+   ],
+   "f": 73,
+   "share": 1.0
+  },
+  "18110259": {
+   "group": "duytri",
+   "handles": [
+    "@hangoppo"
+   ],
+   "f": 2202,
+   "share": 0.72
+  },
+  "19040012": {
+   "group": "giu",
+   "handles": [
+    "@han_nhi93"
+   ],
+   "f": 112,
+   "share": 0.5
+  },
+  "19100428": {
+   "group": "duytri",
+   "handles": [
+    "@thanhhoatran.91"
+   ],
+   "f": 99,
+   "share": 1.0
+  },
+  "19100534": {
+   "group": "giu",
+   "handles": [
+    "@hieuthao2016"
+   ],
+   "f": 474,
+   "share": 0.615
+  },
+  "21020052": {
+   "group": "duytri",
+   "handles": [
+    "@hangop99"
+   ],
+   "f": 730,
+   "share": 0.7
+  },
+  "21030107": {
+   "group": "giu",
+   "handles": [
+    "@myuyen200499"
+   ],
+   "f": 1049,
+   "share": 0.667
+  },
+  "21040120": {
+   "group": "giu",
+   "handles": [
+    "@danggiang97"
+   ],
+   "f": 793,
+   "share": 0.667
+  },
+  "21040383": {
+   "group": "doi",
+   "handles": [
+    "@uttcungg95"
+   ],
+   "f": 211,
+   "share": 0.355
+  },
+  "22050181": {
+   "group": "duytri",
+   "handles": [
+    "@kimanhhuser37891421"
+   ],
+   "f": 260,
+   "share": 1.0
+  },
+  "22080073": {
+   "group": "duytri",
+   "handles": [
+    "@hoi.an9934"
+   ],
+   "f": 3,
+   "share": 1.0
+  },
+  "22110082": {
+   "group": "giu",
+   "handles": [
+    "@cimngaan.huynh"
+   ],
+   "f": 1111,
+   "share": 0.5
+  },
+  "23047849": {
+   "group": "duytri",
+   "handles": [
+    "@doridung"
+   ],
+   "f": 295,
+   "share": 1.0
+  },
+  "23047956": {
+   "group": "duytri",
+   "handles": [
+    "@oppodienmayxanhlangco"
+   ],
+   "f": 18,
+   "share": 1.0
+  },
+  "23068370": {
+   "group": "duytri",
+   "handles": [
+    "@doannhy24"
+   ],
+   "f": 154,
+   "share": 0.867
+  },
+  "23099041": {
+   "group": "duytri",
+   "handles": [
+    "@phan.hi.yn90"
+   ],
+   "f": 401,
+   "share": 0.867
+  },
+  "24030266": {
+   "group": "duytri",
+   "handles": [
+    "@le.nga141"
+   ],
+   "f": 2,
+   "share": 1.0
+  },
+  "24051041": {
+   "group": "duytri",
+   "handles": [
+    "@quynhu_1999"
+   ],
+   "f": 41,
+   "share": 1.0
+  },
+  "24051054": {
+   "group": "doi",
+   "handles": [
+    "@quyenn_0709"
+   ],
+   "f": 1239,
+   "share": 0.333
+  },
+  "24081844": {
+   "group": "duytri",
+   "handles": [
+    "@nhohaanhh"
+   ],
+   "f": 17,
+   "share": 1.0
+  },
+  "24092031": {
+   "group": "duytri",
+   "handles": [
+    "@nhinhu"
+   ],
+   "f": 37,
+   "share": 1.0
+  },
+  "24092148": {
+   "group": "duytri",
+   "handles": [
+    "@thuytien_1702"
+   ],
+   "f": 1162,
+   "share": 0.818
+  },
+  "25023298": {
+   "group": "duytri",
+   "handles": [
+    "@maihanh2196"
+   ],
+   "f": 127,
+   "share": 0.818
+  },
+  "25023299": {
+   "group": "duytri",
+   "handles": [
+    "@ymeuhk"
+   ],
+   "f": 131,
+   "share": 1.0
+  },
+  "25033414": {
+   "group": "duytri",
+   "handles": [
+    "@tnitrn"
+   ],
+   "f": 0,
+   "share": 1.0
+  },
+  "25033582": {
+   "group": "chua",
+   "handles": [
+    "@_diulnh.ei12"
+   ],
+   "f": 4,
+   "share": null
+  },
+  "25043672": {
+   "group": "duytri",
+   "handles": [
+    "@binhthien23"
+   ],
+   "f": 37,
+   "share": 1.0
+  },
+  "25054026": {
+   "group": "giu",
+   "handles": [
+    "@ltth1310"
+   ],
+   "f": 406,
+   "share": 0.571
+  },
+  "25054027": {
+   "group": "chua",
+   "handles": [
+    "@no.v.s.th.i.tnnn"
+   ],
+   "f": 6,
+   "share": 1.0
+  },
+  "25064266": {
+   "group": "doi",
+   "handles": [
+    "@thanhtam1349"
+   ],
+   "f": 1008,
+   "share": 0.0
+  },
+  "25084731": {
+   "group": "doi",
+   "handles": [
+    "@dongdong2906",
+    "@hieuchodien77"
+   ],
+   "f": 91,
+   "share": 1.0
+  },
+  "25084812": {
+   "group": "giu",
+   "handles": [
+    "@ttkn.naa9"
+   ],
+   "f": 2300,
+   "share": 0.571
+  },
+  "25125537": {
+   "group": "chua",
+   "handles": [
+    "@camlinh85"
+   ],
+   "f": 250,
+   "share": 0.0
+  },
+  "26015663": {
+   "group": "giu",
+   "handles": [
+    "@tuyt.19954"
+   ],
+   "f": 459,
+   "share": 0.562
+  },
+  "26015698": {
+   "group": "tot",
+   "handles": [
+    "@tunem2606"
+   ],
+   "f": 2927,
+   "share": 0.889
+  },
+  "26015768": {
+   "group": "duytri",
+   "handles": [
+    "@thuyle.00"
+   ],
+   "f": 440,
+   "share": 0.733
+  },
+  "26035989": {
+   "group": "duytri",
+   "handles": [
+    "@ntayw14"
+   ],
+   "f": 1,
+   "share": 1.0
+  },
+  "26036143": {
+   "group": "chua",
+   "handles": [
+    "@maythor1504"
+   ],
+   "f": 283,
+   "share": 0.333
+  },
+  "26056684": {
+   "group": "giu",
+   "handles": [
+    "@ngocanh.tran107"
+   ],
+   "f": 1520,
+   "share": 0.688
+  },
+  "26056740": {
+   "group": "doi",
+   "handles": [
+    "@haox2chua_cay",
+    "@klynn189.3"
+   ],
+   "f": 236,
+   "share": 1.0
+  },
+  "26066939": {
+   "group": "giu",
+   "handles": [
+    "@thuysang0611"
+   ],
+   "f": 214,
+   "share": 0.611
+  },
+  "26066976": {
+   "group": "duytri",
+   "handles": [
+    "@nuocmattran1"
+   ],
+   "f": 22,
+   "share": 0.917
+  },
+  "26067020": {
+   "group": "giu",
+   "handles": [
+    "@cu.ny6"
+   ],
+   "f": 197,
+   "share": 0.55
+  },
+  "26067076": {
+   "group": "giu",
+   "handles": [
+    "@kiuyang55"
+   ],
+   "f": 2764,
+   "share": 0.054
+  },
+  "26077145": {
+   "group": "duytri",
+   "handles": [
+    "@nguyqser9aq"
+   ],
+   "f": 139,
+   "share": 0.714
+  },
+  "26077160": {
+   "group": "tot",
+   "handles": [
+    "@l.th.nhung28"
+   ],
+   "f": 1419,
+   "share": 1.0
+  },
+  "26087457": {
+   "group": "duytri",
+   "handles": [
+    "@tuyetnhung24.08"
+   ],
+   "f": 175,
+   "share": 1.0
+  },
+  "20030197": {
+   "group": "duytri",
+   "handles": [
+    "@anmaikhongpeo"
+   ],
+   "f": 182,
+   "share": 0.9
+  },
+  "25023240": {
+   "group": "duytri",
+   "handles": [
+    "@muoioi_muoia"
+   ],
+   "f": 1426,
+   "share": 1.0
+  },
+  "26036067": {
+   "group": "doi",
+   "handles": [
+    "@thuy_linh.0822"
+   ],
+   "f": 683,
+   "share": 0.391
+  },
+  "26097671": {
+   "group": "chua",
+   "handles": [
+    "@tranmaithtruc178"
+   ],
+   "f": null,
+   "share": null
+  },
+  "26097672": {
+   "group": "duytri",
+   "handles": [
+    "@ttthao.02"
+   ],
+   "f": 119,
+   "share": 1.0
+  },
+  "26097791": {
+   "group": "chua",
+   "handles": [
+    "@nhyyoi"
+   ],
+   "f": 6315,
+   "share": null
+  },
+  "26097849": {
+   "group": "duytri",
+   "handles": [
+    "@minhhuynlth"
+   ],
+   "f": 147,
+   "share": 0.8
+  },
+  "26097880": {
+   "group": "duytri",
+   "handles": [
+    "@_yennhine"
+   ],
+   "f": 4,
+   "share": 0.75
+  },
+  "26097901": {
+   "group": "duytri",
+   "handles": [
+    "@tamneiuiu"
+   ],
+   "f": 0,
+   "share": 1.0
+  },
+  "26107916": {
+   "group": "duytri",
+   "handles": [
+    "@phc.thnh118"
+   ],
+   "f": 3,
+   "share": 1.0
+  },
+  "26107949": {
+   "group": "giu",
+   "handles": [
+    "@hdieen1410"
+   ],
+   "f": 2707,
+   "share": 0.556
+  },
+  "26107972": {
+   "group": "duytri",
+   "handles": [
+    "@oppodienmayxanhloctrihue"
+   ],
+   "f": 18,
+   "share": 0.75
+  },
+  "26108021": {
+   "group": "duytri",
+   "handles": [
+    "@lingmy_2602"
+   ],
+   "f": 220,
+   "share": 1.0
+  },
+  "26108097": {
+   "group": "duytri",
+   "handles": [
+    "@21th.01"
+   ],
+   "f": 1359,
+   "share": 0.75
+  },
+  "26118248": {
+   "group": "chua",
+   "handles": [
+    "@user8675482227828"
+   ],
+   "f": 0,
+   "share": null
+  },
+  "26118192": {
+   "group": "chua",
+   "handles": [],
+   "f": null,
+   "share": null
+  },
+  "26118289": {
+   "group": "chua",
+   "handles": [],
+   "f": null,
+   "share": null
+  },
+  "26118290": {
+   "group": "chua",
+   "handles": [],
+   "f": null,
+   "share": null
+  }
+ }
+}

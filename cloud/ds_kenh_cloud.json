@@ -1,0 +1,577 @@
+{
+ "kenh": [
+  {
+   "h": "lan.oppo6",
+   "ma": "15070054",
+   "ten": "Lê Thị Lan",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 10639 - TGD_QTR_QTR - Phường 2",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "lanoppo123",
+   "ma": "15070054",
+   "ten": "Lê Thị Lan",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 10639 - TGD_QTR_QTR - Phường 2",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "emmybandienthoai",
+   "ma": "17080095",
+   "ten": "Phan Thị My My",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "TGDĐ - 722 - ĐML_TTH_HUE - 197 Trần Hưng Đạo",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "kt599143",
+   "ma": "17110343",
+   "ten": "Lê Hà Bảo Nhi",
+   "sale": "Ngô Tùng Sinh",
+   "shop": "TGDĐ - 2863 - ĐMM_TTH_PLO - Lộc Sơn",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "thyphm.95",
+   "ma": "18050090",
+   "ten": "Phạm Thị Thúy",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "Viettel - QBH2, H, Ba Đồn 01, Quảng Trạch",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "opposhop.hoangtuan",
+   "ma": "18110259",
+   "ten": "Nguyễn Thu Hằng",
+   "sale": "Ngô Văn Phú",
+   "shop": "Hoàng Tuấn - Quảng Trị - Khu phố 5, Thị trấn Gio Linh, Tỉnh Quảng Trị",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "han_nhi93",
+   "ma": "19040012",
+   "ten": "Hàn Tiểu Nhi",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 2526 - ĐMM_QTR_CLO - 330 Đường 2/4",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "thanhhoatran.91",
+   "ma": "19100428",
+   "ten": "Trần Thị Thanh Hoa",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "Toàn Cầu Ba Đồn - Quảng Trị - Khu phố 2, Phường Ba Đồn, Quảng Trị",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "hieuthao2016",
+   "ma": "19100534",
+   "ten": "Lê Thị Thu Thảo",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "Mạnh Mobile - Quảng Bình - Ngã ba Hoàn Lão, TT Hoàn Lão, Huyện Bố Trạch, Tỉnh Quảng Bình",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "hangop99",
+   "ma": "21020052",
+   "ten": "Nguyễn Thị Thu Hằng",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 5677 - ĐMM_QBI_BDO - 424 Quang Trung",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "myuyen200499",
+   "ma": "21030107",
+   "ten": "Đinh Thị Mỹ Uyên",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 4542 - ĐMM_QBI_MHO - Quy Đạt",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "opporoon",
+   "ma": "21040120",
+   "ten": "Đặng Thị Giang",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "Đại Dương – Quảng Bình - QL 1A - Quảng Tùng - Quảng Trạch - Tỉnh Quảng Bình",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "uttcungg95",
+   "ma": "21040383",
+   "ten": "Võ Thị Hoài Thương",
+   "sale": "Đặng Hữu Hà",
+   "shop": "FPT-QTI 36 Lê Duẩn",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "kimanhhuser37891421",
+   "ma": "22050181",
+   "ten": "Hoàng Thị Kim Anh",
+   "sale": "Trương Văn Trọng Nguyên",
+   "shop": "TGDĐ - 4576 - ĐMM_TTH_ALU - Thị Trấn A Lưới",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "hoi.an9934",
+   "ma": "22080073",
+   "ten": "Trần Thị Hạnh Nhân",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 384 - TGD_QBI_BTR - Hùng Vương (Hoàn Lão)",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "cimngaan.huynh",
+   "ma": "22110082",
+   "ten": "Huỳnh Thị Kim Ngân",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "TGDĐ - 959 - ĐML_TTH_HUE - 185 Hùng Vương",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "opposhop.maihuy",
+   "ma": "23047849",
+   "ten": "Võ Thị Dung",
+   "sale": "Dương Thế Toàn",
+   "shop": "Mai Huy - Huế - 347 Lý Thánh Tông",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "oppodienmayxanhlangco",
+   "ma": "23047956",
+   "ten": "Đỗ Thị Thục Nguyên",
+   "sale": "Ngô Tùng Sinh",
+   "shop": "TGDĐ - 1191 - ĐMM_TTH_PLO - 539 Lạc Long Quân (Lăng Cô)",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "doannhy24",
+   "ma": "23068370",
+   "ten": "Đoàn Thị Nhi",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 9929 - ĐMS_QTR_HHO - Tân Long",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "phan.hi.yn90",
+   "ma": "23099041",
+   "ten": "Phan Hải Yến",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 415 - TGD_QBI_BDO - 87 Hùng Vương",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "opposhop.phucnhan",
+   "ma": "24030266",
+   "ten": "Lê Thị Thu Nga",
+   "sale": "Dương Thế Toàn",
+   "shop": "Phúc Nhân - Huế - Phú Lộc",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "quynhu_1999",
+   "ma": "24051041",
+   "ten": "Nguyễn Thị Như Quỳnh",
+   "sale": "Dương Thế Toàn",
+   "shop": "Vĩnh Cửu - Huế - Chợ Vĩnh Thanh, Huyện Phú Vang, Thừa Thiên Huế",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "quyenoppo_tgdd",
+   "ma": "24051054",
+   "ten": "Phan Thị Hồng Quyên",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 770 - TGD_QTR_DHA - 01 Hùng Vương",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "nhohaanhh",
+   "ma": "24081844",
+   "ten": "Trương Thị Ngọc Hạnh",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 8010 - ĐMS_QBI_THO - Tiến Hóa",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "nhinhu",
+   "ma": "24092031",
+   "ten": "Trương Thị Hồng Cúc",
+   "sale": "Trương Văn Trọng Nguyên",
+   "shop": "TGDĐ - 370 - TGD_TTH_HTR - 11 Cách Mạng Tháng 8",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "opposhop.hongquan",
+   "ma": "24092148",
+   "ten": "Nguyễn Thị Thủy Tiên",
+   "sale": "Ngô Văn Phú",
+   "shop": "Hồng Quân 1 - Quảng Trị - Hùng Vương, Thị Trấn Hồ Xá, Tỉnh Quảng Trị",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "maihanh2196",
+   "ma": "25023298",
+   "ten": "Mai Thị Bích Hạnh",
+   "sale": "Dương Thế Toàn",
+   "shop": "Mai Huy - Huế - 347 Lý Thánh Tông",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "ymeuhk",
+   "ma": "25023299",
+   "ten": "Tôn Nữ Mỹ Khuê",
+   "sale": "Dương Thế Toàn",
+   "shop": "Nhất Trung - Huế - Thôn Xuân Sơn - Xã Lộc Sơn -Huyện Phú Lộc -Tỉnh Thừa Thiên Huế.",
+   "tinh": "Huế"
+  },
+  {
+   "h": "tnitrn",
+   "ma": "25033414",
+   "ten": "Trần Lê Tố Ni",
+   "sale": "Dương Thế Toàn",
+   "shop": "Nhất Trung - Huế - Thôn Xuân Sơn - Xã Lộc Sơn -Huyện Phú Lộc -Tỉnh Thừa Thiên Huế.",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "_opposhop.dmxlaobao",
+   "ma": "25033582",
+   "ten": "Trương Diệu Linh",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 1097 - ĐMM_QTR_HHO - Lao Bảo",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "binhthien23",
+   "ma": "25043672",
+   "ten": "Lê Thị Lành",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 1096 - TGD_QTR_HHO - 113 Lê Duẩn (Khe Sanh)",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "ltth1310",
+   "ma": "25054026",
+   "ten": "Lê Thị Thu Hà",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 2754 - ĐMM_QTR_GLI - Lê Duẩn (Gio Linh)",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "nmt24_04",
+   "ma": "25054027",
+   "ten": "Nguyễn Thị Mỹ Tiên",
+   "sale": "Đặng Hữu Hà",
+   "shop": "Viettel - QTI12, H, Khe Sanh 02, Hướng Hóa",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "thanh.tm2641",
+   "ma": "25064266",
+   "ten": "Trần Thị Thanh Tâm",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "FPT-TTH 105 Hùng Vương",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "dongdong2906",
+   "ma": "25084731",
+   "ten": "Nguyễn Văn Đông",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 415 - TGD_QBI_BDO - 87 Hùng Vương",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "hieuchodien77",
+   "ma": "25084731",
+   "ten": "Nguyễn Văn Đông",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 415 - TGD_QBI_BDO - 87 Hùng Vương",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "ttkn.naa9",
+   "ma": "25084812",
+   "ten": "Trương Thụy Kim Ngân",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "TGDĐ - 1993 - TGD_TTH_HUE - 85 Đinh Tiên Hoàng",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "camlinh85",
+   "ma": "25125537",
+   "ten": "Nguyễn Thị Cẩm Linh",
+   "sale": "Ngô Tùng Sinh",
+   "shop": "TGDĐ - 364 - ĐML_TTH_HTH - 1110 Nguyễn Tất Thành",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "tuyet.dmx.dongle",
+   "ma": "26015663",
+   "ten": "Nguyễn Thị Tuyết",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 2385 - ĐMM_QBI_THO - Đồng Lê",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "tunem2606",
+   "ma": "26015698",
+   "ten": "Nguyễn Thị Luận",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 770 - TGD_QTR_DHA - 01 Hùng Vương",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "thuyle.00",
+   "ma": "26015768",
+   "ten": "Lê Thị Thúy",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 1192 - ĐML_QTR_DHA - 11 Trần Hưng Đạo",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "ntayw14",
+   "ma": "26035989",
+   "ten": "Trần Thái Hùng",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "Cellphones - HTV - 05 Hùng Vương, Phú Hội, Thừa Thiên Huế",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "maythor1504",
+   "ma": "26036143",
+   "ten": "Nguyễn Ngọc Minh Châu",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "Viettel - HUE19 - 07 Bến Nghé, Phú Hội, Thành phố Huế",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "ngocanh.tran107",
+   "ma": "26056684",
+   "ten": "Trần Thị Ngọc Ánh",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "TGDĐ - 265 - TGD_TTH_HUE - 57 Bà Triệu",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "haox2chua_cay",
+   "ma": "26056740",
+   "ten": "Đặng Thị Khánh Linh",
+   "sale": "Trương Văn Trọng Nguyên",
+   "shop": "TGDĐ - 2420 - ĐMM_TTH_QDI - Nguyễn Vịnh (Sịa)",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "klynn189.3",
+   "ma": "26056740",
+   "ten": "Đặng Thị Khánh Linh",
+   "sale": "Trương Văn Trọng Nguyên",
+   "shop": "TGDĐ - 2420 - ĐMM_TTH_QDI - Nguyễn Vịnh (Sịa)",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "thuysang0611",
+   "ma": "26066939",
+   "ten": "Đặng Thị Thúy Sang",
+   "sale": "Trương Văn Trọng Nguyên",
+   "shop": "TGDĐ - 2050 - ĐMM_TTH_PVA - 08 Kinh Dương Vương",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "nuocmattran1",
+   "ma": "26066976",
+   "ten": "Trần Thị Mỹ Lệ",
+   "sale": "Trần Mạnh Trường",
+   "shop": "Viettel -  QBH3, H, Kiến Giang 01, Lệ Thủy",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "cu.ny6",
+   "ma": "26067020",
+   "ten": "Trần Mạnh Trường",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "Viettel - QBH12, P , 352-354 Lý Thương Kiệt, Đồng Hới",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "kiuyang55",
+   "ma": "26067076",
+   "ten": "Nguyễn Thị Kiều Giang",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "Cellphones - HTV - 117 Trần Hưng Đạo, Quảng Trị",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "nguyqser9aq",
+   "ma": "26077145",
+   "ten": "Nguyễn Quang Huy",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "TGDĐ - 265 - TGD_TTH_HUE - 57 Bà Triệu",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "l.th.nhung28",
+   "ma": "26077160",
+   "ten": "Lê Thị Nhung",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 1272 - TGD_QBI_DHO - 01 Hoàng Diệu",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "tuyetnhung24.08",
+   "ma": "26087457",
+   "ten": "Hồ Thị Tuyết Nhung",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 2279 - ĐMM_QTR_HLA - 75 Hùng Vương",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "anmaikhongpeo",
+   "ma": "20030197",
+   "ten": "Trần Thị Bích Ngọc",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 975 - TGD_QBI_DHO - 127 Trần Hưng Đạo",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "muoioi_muoia",
+   "ma": "25023240",
+   "ten": "Võ Thị Hiền",
+   "sale": "Đặng Hữu Hà",
+   "shop": "TGDĐ - 3521 - ĐMM_QTR_VLI - 155 Lê Duẩn (Hồ Xá)",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "oppo.shop.mx.qung",
+   "ma": "26036067",
+   "ten": "Nguyễn Thị Thùy Linh",
+   "sale": "Nguyễn Văn Dũng",
+   "shop": "TGDĐ - 2767 - ĐMM_QBI_QTR - Quảng Tùng",
+   "tinh": "Quảng Bình"
+  },
+  {
+   "h": "oppodienmayxanhvinhthanh",
+   "ma": "26097671",
+   "ten": "Trần Mai Thanh Trúc",
+   "sale": "Ngô Tùng Sinh",
+   "shop": "TGDĐ - 9329 - ĐMM_TTH_PVA - Vinh Thanh",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "hongquan2.123",
+   "ma": "26097672",
+   "ten": "Trần Thanh Thảo",
+   "sale": "Ngô Văn Phú",
+   "shop": "Hồng Quân 2 - Quảng Trị - Lê Duẫn, Thị trấn Hồ Xá, Tỉnh Quảng Trị",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "nhyyoi",
+   "ma": "26097791",
+   "ten": "Trần Thị Phương Nhi",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "TGDĐ - 1160 - TGD_TTH_HUE - 02 Nguyễn Sinh Cung",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "minhhuynlth",
+   "ma": "26097849",
+   "ten": "Lê Thị Minh Huyền",
+   "sale": "Trương Văn Trọng Nguyên",
+   "shop": "TGDĐ - 2488 - ĐMM_TTH_HUE - 128A Lý Thái Tổ",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "_yennhine",
+   "ma": "26097880",
+   "ten": "Đặng Thị Yến Nhi",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "TGDĐ - 1117 - TGD_TTH_HUE - 101 Bùi Thị Xuân",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "tamneiuiu",
+   "ma": "26097901",
+   "ten": "Lê Thị Thu Tâm",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "TGDĐ - 934 - TGD_TTH_HUE - 254 Nguyễn Trãi",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "phc.thnh118",
+   "ma": "26107916",
+   "ten": "Trương Phúc Thịnh",
+   "sale": "Lương Tấn Quang Hoàng",
+   "shop": "TGDĐ - 497 - ĐML_TTH_HUE - 01 Đường Hà Nội",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "hdieen1410",
+   "ma": "26107949",
+   "ten": "Nguyễn Dũng Hương Duyên",
+   "sale": "Đặng Hữu Hà",
+   "shop": "Cellphones - HTV - Số 11 Hùng Vương, phường Đông Hà, Quảng Trị",
+   "tinh": "Quảng Trị"
+  },
+  {
+   "h": "oppodienmayxanhloctrihue",
+   "ma": "26107972",
+   "ten": "Huỳnh Thị Ty",
+   "sale": "Ngô Tùng Sinh",
+   "shop": "TGDĐ - 13724 - ĐMS_TTH_PLO - Lộc Trì",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "lingmy_2602",
+   "ma": "26108021",
+   "ten": "Lê Thị Mỹ Linh",
+   "sale": "Ngô Tùng Sinh",
+   "shop": "TGDĐ - 8014 - ĐMS_TTH_PLO - Lộc Thủy",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
+   "h": "21th.01",
+   "ma": "26108097",
+   "ten": "Hoàng Thị Phước Thiện",
+   "sale": "Ngô Văn Phú",
+   "shop": "Thanh Bình - Quảng Trị - 244 Trần Hưng Đạo, Thị xã Quảng Trị, Tỉnh Quảng Trị",
+   "tinh": "Quảng Trị"
+  }
+ ],
+ "chua_kenh": [
+  {
+   "Code": "26118192",
+   "Họ và Tên": "Lê Thị Yến",
+   "Sale": "Trương Văn Trọng Nguyên",
+   "Shop": "TGDĐ - 8092 - ĐMS_TTH_HTR - Bình Tiến",
+   "Tỉnh": "Thừa Thiên Huế"
+  },
+  {
+   "Code": "26118248",
+   "Họ và Tên": "Lê Thị Lương Nguyên",
+   "Sale": "Trần Mạnh Trường",
+   "Shop": "TGDĐ - 1098 - TGD_QBI_LTH - Hùng Vương (Kiến Giang)",
+   "Tỉnh": "Quảng Bình"
+  },
+  {
+   "Code": "26118289",
+   "Họ và Tên": "Phan Viết Lưu Khánh",
+   "Sale": "Ngô Tùng Sinh",
+   "Shop": "TGDĐ - 364 - ĐML_TTH_HTH - 1110 Nguyễn Tất Thành",
+   "Tỉnh": "Thừa Thiên Huế"
+  },
+  {
+   "Code": "26118290",
+   "Họ và Tên": "Trương Tiến Đạt",
+   "Sale": "Trần Mạnh Trường",
+   "Shop": "TGDĐ - 2745 - ĐMM_QBI_QNI - Gia Ninh",
+   "Tỉnh": "Quảng Bình"
+  },
+  {
+   "Code": "25105071",
+   "Họ và Tên": "Phan Thị Thùy Dương",
+   "Sale": "Trần Mạnh Trường",
+   "Shop": "FPT-QBH Tổ 8 Kiến Giang",
+   "Tỉnh": "Quảng Bình"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+# Robot doc TikTok moi sang tren may GitHub (khong can may Mac bat).
+# 6:00, 7:30, 9:00 gio VN. Ngay nao link da co so hom nay roi thi cac lan sau bo qua.
+# Doc duoc tu 70% kenh tro len moi day so len link, duoi muc do thi giu so cu.
+name: Robot TikTok moi sang
+on:
+  schedule:
+    - cron: "0 23 * * *"
+    - cron: "30 0 * * *"
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      day_len:
+        description: "Day so len link (true) hay chi chay thu (false)"
+        default: "true"
+permissions:
+  contents: write
+concurrency:
+  group: robot
+  cancel-in-progress: false
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      TZ: Asia/Ho_Chi_Minh
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hom nay link da co so chua
+        id: kt
+        run: |
+          HOM=$(python3 -c "import json;print(json.load(open('data/channels.json'))[0]['captured_at'][:10])")
+          echo "Link dang co so ngay $HOM, hom nay $(date +%F)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$HOM" = "$(date +%F)" ]; then echo "bo=1" >> $GITHUB_OUTPUT; fi
+      - uses: actions/setup-python@v5
+        if: steps.kt.outputs.bo != '1'
+        with:
+          python-version: "3.12"
+      - name: Cai yt-dlp
+        if: steps.kt.outputs.bo != '1'
+        run: pip install -q -U yt-dlp openpyxl
+      - name: Robot doc kenh
+        if: steps.kt.outputs.bo != '1'
+        working-directory: cloud/robot_ytdlp
+        run: |
+          python robot.py
+          python xuat_dashboard.py
+          python do_chinh_xac.py | tee /tmp/do.json
+          DOC=$(python -c "import json;d=json.load(open('/tmp/do.json'));print(d['kenh_doc_duoc']*100//max(1,d['tong_kenh']))")
+          echo "DOC_DUOC=$DOC" >> $GITHUB_ENV
+          echo "### Đọc được $DOC% kênh" >> $GITHUB_STEP_SUMMARY
+      - name: Day so len link
+        if: steps.kt.outputs.bo != '1' && env.DOC_DUOC >= 70 && (github.event_name == 'schedule' || inputs.day_len == 'true')
+        run: |
+          cd cloud/robot_ytdlp
+          cp dashboard/tiktok_channels.json ../../data/channels.json
+          cp dashboard/tiktok_videos.json ../../data/videos.json
+          cp /tmp/do.json ../../data/meta.json
+          python noi_dung.py && cp dashboard/noi_dung.json ../../data/noi_dung.json
+          python de_xuat.py && cp dashboard/de_xuat.json ../../data/de_xuat.json
+          ls data/20??-??-??.json | head -n -7 | xargs -r git rm -q
+          cd ../..
+          git add data cloud/robot_ytdlp/data
+          git -c user.name="kvh-robot" -c user.email="kvh-robot@users.noreply.github.com" commit -qm "Số ngày $(date '+%d/%m/%Y %H:%M') (GitHub)" || { echo "Khong co so moi"; exit 0; }
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && echo "DA DAY LEN WEB" && exit 0; sleep 10; done
+          exit 1
