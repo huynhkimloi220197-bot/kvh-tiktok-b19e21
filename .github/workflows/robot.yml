@@ -1,12 +1,12 @@
 # Robot doc TikTok moi sang tren may GitHub (khong can may Mac bat).
-# 6:00, 7:30, 9:00 gio VN. Ngay nao link da co so hom nay roi thi cac lan sau bo qua.
+# 6:13, 7:43, 9:13 gio VN (tranh phut tron, GitHub hay bo lich luc dong). Ngay nao link da co so hom nay roi thi cac lan sau bo qua.
 # Doc duoc tu 70% kenh tro len moi day so len link, duoi muc do thi giu so cu.
 name: Robot TikTok moi sang
 on:
   schedule:
-    - cron: "0 23 * * *"
-    - cron: "30 0 * * *"
-    - cron: "0 2 * * *"
+    - cron: "13 23 * * *"
+    - cron: "43 0 * * *"
+    - cron: "13 2 * * *"
   workflow_dispatch:
     inputs:
       day_len:
