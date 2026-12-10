@@ -71,7 +71,7 @@ function build(channels, videos, meta, allVideos) {
     else if (g.cao) { status = 'Có video trên 1.000 view, giữ cách làm'; tone = 'good'; }
     else if (n >= 3 && g.thap > g.cao + g.giua) status = 'Đa số video dưới 300 view, cần sửa 3 giây đầu';
     else status = 'Đăng đều';
-    byCh.push({month, handle: c.handle || '', name: c.name || c.handle, sale: c.sale || 'Chưa gán Sale', state,
+    byCh.push({month, ma: c.ma || '', handle: c.handle || '', name: c.name || c.handle, sale: c.sale || 'Chưa gán Sale', state,
       videos: found ? n : null, views: found ? views : null, likes: found ? sum('likes') : null, comments: found ? sum('comments') : null,
       shares: found ? sum('shares') : null, inter: found ? inter : null, er: found && views ? inter / views : null,
       followers: c.followers, last_post: c.last_post, note: c.note, ...g, status, tone});
@@ -572,10 +572,17 @@ function renderV20() {
   const cur = capY === yy && capM === mm, past = yy * 12 + mm < capY * 12 + capM;
   const d = cur ? capD : past ? days : 0, can = Math.ceil(V20 * d / days), left = Math.max(1, days - d + (cur ? 1 : 0));
   const allN = {}; if (RAW) for (const v of RAW.v) if (v.month === S.month) allN[v.handle] = (allN[v.handle] || 0) + 1;
-  const rows = inSale(inMonth(D.byCh)).map((r) => {
+  // gộp theo PG (giống Central): PG có 2 kênh tính chung 1 mục tiêu 20 video
+  const nhom = {}; for (const r of inSale(inMonth(D.byCh))) (nhom[r.ma || r.name] = nhom[r.ma || r.name] || []).push(r);
+  const pgs = Object.values(nhom).map((rs) => {
+    const tot = rs.filter((r) => r.state !== 'Chưa có kênh' && r.state !== 'Không tìm thấy'), b = tot[0] || rs[0];
+    return {...b, hs: rs.map((r) => r.handle).filter(Boolean), handle: rs.map((r) => r.handle).filter(Boolean).join(' + '),
+      videos: tot.length ? tot.reduce((a, r) => a + (r.videos || 0), 0) : b.videos};
+  });
+  const rows = pgs.map((r) => {
     const n = r.videos || 0, nok = r.state === 'Chưa có kênh' || r.state === 'Không tìm thấy';
     const st = nok ? r.state : n >= V20 ? 'Đạt' : n >= can ? 'Đúng nhịp' : 'Chậm nhịp';
-    return {...r, n, nok, st, thieu: Math.max(0, V20 - n), moi: n >= V20 || nok || past ? null : (V20 - n) / left, all: allN[r.handle] || 0};
+    return {...r, n, nok, st, thieu: Math.max(0, V20 - n), moi: n >= V20 || nok || past ? null : (V20 - n) / left, all: r.hs.reduce((a, h) => a + (allN[h] || 0), 0)};
   });
   const cnt = (k) => rows.filter((r) => r.st === k).length;
   const ok = rows.filter((r) => !r.nok), tong = ok.reduce((a, r) => a + Math.min(V20, r.n), 0);
