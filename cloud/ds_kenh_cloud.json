@@ -225,6 +225,14 @@
    "tinh": "Huế"
   },
   {
+   "h": "tonioppo.02",
+   "ma": "25033414",
+   "ten": "Trần Lê Tố Ni",
+   "sale": "Dương Thế Toàn",
+   "shop": "Nhất Trung - Huế - Thôn Xuân Sơn - Xã Lộc Sơn -Huyện Phú Lộc -Tỉnh Thừa Thiên Huế.",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
    "h": "tnitrn",
    "ma": "25033414",
    "ten": "Trần Lê Tố Ni",
@@ -535,6 +543,14 @@
    "sale": "Ngô Văn Phú",
    "shop": "Thanh Bình - Quảng Trị - 244 Trần Hưng Đạo, Thị xã Quảng Trị, Tỉnh Quảng Trị",
    "tinh": "Quảng Trị"
+  },
+  {
+   "h": "duongt_1403",
+   "ma": "25105071",
+   "ten": "Phan Thị Thùy Dương",
+   "sale": "Trần Mạnh Trường",
+   "shop": "FPT-QBH Tổ 8 Kiến Giang",
+   "tinh": "Quảng Bình"
   }
  ],
  "chua_kenh": [
@@ -564,13 +580,6 @@
    "Họ và Tên": "Trương Tiến Đạt",
    "Sale": "Trần Mạnh Trường",
    "Shop": "TGDĐ - 2745 - ĐMM_QBI_QNI - Gia Ninh",
-   "Tỉnh": "Quảng Bình"
-  },
-  {
-   "Code": "25105071",
-   "Họ và Tên": "Phan Thị Thùy Dương",
-   "Sale": "Trần Mạnh Trường",
-   "Shop": "FPT-QBH Tổ 8 Kiến Giang",
    "Tỉnh": "Quảng Bình"
   }
  ]
