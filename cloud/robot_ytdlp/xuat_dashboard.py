@@ -20,12 +20,14 @@ def main():
     luc = dt.datetime.fromisoformat(moi["capNhat"]).replace(tzinfo=VN)
     cu = {r["h"]: r for r in json.load(open(CU, encoding="utf-8"))["ket_qua"]}
     # 09/12: kenh hom nay robot doc loi -> lay lan doc thanh cong gan nhat trong 7 ngay (thay vi so 05/11)
+    dang_lam_h = {k["h"] for k in kenh}
     bu = {}
     for fc in sorted(glob.glob(os.path.join(HERE, "data", "20*.json")))[-8:-1][::-1]:
         try: dcu = json.load(open(fc, encoding="utf-8"))
         except Exception: continue
         for h, r in dcu["kenh"].items():
-            if h not in bu and not r.get("loi") and (h not in moi["kenh"] or moi["kenh"][h].get("loi")):
+            # 11/12: chi bu cho kenh dang lam (kenh doi ten thi ten cu khong con trong danh sach, khong bu nua)
+            if h in dang_lam_h and h not in bu and not r.get("loi") and (h not in moi["kenh"] or moi["kenh"][h].get("loi")):
                 bu[h] = (os.path.basename(fc)[:10], r)
     for h, (ngay_bu, r) in bu.items():
         moi["kenh"][h] = dict(r, bu_ngay=ngay_bu, loi_hom_nay=(moi["kenh"].get(h) or {}).get("loi", "chua doc"))
@@ -39,7 +41,8 @@ def main():
             vid[v["id"]] = {"id": v["id"], "h": h, "date": d, "views": v.get("v") or 0, "likes": v.get("l") or 0,
                             "comments": v.get("c") or 0, "shares": v.get("s") or 0, "saves": None,
                             "kind": "Ảnh" if v.get("img") else "Video", "cap": v.get("desc") or ""}
-    for h, r in moi["kenh"].items():                              # so robot moi de len
+    # kenh bu (so cu) xu ly truoc, kenh doc hom nay xu ly sau de so moi luon de len
+    for h, r in sorted(moi["kenh"].items(), key=lambda kv: 0 if kv[1].get("bu_ngay") else 1):   # so robot moi de len
         for v in r.get("video", []):
             o = vid.get(v["id"], {})
             vid[v["id"]] = {"id": v["id"], "h": h, "date": v["ngay"] or o.get("date", ""), "views": v["view"],
