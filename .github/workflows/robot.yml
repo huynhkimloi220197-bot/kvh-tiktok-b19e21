@@ -53,6 +53,7 @@ jobs:
         if: steps.kt.outputs.bo != '1' && env.DOC_DUOC >= 70 && (github.event_name == 'schedule' || inputs.day_len == 'true')
         run: |
           cd cloud/robot_ytdlp
+          python kiem_tra.py ../../data/videos.json || { echo "KIEM TRA LOI: khong dua so len link"; exit 1; }
           cp dashboard/tiktok_channels.json ../../data/channels.json
           cp dashboard/tiktok_videos.json ../../data/videos.json
           cp /tmp/do.json ../../data/meta.json
