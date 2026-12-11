@@ -58,9 +58,13 @@ def kenh_dang_lam():
     ns = doc_ns()
     kenh = json.load(open(os.path.join(GOC, "kenh.json"), encoding="utf-8"))
     giu, loai = [], []
+    # 11/12/2026: nguoi da len Sale (status "SALE ...") khong tinh, du file PG con ghi Dang lam. Tai khoan Sale khong tinh vao tracking PG.
+    sale_ma = {str(k.get("ma")).strip() for k in kenh if str(k.get("status") or "").upper().startswith("SALE")}
     for k in kenh:
         ma = str(k.get("ma")).strip()
         d = ds.get(ma)
+        if ma in sale_ma:
+            loai.append((k["h"], k.get("ten"), k.get("status"))); continue
         if str(k.get("status") or "").upper().startswith("OFF") and not (ds.get(ma) and str(ds[ma].get("Trạng thái") or "").strip().lower() == "đang làm"):
             loai.append((k["h"], k.get("ten"), k.get("status"))); continue
         if str(k.get("status") or "").lower().startswith("đang làm") or dang_lam(ma, ds, ns):
@@ -70,7 +74,7 @@ def kenh_dang_lam():
         else:
             loai.append((k["h"], k.get("ten"), d.get("Trạng thái") if d else (ns.get(ma, ("", "không có trong danh sách"))[1])))
     co = {str(k.get("ma")).strip() for k in giu}
-    chua = [d for c, d in ds.items() if dang_lam(c, ds, ns) and c not in co]
+    chua = [d for c, d in ds.items() if dang_lam(c, ds, ns) and c not in co and c not in sale_ma]
     return giu, chua, loai
 
 

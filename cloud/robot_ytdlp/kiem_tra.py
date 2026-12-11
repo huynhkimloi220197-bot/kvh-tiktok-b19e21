@@ -19,7 +19,7 @@ try:
 except Exception:
     cu = []
 ids_moi = {v["id"] for v in moi}
-ids_raw = {v["id"] for r in raw.values() if not r.get("loi") for v in r.get("video", [])}
+ids_raw = {v["id"] for h, r in raw.items() if "@" + h in kenh and not r.get("loi") for v in r.get("video", [])}
 loi, bao = [], []
 
 # 1. doc duoc ma khong dua len
