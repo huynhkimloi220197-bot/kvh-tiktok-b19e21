@@ -22,7 +22,8 @@ def main():
     # 09/12: kenh hom nay robot doc loi -> lay lan doc thanh cong gan nhat trong 7 ngay (thay vi so 05/11)
     dang_lam_h = {k["h"] for k in kenh}
     bu = {}
-    for fc in sorted(glob.glob(os.path.join(HERE, "data", "20*.json")))[-8:-1][::-1]:
+    # 12/12: khong gioi han 7 ngay nua - kenh chet han (doi ten/xoa) van giu lan doc tot cuoi cung
+    for fc in sorted(glob.glob(os.path.join(HERE, "data", "20*.json")))[:-1][::-1]:
         try: dcu = json.load(open(fc, encoding="utf-8"))
         except Exception: continue
         for h, r in dcu["kenh"].items():
