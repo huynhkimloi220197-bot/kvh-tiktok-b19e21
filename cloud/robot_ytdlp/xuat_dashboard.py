@@ -30,6 +30,19 @@ def main():
             # 11/12: chi bu cho kenh dang lam (kenh doi ten thi ten cu khong con trong danh sach, khong bu nua)
             if h in dang_lam_h and h not in bu and not r.get("loi") and (h not in moi["kenh"] or moi["kenh"][h].get("loi")):
                 bu[h] = (os.path.basename(fc)[:10], r)
+    # 12/12: file luu lan doc tot cuoi cua moi kenh (cloud chi giu 7 file ngay, nen can file nay)
+    ftc = os.path.join(HERE, "data", "doc_tot_cuoi.json")
+    try: tot = json.load(open(ftc, encoding="utf-8"))
+    except Exception: tot = {}
+    for h, (ngay, r) in tot.items():
+        if h in dang_lam_h and h not in bu and (h not in moi["kenh"] or moi["kenh"][h].get("loi")):
+            bu[h] = (ngay, r)
+    for h, r in moi["kenh"].items():
+        if not r.get("loi") and not r.get("bu_ngay"):
+            tot[h] = (os.path.basename(f)[:10], r)
+    for h, (ngay, r) in bu.items():
+        if h not in tot or tot[h][0] < ngay: tot[h] = (ngay, r)
+    json.dump(tot, open(ftc, "w", encoding="utf-8"), ensure_ascii=False)
     for h, (ngay_bu, r) in bu.items():
         moi["kenh"][h] = dict(r, bu_ngay=ngay_bu, loi_hom_nay=(moi["kenh"].get(h) or {}).get("loi", "chua doc"))
     ff = sorted(glob.glob(os.path.join(HERE, "data", "follow_*.json")))
