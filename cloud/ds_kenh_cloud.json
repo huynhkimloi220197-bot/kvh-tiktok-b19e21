@@ -138,8 +138,8 @@
   },
   {
    "h": "opposhop.maihuy",
-   "ma": "23047849",
-   "ten": "Võ Thị Dung",
+   "ma": "25023298",
+   "ten": "Mai Thị Bích Hạnh",
    "sale": "Dương Thế Toàn",
    "shop": "Mai Huy - Huế - 347 Lý Thánh Tông",
    "tinh": "Thừa Thiên Huế"
@@ -215,14 +215,6 @@
    "sale": "Ngô Văn Phú",
    "shop": "Hồng Quân 1 - Quảng Trị - Hùng Vương, Thị Trấn Hồ Xá, Tỉnh Quảng Trị",
    "tinh": "Quảng Trị"
-  },
-  {
-   "h": "maihanh2196",
-   "ma": "25023298",
-   "ten": "Mai Thị Bích Hạnh",
-   "sale": "Dương Thế Toàn",
-   "shop": "Mai Huy - Huế - 347 Lý Thánh Tông",
-   "tinh": "Thừa Thiên Huế"
   },
   {
    "h": "ymeuhk",
@@ -546,6 +538,13 @@
   }
  ],
  "chua_kenh": [
+  {
+   "Code": "23047849",
+   "Họ và Tên": "Võ Thị Dung",
+   "Sale": "Dương Thế Toàn",
+   "Shop": "Mai Huy - Huế - 347 Lý Thánh Tông",
+   "Tỉnh": "Thừa Thiên Huế"
+  },
   {
    "Code": "26118192",
    "Họ và Tên": "Lê Thị Yến",
