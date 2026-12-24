@@ -18,7 +18,7 @@ let D = null;                                  // tất cả số đã tính
 const S = {month: '', sale: '', sort: 'views', dir: -1, q: '', tag: 'kv'};
 // hashtag theo dõi: mặc định video có 1 trong 4 hashtag OPPO của KV
 const TAG_KV = ['#oppomientrung', '#oppohue', '#oppoquangtri', '#oppoquangbinh'];
-const TAGS = [['kv', '1 trong 4 hashtag OPPO KV'], ['#oppomientrung', '#OPPOMIENTRUNG'], ['#oppohue', '#OPPOHUE'], ['#oppoquangtri', '#OPPOQUANGTRI'], ['#oppoquangbinh', '#OPPOQUANGBINH'], ['', 'Tất cả video']];
+const TAGS = [['kv', '1 trong 4 hashtag OPPO KV'], ['#oppomientrung', '#OPPOMIENTRUNG'], ['#oppohue', '#OPPOHUE'], ['#oppoquangtri', '#OPPOQUANGTRI'], ['#oppoquangbinh', '#OPPOQUANGBINH'], ['#vor17', '#VOR17 (theo dõi từ 24/12)'], ['', 'Tất cả video']];
 const hasTag = (v, t) => {
   if (!t) return true;
   const tu = (v.tags || '').toLowerCase().split(/[^#\p{L}\p{N}_]+/u);
