@@ -363,7 +363,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 /* thẻ (tab): mỗi lần chỉ hiện một phần trang */
 let TAB = (location.hash || '').slice(1);
 function showTab(t, push) {
-  const ok = ['tong', 'v20', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
+  const ok = ['tong', 'v20', 'vor', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
   if (!ok.includes(t)) t = 'tong';
   TAB = t;
   for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== t || (s.id === 'ket-qua-team' && !S.sale);
@@ -614,6 +614,64 @@ function renderV20() {
 }
 const _render3 = render;
 render = function () { _render3(); renderV20(); showTab(TAB, false); };
+/* Chương trình #OPPOHUE + #VOR17: xếp hạng đủ 10 clip sớm nhất */
+const VOR_DU = 10, VOR_TOP = 13;
+const vorTime = (id) => { try { return Number(BigInt(id) >> 32n) * 1000; } catch (e) { return 0; } };
+const fGio = (ms) => { const d = new Date(ms + 7 * 3600e3); const p = (n) => String(n).padStart(2, '0'); return p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ' ' + p(d.getUTCDate()) + '/' + p(d.getUTCMonth() + 1); };
+const VOR_SAI = (t) => t.some((x) => x !== '#vor17' && x.length >= 4 && /^#v[o0ơô]r?_?1?7?$/u.test(x));
+function renderVOR() {
+  if (!RAW) return;
+  const chs = S.sale ? RAW.c.filter((c) => c.sale === S.sale) : RAW.c;
+  const vids = RAW.v.filter((v) => v.date >= '2026-12-24' && (!S.sale || v.sale === S.sale));
+  const tu = (v) => (v.tags || '').toLowerCase().split(/[^#\p{L}\p{N}_]+/u);
+  const dung = vids.filter((v) => { const t = tu(v); return t.includes('#oppohue') && t.includes('#vor17'); });
+  // gộp theo PG (mã nhân viên), PG có 2 kênh tính chung
+  const pg = {};
+  for (const c of chs) { const k = c.ma || c.name || c.handle; (pg[k] = pg[k] || {name: c.name || c.handle, sale: c.sale || 'Chưa gán Sale', hs: [], ok: false, clips: []}).hs.push(c.handle); if (c.found === true) pg[k].ok = true; }
+  const keyOf = {}; for (const c of chs) keyOf[c.handle] = c.ma || c.name || c.handle;
+  for (const v of dung) { const k = keyOf[v.handle]; if (k && pg[k]) pg[k].clips.push({...v, t: vorTime(v.id)}); }
+  const rows = Object.values(pg);
+  for (const r of rows) { r.clips.sort((a, b) => a.t - b.t); r.n = r.clips.length; r.views = r.clips.reduce((a, v) => a + (v.views || 0), 0); r.t10 = r.n >= VOR_DU ? r.clips[VOR_DU - 1] : null; }
+  const du = rows.filter((r) => r.t10).sort((a, b) => a.t10.t - b.t10.t), co = rows.filter((r) => r.n);
+  set('vor-scope', S.sale ? 'Team ' + S.sale + ': ' + rows.length + ' PG' : 'Cả khu vực: ' + rows.length + ' PG');
+  set('vor-at', D ? D.at.slice(11, 16) + ' ngày ' + fDate(D.at) : '—');
+  set('vor-tong', fNum(dung.length)); set('vor-pg', fNum(co.length)); set('vor-du', fNum(du.length));
+  set('vor-dang', fNum(co.length - du.length)); set('vor-chua', fNum(rows.length - co.length));
+  set('vor-top-note', du.length ? 'Đã có ' + du.length + ' PG đủ 10 clip, ' + Math.min(VOR_TOP, du.length) + ' bạn đầu được đánh dấu Top ' + VOR_TOP + '.' : 'Chưa có PG nào đủ 10 clip.');
+  const rk = $('vor-rank'); rk.replaceChildren();
+  du.forEach((r, i) => {
+    const top = i < VOR_TOP, hang = el('span', 'tk-pill ' + (top ? 'ok' : 'mute'), top ? 'Top ' + (i + 1) : String(i + 1));
+    const tr = row([[hang, 'n', 'Hạng'], [r.name, top ? 'b' : '', 'PG'], [r.sale, '', 'Team Sale'], [fNum(r.n), 'n', 'Số clip'], [fGio(r.t10.t), '', 'Clip thứ 10 lúc'], [fNum(r.views), 'n', 'Tổng view'], [link(r.t10.link, 'Xem'), '', 'Clip thứ 10']]);
+    rk.append(tr);
+  });
+  if (!du.length) rk.append(row([['Chưa có PG nào đủ 10 clip.', '', '']]));
+  const teams = {}; for (const r of rows) (teams[r.sale] = teams[r.sale] || []).push(r);
+  const tb = $('vor-team'); tb.replaceChildren();
+  const bar = (p) => { const t = el('div', 'tk-track'); const b = el('div', 'tk-bar'); b.style.width = Math.min(100, p) + '%'; t.append(b); const w = el('div', 'tk-v20bar'); w.append(t, el('small', '', Math.round(p) + '%')); return w; };
+  for (const [t, rs] of Object.entries(teams).sort((a, b) => b[1].reduce((x, r) => x + r.n, 0) - a[1].reduce((x, r) => x + r.n, 0) || a[0].localeCompare(b[0], 'vi'))) {
+    const c = rs.filter((r) => r.n).length;
+    tb.append(row([[t, '', 'Team Sale'], [fNum(rs.length), 'n', 'PG'], [fNum(c), 'n', 'PG có clip'], [fNum(rs.filter((r) => r.t10).length), 'n', 'Đủ 10 clip'], [fNum(rs.reduce((a, r) => a + r.n, 0)), 'n', 'Tổng clip'], [bar(rs.length ? c / rs.length * 100 : 0), '', 'Tỉ lệ PG tham gia']]));
+  }
+  const cb = $('vor-chua-du'); cb.replaceChildren();
+  const chua = rows.filter((r) => !r.t10).sort((a, b) => b.n - a.n || a.sale.localeCompare(b.sale, 'vi') || a.name.localeCompare(b.name, 'vi'));
+  for (const r of chua) {
+    const last = r.clips[r.clips.length - 1];
+    cb.append(row([[r.name, '', 'PG'], [r.sale, '', 'Team Sale'], [r.ok ? r.hs.filter(Boolean).join(' + ') : (r.hs.filter(Boolean).length ? 'Robot chưa đọc được kênh' : 'Chưa khai báo kênh'), '', 'Kênh'], [fNum(r.n), 'n b', 'Số clip'], [fNum(VOR_DU - r.n), 'n', 'Còn thiếu'], [last ? link(last.link, fGio(last.t)) : '—', '', 'Clip gần nhất']]));
+  }
+  if (!chua.length) cb.append(row([['Tất cả PG đã đủ 10 clip.', '', '']]));
+  const lb = $('vor-loi'); lb.replaceChildren();
+  const loi = [];
+  for (const v of vids) {
+    const t = tu(v), hue = t.includes('#oppohue'), vor = t.includes('#vor17');
+    if (vor && !hue) loi.push([v, 'Thiếu #OPPOHUE']);
+    else if (hue && !vor && VOR_SAI(t)) loi.push([v, 'Gắn sai #VOR17']);
+  }
+  loi.sort((a, b) => b[0].date.localeCompare(a[0].date));
+  for (const [v, why] of loi) lb.append(row([[fDay(v.date), '', 'Ngày'], [v.name, '', 'PG'], [v.sale, '', 'Team Sale'], [v.tags || '—', '', 'Hashtag đang có'], [el('span', 'tk-pill bad', why), '', 'Lỗi'], [link(v.link, 'Xem'), '', 'Video']]));
+  if (!loi.length) lb.append(row([['Không có clip nào gắn thiếu hoặc sai.', '', '']]));
+}
+const _render4 = render;
+render = function () { _render4(); renderVOR(); showTab(TAB, false); };
 showTab(TAB, false);
 load(false);
 })();

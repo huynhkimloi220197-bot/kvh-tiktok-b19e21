@@ -29,6 +29,7 @@
     <button type="button" data-go="tong" class="on">Tổng quan</button>
     <button type="button" data-go="dx" class="tk-dxbtn">Đề xuất xây kênh</button>
     <button type="button" data-go="v20" class="tk-dxbtn">Tiến độ 20 video</button>
+    <button type="button" data-go="vor" class="tk-dxbtn">#OPPOHUE + #VOR17</button>
     <button type="button" data-go="top">Top PG</button>
     <button type="button" data-go="oppo">Video OPPO</button>
     <button type="button" data-go="nd">Nội dung kênh</button>
@@ -78,6 +79,28 @@
     <h3>Từng PG</h3>
     <div class="tk-scroll"><table><thead><tr><th>PG</th><th>Team Sale</th><th>Kênh</th><th>Video đạt</th><th>Tiến độ</th><th>Còn thiếu</th><th>Cần mỗi ngày</th><th>Mọi video trong tháng</th><th>Trạng thái</th></tr></thead><tbody id="v20-pg"></tbody></table></div>
     <p class="tk-note">Video đạt là video trong tháng có gắn hashtag đang chọn ở ô Hashtag phía trên. Mặc định là video có 1 trong 4 hashtag #OPPOMIENTRUNG, #OPPOHUE, #OPPOQUANGTRI, #OPPOQUANGBINH; chọn "Tất cả video" để đếm mọi video. Robot đếm lại mỗi sáng. PG chưa có kênh hoặc kênh không tìm thấy: báo anh Lợi để cập nhật kênh.</p>
+  </section>
+
+  <section class="tk-card tk-v20" id="vor17" data-tab="vor">
+    <h2>Chương trình #OPPOHUE + #VOR17 · từ 24/12</h2>
+    <p class="tk-sum2"><span id="vor-scope">—</span> · chỉ tính clip gắn <b>đủ cả #OPPOHUE và #VOR17</b>. Số đọc lúc <b id="vor-at">—</b>.</p>
+    <div class="tk-kpis">
+      <div class="tk-kpi c"><small>Tổng clip đủ 2 hashtag</small><span class="tk-big" id="vor-tong">—</span><small>của <span id="vor-pg">—</span> PG</small></div>
+      <div class="tk-kpi c"><small>Đủ 10 clip</small><span class="tk-big" id="vor-du">—</span><small>PG</small></div>
+      <div class="tk-kpi"><small>Có clip, chưa đủ 10</small><span class="tk-big" id="vor-dang">—</span><small>PG</small></div>
+      <div class="tk-kpi r"><small>Chưa có clip nào</small><span class="tk-big" id="vor-chua">—</span><small>PG</small></div>
+    </div>
+    <h3>Xếp hạng đủ 10 clip sớm nhất</h3>
+    <p class="tk-note">Xếp theo giờ đăng clip thứ 10 (giờ TikTok ghi nhận). <span id="vor-top-note">—</span></p>
+    <div class="tk-scroll"><table><thead><tr><th class="n">Hạng</th><th>PG</th><th>Team Sale</th><th class="n">Số clip</th><th>Clip thứ 10 lúc</th><th class="n">Tổng view</th><th>Clip thứ 10</th></tr></thead><tbody id="vor-rank"></tbody></table></div>
+    <h3>Theo team Sale</h3>
+    <div class="tk-scroll"><table><thead><tr><th>Team Sale</th><th class="n">PG</th><th class="n">PG có clip</th><th class="n">Đủ 10 clip</th><th class="n">Tổng clip</th><th>Tỉ lệ PG tham gia</th></tr></thead><tbody id="vor-team"></tbody></table></div>
+    <h3>PG chưa đủ 10 clip</h3>
+    <div class="tk-scroll"><table><thead><tr><th>PG</th><th>Team Sale</th><th>Kênh</th><th class="n">Số clip</th><th class="n">Còn thiếu</th><th>Clip gần nhất</th></tr></thead><tbody id="vor-chua-du"></tbody></table></div>
+    <h3>Clip cần sửa hashtag</h3>
+    <p class="tk-note">Clip có #VOR17 nhưng thiếu #OPPOHUE, hoặc có #OPPOHUE nhưng gắn sai #VOR17 (ví dụ #VOR 17, #V0R17, #VOR7). Các clip này chưa được tính.</p>
+    <div class="tk-scroll"><table><thead><tr><th>Ngày</th><th>PG</th><th>Team Sale</th><th>Hashtag đang có</th><th>Lỗi</th><th>Video</th></tr></thead><tbody id="vor-loi"></tbody></table></div>
+    <p class="tk-note">Ô Tháng và ô Hashtag phía trên không ảnh hưởng phần này; ô Sale vẫn lọc theo team. Robot đọc mỗi kênh tối đa 100 video gần nhất, kênh lỗi hoặc chưa khai báo sẽ không có số.</p>
   </section>
 
   <section class="tk-card tk-best" id="top-truyen-thong" data-tab="top">
@@ -191,6 +214,6 @@
     </ul>
   </details>
 </div>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>
