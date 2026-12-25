@@ -363,7 +363,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 /* thẻ (tab): mỗi lần chỉ hiện một phần trang */
 let TAB = (location.hash || '').slice(1);
 function showTab(t, push) {
-  const ok = ['tong', 'v20', 'vor', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
+  const ok = ['tong', 'v20', 'vor', 'dd', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
   if (!ok.includes(t)) t = 'tong';
   TAB = t;
   for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== t || (s.id === 'ket-qua-team' && !S.sale);
@@ -672,6 +672,60 @@ function renderVOR() {
 }
 const _render4 = render;
 render = function () { _render4(); renderVOR(); showTab(TAB, false); };
+/* Đường đua TikTok KV Huế: Top Tuần, Top Tháng (số do robot tính sẵn trong data/duong_dua.json) */
+const DD = {that: null, thu: null, nguon: null, ky: null};
+const fTien = (n) => num.format(n) + 'đ';
+const fD2 = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
+const DD_TT = {chot: 'Đã chốt', dang_chay: 'Đang chạy, số tạm tính', chua_toi: 'Chưa bắt đầu', xem_thu: 'Xem thử'};
+async function loadDD() {
+  const t = '?t=' + Date.now();
+  [DD.that, DD.thu] = await Promise.all(['data/duong_dua.json', 'data/duong_dua_thu.json'].map((p) => fetch(p + t, {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).catch(() => null)));
+  renderDD();
+}
+function renderDD() {
+  const box = $('duong-dua'); if (!box) return;
+  const nguon = $('dd-nguon'); nguon.replaceChildren();
+  const opts = [['that', DD.that ? 'Tháng ' + DD.that.thang : null], ['thu', DD.thu ? 'Xem thử bằng số tháng ' + DD.thu.thang : null]].filter((x) => x[1]);
+  if (!opts.length) { set('dd-sum', 'Chưa có số Đường đua, robot sẽ tính từ lần đọc tới.'); return; }
+  if (!opts.some((x) => x[0] === DD.nguon)) DD.nguon = DD.that && DD.that.thang_kq.trang_thai === 'chua_toi' && DD.thu ? 'thu' : opts[0][0];
+  for (const [k, lab] of opts) { const b = el('button', k === DD.nguon ? 'on' : '', lab); b.type = 'button'; b.onclick = () => { DD.nguon = k; DD.ky = null; renderDD(); }; nguon.append(b); }
+  const d = DD[DD.nguon];
+  // kỳ mặc định: tuần đang chạy, nếu chưa bắt đầu thì tuần 1
+  const kys = [...d.tuan.map((w) => ({id: 'T' + w.so, lab: 'Tuần ' + w.so + ' · ' + fD2(w.tu) + '–' + fD2(w.den), ...w, loai: 'tuan'})),
+    {id: 'TH', lab: 'Cả tháng', ...d.thang_kq, loai: 'thang'}];
+  if (!DD.ky || !kys.some((k) => k.id === DD.ky)) DD.ky = (kys.find((k) => k.trang_thai === 'dang_chay' && k.loai === 'tuan') || [...kys].reverse().find((k) => k.loai === 'tuan' && k.trang_thai !== 'chua_toi') || kys[0]).id;
+  const kyb = $('dd-ky'); kyb.replaceChildren();
+  for (const k of kys) { const b = el('button', k.id === DD.ky ? 'on' : '', k.lab + (k.trang_thai === 'chot' ? ' ✓' : '')); b.type = 'button'; b.onclick = () => { DD.ky = k.id; renderDD(); }; kyb.append(b); }
+  const k = kys.find((x) => x.id === DD.ky);
+  set('dd-thang', d.thang);
+  set('dd-sum', (d.xem_thu ? 'Đây là bản xem thử: tính điểm bằng số tháng ' + d.thang + ' để xem trước cách xếp hạng, không trao giải. ' : 'Chương trình chạy từ 1/' + d.thang.replace(/^0/, '') + '. ')
+    + 'Số đọc lúc ' + (d.doc_luc ? d.doc_luc.slice(11, 16) + ' ngày ' + fDate(d.doc_luc) : '—') + '.');
+  const min = k.loai === 'tuan' ? d.toi_thieu.tuan : d.toi_thieu.thang;
+  set('dd-trang-thai', (DD_TT[k.trang_thai] || '') + (k.trang_thai === 'chot' && k.chot_luc ? ' lúc ' + k.chot_luc.slice(11, 16) + ' ngày ' + fDate(k.chot_luc) : '')
+    + ' · Cần tối thiểu ' + min + ' video để xét giải.' + (k.trang_thai === 'dang_chay' ? ' Thứ hạng còn thay đổi tới khi chốt.' : ''));
+  const rows = (k.rows || []).filter((r) => !S.sale || r.sale === S.sale);
+  const win = $('dd-giai'); win.replaceChildren();
+  for (const r of (k.rows || []).filter((x) => x.giai)) {
+    const c = el('div', 'w ' + (r.giai === 'Top 1' || r.giai === 'Giải Nhất' ? 'g1' : 'g2'));
+    c.append(el('small', '', r.giai + (d.xem_thu ? ' (xem thử)' : '')), el('b', '', r.ten), el('small', '', r.sale + ' · ' + fNum(r.diem) + ' điểm'), el('span', 'tien', fTien(r.tien)));
+    win.append(c);
+  }
+  if (!win.children.length) win.append(el('p', 'tk-note', k.trang_thai === 'chua_toi' ? 'Kỳ này chưa bắt đầu.' : 'Chưa có PG đủ điều kiện xét giải.'));
+  const tb = $('dd-bang'); tb.replaceChildren();
+  for (const r of rows) {
+    const vid = r.video + (r.reup ? ' (' + r.reup + ' reup)' : '');
+    const tr = row([[r.hang ? String(r.hang) : '—', 'n', 'Hạng'], [r.ten, r.giai ? 'b' : '', 'PG'], [r.sale, '', 'Team Sale'], [vid, 'n', 'Video'], [fNum(r.view), 'n', 'View'], [fNum(r.tt), 'n', 'Tương tác'],
+      [r.follow_co ? '+' + fNum(r.follow) : '—', 'n', 'Follower tăng'], [fNum(r.diem), 'n b', 'Điểm'],
+      [r.giai ? el('span', 'tk-pill ok', r.giai + ' · ' + (r.tien / 1000) + 'k') : r.du_dk ? '' : el('span', 'tk-pill mute', !r.doc_duoc ? 'Robot chưa đọc được kênh' : 'Chưa đủ ' + min + ' video'), '', 'Giải']]);
+    if (!r.du_dk) tr.className = 'tk-ddout';
+    tb.append(tr);
+  }
+  if (!rows.length) tb.append(row([[k.trang_thai === 'chua_toi' ? 'Kỳ này chưa bắt đầu.' : 'Chưa có PG trong phạm vi đang chọn.', '', '']]));
+}
+$('nut-tai-lai').addEventListener('click', () => loadDD());
+const _render5 = render;
+render = function () { _render5(); renderDD(); showTab(TAB, false); };
+loadDD();
 showTab(TAB, false);
 load(false);
 })();

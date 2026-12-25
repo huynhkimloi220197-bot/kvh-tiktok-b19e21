@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
 <title>TikTok PGs Khu vực Huế</title>
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <div class="tk">
@@ -30,6 +30,7 @@
     <button type="button" data-go="dx" class="tk-dxbtn">Đề xuất xây kênh</button>
     <button type="button" data-go="v20" class="tk-dxbtn">Tiến độ 20 video</button>
     <button type="button" data-go="vor" class="tk-dxbtn">#OPPOHUE + #VOR17</button>
+    <button type="button" data-go="dd" class="tk-dxbtn">🏁 Đường đua</button>
     <button type="button" data-go="top">Top PG</button>
     <button type="button" data-go="oppo">Video OPPO</button>
     <button type="button" data-go="nd">Nội dung kênh</button>
@@ -101,6 +102,26 @@
     <p class="tk-note">Clip có #VOR17 nhưng thiếu #OPPOHUE, hoặc có #OPPOHUE nhưng gắn sai #VOR17 (ví dụ #VOR 17, #V0R17, #VOR7). Các clip này chưa được tính.</p>
     <div class="tk-scroll"><table><thead><tr><th>Ngày</th><th>PG</th><th>Team Sale</th><th>Hashtag đang có</th><th>Lỗi</th><th>Video</th></tr></thead><tbody id="vor-loi"></tbody></table></div>
     <p class="tk-note">Ô Tháng và ô Hashtag phía trên không ảnh hưởng phần này; ô Sale vẫn lọc theo team. Robot đọc mỗi kênh tối đa 100 video gần nhất, kênh lỗi hoặc chưa khai báo sẽ không có số.</p>
+  </section>
+
+  <section class="tk-card tk-v20 tk-dd" id="duong-dua" data-tab="dd">
+    <h2>🏁 Đường đua TikTok KV Huế · tháng <span id="dd-thang">—</span></h2>
+    <p class="tk-sum2" id="dd-sum">—</p>
+    <div class="tk-ddseg" id="dd-nguon" role="group" aria-label="Chọn số"></div>
+    <div class="tk-ddseg" id="dd-ky" role="group" aria-label="Chọn kỳ"></div>
+    <p class="tk-note" id="dd-trang-thai">—</p>
+    <div class="tk-ddwin" id="dd-giai"></div>
+    <div class="tk-scroll"><table><thead><tr><th class="n">Hạng</th><th>PG</th><th>Team Sale</th><th class="n">Video</th><th class="n">View</th><th class="n">Tương tác</th><th class="n">Follower tăng</th><th class="n">Điểm</th><th>Giải</th></tr></thead><tbody id="dd-bang"></tbody></table></div>
+    <details><summary>Cách tính điểm và luật</summary>
+      <ul class="tk-ddluat">
+        <li><b>Điểm</b> = 10 điểm mỗi video (video reup 5 điểm) + 1 điểm mỗi 100 view + 1 điểm mỗi 10 tương tác (tim, bình luận, chia sẻ) + 1 điểm mỗi 10 follower tăng thêm.</li>
+        <li><b>Video được tính</b>: đăng trong kỳ, nội dung về OPPO, gắn 1 trong 4 hashtag #OPPOMIENTRUNG, #OPPOHUE, #OPPOQUANGTRI, #OPPOQUANGBINH. Không giới hạn số video mỗi ngày.</li>
+        <li><b>Điều kiện xét giải</b>: tối thiểu 5 video/tuần, 20 video/tháng.</li>
+        <li><b>Tuần thi</b>: 1–7, 8–14, 15–21, 22–cuối tháng. Chốt số sáng hôm sau ngày cuối tuần.</li>
+        <li><b>Top Tuần</b>: Top 1 200.000đ, 2 bạn đồng Top 2 mỗi bạn 100.000đ. <b>Top Tháng</b>: Nhất 700.000đ, Nhì 450.000đ, Ba 250.000đ. Giải tuần và giải tháng tính riêng.</li>
+        <li>Video gian lận (buff view, tim ảo) bị bỏ khỏi bảng điểm. Kết quả do anh Lợi chốt, PG có 2 ngày khiếu nại. Kênh để riêng tư hoặc robot không đọc được thì không tính.</li>
+      </ul>
+    </details>
   </section>
 
   <section class="tk-card tk-best" id="top-truyen-thong" data-tab="top">
@@ -214,6 +235,6 @@
     </ul>
   </details>
 </div>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>

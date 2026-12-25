@@ -229,3 +229,17 @@ html,body{margin:0;background:#000}
 /* nút sang Xưởng Dựng Video (mở tab mới) */
 .tk-xuong{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
 @media(max-width:600px){.tk-ctl .tk-xuong{flex:1 1 100%}}
+
+/* Đường đua TikTok */
+.tk-ddseg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tk-ddseg button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:#2a2a2a;border:1px solid transparent;border-radius:99px;padding:7px 14px;cursor:pointer}
+.tk-ddseg button.on{background:rgba(37,244,238,.12);border-color:var(--cyan);color:var(--cyan)}
+.tk-ddseg button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.tk-ddwin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 16px}
+.tk-ddwin .w{background:var(--card2);border-radius:14px;padding:14px;border-top:3px solid var(--line)}
+.tk-ddwin .w.g1{border-top-color:var(--gold)}.tk-ddwin .w.g2{border-top-color:var(--cyan)}
+.tk-ddwin small{display:block;color:var(--mute);font-size:12px}.tk-ddwin b{display:block;font-size:17px;margin:4px 0 2px}
+.tk-ddwin .tien{color:var(--gold);font-weight:800}
+.tk-ddluat{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:14px;line-height:1.6}.tk-ddluat b{color:var(--ink)}
+tr.tk-ddout td{color:var(--mute)}
+@media(max-width:620px){.tk-ddwin{grid-template-columns:minmax(0,1fr)}}
