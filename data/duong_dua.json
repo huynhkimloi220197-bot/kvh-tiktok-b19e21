@@ -1,0 +1,95 @@
+{
+"thang": "01/2027",
+"xem_thu": false,
+"doc_luc": "2026-12-25T09:46+07:00",
+"diem": {
+"video": 10,
+"reup": 5,
+"view": 100,
+"tt": 10,
+"follow": 10
+},
+"toi_thieu": {
+"tuan": 5,
+"thang": 20
+},
+"an_tien": true,
+"giai": {
+"tuan": [
+[
+"Top 1",
+0
+],
+[
+"Đồng Top 2",
+0
+],
+[
+"Đồng Top 2",
+0
+]
+],
+"thang": [
+[
+"Giải Nhất",
+0
+],
+[
+"Giải Nhì",
+0
+],
+[
+"Giải Ba",
+0
+]
+]
+},
+"reup_tags": [
+"#vor17"
+],
+"tuan": [
+{
+"so": 1,
+"thang": "01/2027",
+"tu": "2027-01-01",
+"den": "2027-01-07",
+"trang_thai": "chua_toi",
+"chot_luc": null,
+"rows": []
+},
+{
+"so": 2,
+"thang": "01/2027",
+"tu": "2027-01-08",
+"den": "2027-01-14",
+"trang_thai": "chua_toi",
+"chot_luc": null,
+"rows": []
+},
+{
+"so": 3,
+"thang": "01/2027",
+"tu": "2027-01-15",
+"den": "2027-01-21",
+"trang_thai": "chua_toi",
+"chot_luc": null,
+"rows": []
+},
+{
+"so": 4,
+"thang": "01/2027",
+"tu": "2027-01-22",
+"den": "2027-01-31",
+"trang_thai": "chua_toi",
+"chot_luc": null,
+"rows": []
+}
+],
+"thang_kq": {
+"tu": "2027-01-01",
+"den": "2027-01-31",
+"trang_thai": "chua_toi",
+"chot_luc": null,
+"rows": []
+}
+}

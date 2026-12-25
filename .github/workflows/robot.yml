@@ -59,6 +59,7 @@ jobs:
           cp /tmp/do.json ../../data/meta.json
           python noi_dung.py && cp dashboard/noi_dung.json ../../data/noi_dung.json
           python de_xuat.py && cp dashboard/de_xuat.json ../../data/de_xuat.json
+          python duong_dua.py && cp dashboard/duong_dua.json ../../data/duong_dua.json || echo "Khong tinh duoc Duong dua"
           ls data/20??-??-??.json | head -n -7 | xargs -r git rm -q
           cd ../..
           git add data cloud/robot_ytdlp/data

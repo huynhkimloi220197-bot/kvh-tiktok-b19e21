@@ -332,7 +332,8 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 /* thẻ (tab): mỗi lần chỉ hiện một phần trang */
 let TAB = (location.hash || '').slice(1);
 function showTab(t, push) {
-  const ok = ['tong', 'team', 'v20', 'vor', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
+  const ok = ['tong', 'team', 'v20', 'vor', 'bv', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
+  if (t === 'dd') t = 'bv';   // link cũ của tab Đường đua
   if (!ok.includes(t)) t = 'tong';
   TAB = t;
   for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== t;
@@ -724,6 +725,106 @@ function renderTeam() {
 }
 const _render6 = render;
 render = function () { _render6(); renderTeam(); showTab(TAB, false); };
+/* Đường đua TikTok KV Huế: Top Tuần, Top Tháng (số do robot tính sẵn trong data/duong_dua.json) */
+const DD = {that: null, thu: null, nguon: null, ky: null};
+const fTien = (n) => num.format(n) + 'đ';
+const fD2 = (s) => s.slice(8, 10) + '/' + s.slice(5, 7);
+const DD_TT = {chot: 'Đã chốt', dang_chay: 'Đang chạy, số tạm tính', chua_toi: 'Chưa bắt đầu', xem_thu: 'Xem thử'};
+async function loadDD() {
+  const t = '?t=' + Date.now();
+  [DD.that, DD.thu] = await Promise.all(['data/duong_dua.json', 'data/duong_dua_thu.json'].map((p) => fetch(p + t, {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).catch(() => null)));
+  renderDD();
+}
+function renderDD() { renderBV(); }
+/* Bảng vàng (tab Đường đua): bục Top 3 có Ollie + bảng chỉ số + bảng xếp hạng */
+const BV = {ky: null, tim: '', het: false};
+const ollieSo = (k) => { let x = 0; for (const ch of String(k)) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return x % 7; };   // mỗi PG giữ một Ollie cố định
+const anh = (src, cls) => { const i = document.createElement('img'); i.src = src; i.alt = ''; i.decoding = 'async'; if (cls) i.className = cls; return i; };
+function demSo(e, to) {   // số chạy từ 0 lên điểm thật
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { e.textContent = fNum(to); return; }
+  const t0 = performance.now(), d = 800;
+  const step = (t) => { const k = Math.min(1, (t - t0) / d); e.textContent = fNum(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function renderBV() {
+  if (!$('bang-vang')) return;
+  const opts = [['that', DD.that ? 'Tháng ' + DD.that.thang : null], ['thu', DD.thu ? 'Xem thử T' + DD.thu.thang.slice(0, 2) : null]].filter((x) => x[1]);
+  const sel = $('bv-nguon'); sel.replaceChildren(); sel.hidden = opts.length < 2;
+  if (!opts.length) { set('bv-sub', 'Chưa có số Đường đua, robot sẽ tính từ lần đọc tới.'); return; }
+  if (!opts.some((x) => x[0] === DD.nguon)) DD.nguon = DD.that && DD.that.thang_kq.trang_thai === 'chua_toi' && DD.thu ? 'thu' : opts[0][0];
+  for (const [k, lab] of opts) { const o = el('option', '', lab); o.value = k; o.selected = k === DD.nguon; sel.append(o); }
+  const d = DD[DD.nguon];
+  const kys = [...d.tuan.map((w) => ({id: 'T' + w.so, lab: 'Tuần ' + w.so, ...w, loai: 'tuan'})), {id: 'TH', lab: 'Tháng', ...d.thang_kq, loai: 'thang'}];
+  if (!BV.ky || !kys.some((k) => k.id === BV.ky)) BV.ky = (kys.find((k) => k.loai === 'tuan' && k.trang_thai === 'dang_chay') || [...kys].reverse().find((k) => k.loai === 'tuan' && k.trang_thai !== 'chua_toi') || kys[0]).id;
+  const kb = $('bv-ky'); kb.replaceChildren();
+  for (const k of kys) {
+    const b = el('button', k.id === BV.ky ? 'on' : '', k.lab); b.type = 'button'; b.setAttribute('aria-pressed', k.id === BV.ky);
+    if (k.trang_thai === 'chot') b.append(el('i', 'ck', ' ✓'));
+    b.onclick = () => { BV.ky = k.id; BV.het = false; renderBV(); }; kb.append(b);
+  }
+  const k = kys.find((x) => x.id === BV.ky), i = kys.indexOf(k);
+  const min = k.loai === 'tuan' ? d.toi_thieu.tuan : d.toi_thieu.thang;
+  set('bv-sub', (k.loai === 'tuan' ? fD2(k.tu) + '–' + fD2(k.den) : 'Cả tháng ' + d.thang) + ' · ' + (DD_TT[k.trang_thai] || '')
+    + ' · Cập nhật ' + (d.doc_luc ? d.doc_luc.slice(11, 16) + ' ' + fDay(d.doc_luc) : '—'));
+  const lg = $('bv-luat-giai');   // luật giải: chỉ ghi số tiền khi sếp đã duyệt (an_tien = false)
+  if (lg && !d.an_tien && d.giai) { const g = d.giai, tt = (x) => fTien(x[1]); lg.replaceChildren(el('b', '', 'Top Tuần'), document.createTextNode(': Top 1 ' + tt(g.tuan[0]) + ', 2 bạn đồng Top 2 mỗi bạn ' + tt(g.tuan[1]) + '. '), el('b', '', 'Top Tháng'), document.createTextNode(': Nhất ' + tt(g.thang[0]) + ', Nhì ' + tt(g.thang[1]) + ', Ba ' + tt(g.thang[2]) + '. Giải tuần và giải tháng tính riêng.')); }
+  const thu = $('bv-thu'); thu.hidden = !d.xem_thu; thu.textContent = 'Bản xem thử bằng số tháng ' + d.thang + ', không trao giải.';
+  const all = k.rows || [], du = all.filter((r) => r.du_dk), chua = all.filter((r) => !r.du_dk);
+  du.forEach((r, j) => { r._h = j + 1; });
+  const truoc = {}; if (k.loai === 'tuan' && i > 0) (kys[i - 1].rows || []).filter((r) => r.du_dk).forEach((r, j) => { truoc[r.ma || r.ten] = j + 1; });
+  // bảng chỉ số tổng
+  const tong = (f) => all.reduce((a, r) => a + (r[f] || 0), 0);
+  const kpi = $('bv-kpi'); kpi.replaceChildren();
+  for (const [lab, v] of [['PG đủ điều kiện', du.length + '/' + all.length], ['Video', fNum(tong('video'))], ['View', fNum(tong('view'))], ['Tương tác', fNum(tong('tt'))],
+    ['Follower tăng', '+' + fNum(all.reduce((a, r) => a + (r.follow_co ? r.follow : 0), 0))], ...(d.an_tien ? [] : [['Thưởng kỳ này', fTien(du.reduce((a, r) => a + (r.tien || 0), 0))]])]) {
+    const td = el('td'); td.append(el('small', '', lab), el('b', '', v)); kpi.append(td);
+  }
+  // bục Top 3
+  const pod = $('bv-podium'); pod.replaceChildren();
+  if (!du.length) pod.append(el('p', 'bv-empty', k.trang_thai === 'chua_toi' ? 'Kỳ này chưa bắt đầu.' : 'Chưa có PG đủ ' + min + ' video.'));
+  du.slice(0, 3).forEach((r, j) => {
+    const c = el('div', 'bv-p r' + (j + 1));
+    const fg = el('div', 'bv-fig'); fg.append(anh('img/ollie/top' + (j + 1) + '.webp')); c.append(el('span', 'bv-medal', String(j + 1)), fg);
+    c.append(el('b', '', r.ten), el('span', 'tm', r.sale));
+    const sc = el('span', 'sc'); const n = el('span', '', '0'); sc.append(n, el('small', '', ' điểm')); c.append(sc); demSo(n, r.diem);
+    if (r.giai) c.append(el('span', 'pz', r.giai + (r.tien ? ' · ' + fTien(r.tien) : '')));
+    pod.append(c);
+  });
+  // bảng xếp hạng
+  const q = BV.tim.trim().toLowerCase();
+  const loc = (r) => (!S.sale || r.sale === S.sale) && (!q || (r.ten + ' ' + r.sale).toLowerCase().includes(q));
+  const ds = du.filter(loc), MAX = 20, hien = BV.het || q || S.sale ? ds : ds.slice(0, MAX);
+  const tb = $('bv-bang'); tb.replaceChildren();
+  for (const r of hien) {
+    const tr = el('tr', r._h <= 3 ? 'h' + r._h : '');
+    const rk = el('td', 'c rk'); rk.append(el('b', '', String(r._h)));
+    const t = truoc[r.ma || r.ten];
+    if (k.loai === 'tuan' && i > 0) rk.append(!t ? el('small', 'bv-new', 'mới') : t > r._h ? el('small', 'bv-up', '▲' + (t - r._h)) : t < r._h ? el('small', 'bv-dn', '▼' + (r._h - t)) : el('small', 'bv-eq', '='));
+    const pg = el('td', 'pg'); const w = el('div', 'pgw'); const nm = el('div'); nm.append(el('b', '', r.ten), el('small', '', r.sale));
+    w.append(anh('img/ollie/h' + ollieSo(r.ma || r.ten) + '.webp', 'av'), nm); pg.append(w);
+    const dc = el('td', 'n dc', fNum(r.diem));
+    dc.title = 'Video ' + fNum(r.diem_video) + ' + view ' + fNum(r.diem_view) + ' + tương tác ' + fNum(r.diem_tt) + ' + follower ' + fNum(r.diem_follow);
+    const vtd = el('td', 'n', String(r.video)); if (r.reup) vtd.append(el('small', 'sub md', r.reup + ' reup'));
+    const gi = el('td', 'c md'); if (r.giai) gi.append(el('span', 'bv-pill', r.tien ? (r.tien / 1000) + 'k' : r.giai));
+    tr.append(rk, pg, vtd, el('td', 'n', fNum(r.view)), el('td', 'n md', fNum(r.tt)), el('td', 'n md', r.follow_co ? '+' + fNum(r.follow) : '—'), dc, gi);
+    tb.append(tr);
+  }
+  if (!hien.length) { const tr = el('tr'); const td = el('td', 'bv-empty', q ? 'Không tìm thấy PG này trong bảng.' : 'Chưa có PG đủ điều kiện.'); td.colSpan = 8; tr.append(td); tb.append(tr); }
+  const them = $('bv-them'); them.hidden = hien.length >= ds.length; them.textContent = 'Xem tất cả ' + ds.length + ' PG';
+  them.onclick = () => { BV.het = true; renderBV(); };
+  // chưa đủ điều kiện
+  const cs = chua.filter(loc).sort((a, b) => b.video - a.video);
+  set('bv-chua-sum', cs.length + ' PG chưa đủ ' + min + ' video');
+  $('bv-chua-wrap').hidden = !cs.length;
+  const cb = $('bv-chua'); cb.replaceChildren();
+  for (const r of cs) cb.append(row([[r.ten, '', 'PG'], [r.sale, '', 'Team Sale'], [String(r.video), 'n', 'Video'], [!r.doc_duoc ? 'Kênh lỗi' : 'Thiếu ' + (min - r.video), 'n bv-thieu', 'Còn thiếu']]));
+}
+$('bv-nguon').addEventListener('change', (e) => { DD.nguon = e.target.value; BV.ky = null; BV.het = false; renderBV(); });
+$('bv-tim').addEventListener('input', (e) => { BV.tim = e.target.value; renderBV(); });
+$('nut-tai-lai').addEventListener('click', () => loadDD());
+const _render5 = render;
+render = function () { _render5(); renderDD(); showTab(TAB, false); };
+loadDD();
 showTab(TAB, false);
 load(false);
 })();

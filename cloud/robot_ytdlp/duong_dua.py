@@ -164,8 +164,14 @@ def main():
     tt = "chua_toi" if hom_nay < tu else ("dang_chay" if hom_nay <= den else ("xem_thu" if a.thu else "chot"))
     thang_rows = trao_giai(tinh_ky(tu, den, kenh, videos, hist, cfg, TOI_THIEU["thang"], hom_nay), GIAI["thang"]) if tt != "chua_toi" else []
     thang_kq = cu_thang or {"tu": tu.isoformat(), "den": den.isoformat(), "trang_thai": tt, "chot_luc": at if tt == "chot" else None, "rows": thang_rows}
-    out = {"thang": thang, "xem_thu": bool(a.thu), "doc_luc": at, "diem": DIEM, "toi_thieu": TOI_THIEU,
-           "giai": {k: [[t, n] for t, n in v] for k, v in GIAI.items()}, "reup_tags": cfg["reup_tags"],
+    an = bool(cfg.get("an_tien"))   # chua duoc sep duyet: link chi hien ten giai, khong hien so tien
+    for k, ky in [("tuan", w) for w in tuan] + [("thang", thang_kq)]:
+        gt = iter(GIAI[k])
+        for r in ky["rows"]:
+            if r.get("giai"):
+                r["tien"] = 0 if an else next(gt, ("", 0))[1]   # gan lai tien (ca tuan da chot luc dang an tien)
+    out = {"thang": thang, "xem_thu": bool(a.thu), "doc_luc": at, "diem": DIEM, "toi_thieu": TOI_THIEU, "an_tien": an,
+           "giai": {k: [[t, 0 if an else n] for t, n in v] for k, v in GIAI.items()}, "reup_tags": cfg["reup_tags"],
            "tuan": tuan, "thang_kq": thang_kq}
     json.dump(out, open(ra, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"duong dua {thang}{' (xem thu)' if a.thu else ''}: " + ", ".join(f"T{w['so']} {w['trang_thai']}" for w in tuan)
