@@ -353,7 +353,7 @@
    "tinh": "Thừa Thiên Huế"
   },
   {
-   "h": "lynh180903",
+   "h": "lynh_180903",
    "ma": "26056740",
    "ten": "Đặng Thị Khánh Linh",
    "sale": "Trương Văn Trọng Nguyên",
@@ -527,6 +527,14 @@
    "sale": "Trần Mạnh Trường",
    "shop": "FPT-QBH Tổ 8 Kiến Giang",
    "tinh": "Quảng Bình"
+  },
+  {
+   "h": "le_yen2004",
+   "ma": "26118192",
+   "ten": "Lê Thị Yến",
+   "sale": "Trương Văn Trọng Nguyên",
+   "shop": "TGDĐ - 8092 - ĐMS_TTH_HTR - Bình Tiến",
+   "tinh": "Thừa Thiên Huế"
   }
  ],
  "chua_kenh": [
@@ -535,13 +543,6 @@
    "Họ và Tên": "Võ Thị Dung",
    "Sale": "Dương Thế Toàn",
    "Shop": "Mai Huy - Huế - 347 Lý Thánh Tông",
-   "Tỉnh": "Thừa Thiên Huế"
-  },
-  {
-   "Code": "26118192",
-   "Họ và Tên": "Lê Thị Yến",
-   "Sale": "Trương Văn Trọng Nguyên",
-   "Shop": "TGDĐ - 8092 - ĐMS_TTH_HTR - Bình Tiến",
    "Tỉnh": "Thừa Thiên Huế"
   },
   {
