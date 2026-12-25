@@ -27,6 +27,8 @@ const hasTag = (v, t) => {
 const tagName = () => (TAGS.find((x) => x[0] === S.tag) || ['', ''])[1];
 let RAW = null;
 try { S.sale = localStorage.getItem('kvh_sale') || ''; } catch (e) {}
+const TEAM_LINK = new URLSearchParams(location.search).get('team');   // link riêng từng team: ?team=Tên Sale#team
+if (TEAM_LINK) S.sale = TEAM_LINK;
 
 /* ---------- tính toán (giống trang trên Claude) ---------- */
 function build(channels, videos, meta, allVideos) {
@@ -107,42 +109,9 @@ let render = function () {
   set('captured', D.at ? D.at.slice(11, 16) + ' ngày ' + fDate(D.at) : '—');
   $('partial').hidden = !(capY === yy && capM === mm && capD < daysTotal);
 
-  // khung team
-  $('ket-qua-team').hidden = !S.sale;
-  if (S.sale) {
-    set('team-name', S.sale); set('t-active', fNum(T.active)); set('t-total', fNum(T.total)); set('t-videos', fNum(T.videos));
-    set('t-views', fNum(T.views)); set('t-hot', fNum(gMine.cao)); set('t-nochan', fNum(T.nochan)); set('t-count', fNum(mine.length));
-    const order = {bad: 0, '': 1, good: 2};
-    const tb = $('team-table'); tb.replaceChildren();
-    for (const r of [...mine].sort((a, b) => (order[a.tone] - order[b.tone]) || ((b.views || 0) - (a.views || 0)))) {
-      tb.append(row([[r.name, '', 'PG'], [r.handle ? link('https://www.tiktok.com/' + r.handle, r.handle) : '', '', 'Kênh'], [fNum(r.videos), 'n', 'Video'],
-        [fNum(r.views), 'n', 'View'], [fPct(r.er), 'n', 'Tương tác'], [fNum(r.cao), 'n', '🔥'], [fNum(r.giua), 'n', '✅'], [fNum(r.thap), 'n', '🧊'],
-        [fDate(r.last_post), '', 'Đăng gần nhất'], [r.status, 'st' + (r.tone ? ' ' + r.tone : ''), 'Tình hình']]));
-    }
-  }
-
   // 4 ô số
   set('k-views', fNum(T.views)); set('k-avg', fNum(T.avg)); set('k-videos', fNum(T.videos)); set('k-er', fPct(T.er));
   set('k-active', fNum(T.active)); set('k-total', fNum(T.readable));
-
-  // xếp hạng team
-  const teams = {};
-  for (const r of all) { const t = teams[r.sale] || (teams[r.sale] = []); t.push(r); }
-  const trows = Object.entries(teams).map(([sale, rs]) => {
-    const s = summary(rs); const untag = vids.filter((v) => v.sale === sale && !v.oppo).length;
-    return {sale, ...s, untag};
-  }).sort((a, b) => b.views - a.views);
-  const max = trows.length ? Math.max(1, trows[0].views) : 1;
-  const sb = $('sale-bars'); sb.replaceChildren();
-  for (const t of trows) {
-    const r = el('div', 'tk-trow' + (t.sale === S.sale ? ' on' : ''));
-    const b = el('button', 'tk-pick', t.sale); b.type = 'button'; b.onclick = () => pickSale(t.sale === S.sale ? '' : t.sale, true);
-    const track = el('div', 'tk-track'); const bar = el('div', 'tk-bar'); bar.style.width = Math.max(2, t.views / max * 100) + '%'; track.append(bar);
-    const sub = el('div', 'tk-tsub');
-    sub.append(el('span', '', t.active + '/' + t.total + ' kênh có đăng'), el('span', '', fNum(t.videos) + ' video'), el('span', '', 'tương tác ' + fPct(t.er)));
-    if (t.untag) sub.append(el('span', 'bad', t.untag + ' video chưa tag OPPO'));
-    r.append(b, track, el('span', 'tk-tval', fNum(t.views) + ' view'), sub); sb.append(r);
-  }
 
   // top 10 view
   const pr = $('pg-rank'); pr.replaceChildren();
@@ -319,8 +288,8 @@ function drawDaily(vmine, total) {
 /* ---------- điều khiển ---------- */
 function pickSale(s, scroll) {
   S.sale = s; try { localStorage.setItem('kvh_sale', s); } catch (e) {}
-  $('chon-sale').value = s; if (s) TAB = 'tong'; render();
-  if (scroll && s) $('ket-qua-team').scrollIntoView({behavior: 'smooth', block: 'start'});
+  $('chon-sale').value = s; render();
+  if (scroll) $('theo-team').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 function fillControls() {
   const ms = $('chon-thang'); ms.replaceChildren(...D.months.map((m) => new Option('Tháng ' + m, m))); ms.value = S.month;
@@ -363,10 +332,10 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 /* thẻ (tab): mỗi lần chỉ hiện một phần trang */
 let TAB = (location.hash || '').slice(1);
 function showTab(t, push) {
-  const ok = ['tong', 'v20', 'vor', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
+  const ok = ['tong', 'team', 'v20', 'vor', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
   if (!ok.includes(t)) t = 'tong';
   TAB = t;
-  for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== t || (s.id === 'ket-qua-team' && !S.sale);
+  for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== t;
   for (const b of document.querySelectorAll('.tk-nav button')) b.classList.toggle('on', b.dataset.go === t);
   if (push) { history.replaceState(null, '', '#' + t); $('the-trang').scrollIntoView({block: 'start'}); }
   if (t === 'chat' && D) drawDaily(inSale(inMonth(D.rated)), new Date(Date.UTC(+S.month.slice(3), +S.month.slice(0, 2), 0)).getUTCDate());
@@ -672,6 +641,89 @@ function renderVOR() {
 }
 const _render4 = render;
 render = function () { _render4(); renderVOR(); showTab(TAB, false); };
+/* Theo team: bảng so sánh các team (trung bình mỗi PG) + bảng từng PG của một team */
+function pgCuaTeam(list, vids, can) {
+  const nhom = {}; for (const r of list) (nhom[r.ma || r.name] = nhom[r.ma || r.name] || []).push(r);
+  return Object.values(nhom).map((rs) => {
+    const tot = rs.filter((r) => r.state !== 'Chưa có kênh' && r.state !== 'Không tìm thấy'), b = tot[0] || rs[0];
+    const hs = tot.map((r) => r.handle).filter(Boolean);
+    const own = vids.filter((v) => hs.includes(v.handle));
+    const n = own.length, nok = !tot.length;
+    const st = nok ? b.state : n >= V20 ? 'Đạt' : n >= can ? 'Đúng nhịp' : 'Chậm nhịp';
+    const ws = [1, 2, 3, 4].map((w) => own.filter((v) => Math.min(4, Math.ceil(Number(v.date.slice(8, 10)) / 7)) === w).length);
+    const last = tot.map((r) => r.last_post).filter(Boolean).sort().pop() || '';
+    return {ten: b.name, sale: b.sale, hs, n, nok, st, ws, views: own.reduce((a, v) => a + v.views, 0), last};
+  });
+}
+function renderTeam() {
+  if (!D || !$('theo-team')) return;
+  const [mm, yy] = S.month.split('/').map(Number);
+  const days = new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+  const capM = Number(D.at.slice(5, 7)), capY = Number(D.at.slice(0, 4)), capD = Number(D.at.slice(8, 10));
+  const cur = capY === yy && capM === mm, past = yy * 12 + mm < capY * 12 + capM;
+  const d = cur ? capD : past ? days : 0, can = Math.ceil(V20 * d / days);
+  const all = inMonth(D.byCh), vids = inMonth(D.rated);
+  set('tm-thang', S.month);
+  const teams = {}; for (const r of all) (teams[r.sale] = teams[r.sale] || []).push(r);
+  const T = Object.entries(teams).map(([sale, rs]) => {
+    const pg = pgCuaTeam(rs, vids, can), co = pg.filter((x) => !x.nok);
+    const video = co.reduce((a, x) => a + x.n, 0), views = co.reduce((a, x) => a + x.views, 0);
+    return {sale, pg, so: pg.length, kenh: co.filter((x) => x.n > 0).length, video, tb: co.length ? video / co.length : 0, dat: pg.filter((x) => x.st === 'Đạt').length,
+      cham: pg.filter((x) => x.st === 'Chậm nhịp').length, chua: co.filter((x) => !x.n).length, nok: pg.filter((x) => x.nok).length, views, vpv: video ? views / video : 0};
+  }).sort((a, b) => b.tb - a.tb);
+  // nút chọn team
+  const ch = $('tm-chips'); ch.replaceChildren();
+  for (const [v, lab] of [['', 'Cả khu vực'], ...T.map((t) => [t.sale, t.sale])]) {
+    const b = el('button', v === S.sale ? 'on' : '', lab); b.type = 'button'; b.setAttribute('aria-pressed', v === S.sale);
+    b.onclick = () => pickSale(v, false); ch.append(b);
+  }
+  $('tm-ca-kv').hidden = !!S.sale; $('tm-mot-team').hidden = !S.sale;
+  if (!S.sale) {
+    const tb = $('tm-so-sanh'); tb.replaceChildren();
+    const best = Math.max(...T.map((t) => t.tb));
+    T.forEach((t, i) => {
+      const tr = el('tr', 'tm-click'); tr.tabIndex = 0; tr.title = 'Xem team ' + t.sale;
+      tr.onclick = () => pickSale(t.sale, false); tr.onkeydown = (e) => { if (e.key === 'Enter') pickSale(t.sale, false); };
+      const ten = el('td', 'tm-ten'); ten.append(el('span', 'tm-no', String(i + 1)), el('b', '', t.sale));
+      const tbc = el('td', 'n'); const w = el('div', 'tm-mini'); const bar = el('i'); bar.style.width = (best ? t.tb / best * 100 : 0) + '%'; w.append(bar);
+      tbc.append(el('b', '', t.tb.toFixed(1).replace('.', ',')), w);
+      ten.append(el('small', 'tm-sub', t.so + ' PG · ' + fNum(t.video) + ' video'));
+      tr.append(ten, el('td', 'n md', String(t.so)), el('td', 'n md', t.kenh + '/' + (t.so - t.nok)), el('td', 'n md', fNum(t.video)), tbc,
+        el('td', 'n ' + (t.dat ? 'ok' : ''), String(t.dat)), el('td', 'n ' + (t.cham ? 'bad' : ''), String(t.cham)), el('td', 'n md ' + (t.chua ? 'bad' : ''), String(t.chua)),
+        el('td', 'n md', fNum(t.views)), el('td', 'n md', fNum(Math.round(t.vpv))));
+      tb.append(tr);
+    });
+    return;
+  }
+  const t = T.find((x) => x.sale === S.sale); if (!t) return;
+  set('tm-ten', 'Team ' + t.sale);
+  const kpi = $('tm-kpi'); kpi.replaceChildren();
+  for (const [lab, v, c] of [['PG', String(t.so), ''], ['Video tháng', fNum(t.video), ''], ['Video/PG', t.tb.toFixed(1).replace('.', ','), ''], ['Đạt 20', String(t.dat), 'ok'], ['Chậm nhịp', String(t.cham), t.cham ? 'bad' : ''], ['Chưa có video', String(t.chua + t.nok), t.chua + t.nok ? 'bad' : '']]) {
+    const td = el('td', c); td.append(el('small', '', lab), el('b', '', v)); kpi.append(td);
+  }
+  set('tm-nhip', past ? 'Tháng đã kết thúc, mỗi PG cần đủ 20 video.' : 'Hôm nay ngày ' + d + '/' + days + ': cần ' + can + ' video tới hôm nay để kịp 20 video. Hạng của team: ' + (T.indexOf(t) + 1) + '/' + T.length + ' theo video/PG.');
+  const thu = {'Chưa có kênh': 0, 'Không tìm thấy': 0, 'Chậm nhịp': 1, 'Đúng nhịp': 2, 'Đạt': 3};
+  const tb = $('tm-pg'); tb.replaceChildren();
+  for (const r of [...t.pg].sort((a, b) => ((thu[a.st] ?? 0) - (thu[b.st] ?? 0)) || (a.n - b.n))) {
+    const pg = el('td', 'tm-pgc'); pg.append(el('b', '', r.ten));
+    const k = el('small'); r.hs.forEach((h, j) => { if (j) k.append(document.createTextNode(' · ')); k.append(link('https://www.tiktok.com/' + h, h)); }); if (!r.hs.length) k.textContent = 'chưa có kênh'; pg.append(k);
+    const vc = el('td', 'tm-vc'); const w = el('div', 'tm-prog'); const bar = el('i', r.n >= V20 ? 'ok' : r.st === 'Chậm nhịp' ? 'bad' : ''); bar.style.width = Math.min(100, r.n / V20 * 100) + '%'; w.append(bar);
+    vc.append(el('b', '', r.nok ? '—' : r.n + '/' + V20), w);
+    const st = el('td'); st.append(el('span', 'tk-pill ' + (r.st === 'Đạt' ? 'ok' : r.st === 'Đúng nhịp' ? 'cy' : r.st === 'Chậm nhịp' ? 'bad' : 'mute'), r.st));
+    if (!r.nok && r.st !== 'Đạt' && !past) st.append(el('small', 'tm-thieu', 'thiếu ' + (V20 - r.n)));
+    const lastd = r.last ? Math.round((Date.parse(D.at.slice(0, 10)) - Date.parse(r.last.slice(0, 10))) / 864e5) : null;
+    const tr = el('tr'); tb.append(tr);
+    tr.append(pg, vc, ...r.ws.map((x) => el('td', 'n md' + (x ? '' : ' mute'), String(x))), el('td', 'n md', fNum(r.views)),
+      el('td', 'md' + (lastd !== null && lastd > 3 ? ' bad' : ''), r.last ? fDay(r.last) + (lastd !== null ? ' · ' + (lastd ? lastd + ' ngày trước' : 'hôm nay') : '') : '—'), st);
+  }
+  $('tm-copy').onclick = async () => {
+    const u = location.origin + location.pathname + '?team=' + encodeURIComponent(t.sale) + '#team';
+    try { await navigator.clipboard.writeText(u); set('tm-copy', '✓ Đã chép link'); } catch (e) { prompt('Link team ' + t.sale, u); }
+    setTimeout(() => set('tm-copy', '🔗 Chép link team'), 2000);
+  };
+}
+const _render6 = render;
+render = function () { _render6(); renderTeam(); showTab(TAB, false); };
 showTab(TAB, false);
 load(false);
 })();

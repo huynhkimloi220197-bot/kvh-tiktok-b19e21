@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
 <title>TikTok PGs Khu vực Huế</title>
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 <div class="tk">
@@ -27,6 +27,7 @@
 
   <nav class="tk-nav" id="the-trang" aria-label="Các phần của trang">
     <button type="button" data-go="tong" class="on">Tổng quan</button>
+    <button type="button" data-go="team" class="tk-teambtn">👥 Theo team</button>
     <button type="button" data-go="dx" class="tk-dxbtn">Đề xuất xây kênh</button>
     <button type="button" data-go="v20" class="tk-dxbtn">Tiến độ 20 video</button>
     <button type="button" data-go="vor" class="tk-dxbtn">#OPPOHUE + #VOR17</button>
@@ -37,10 +38,29 @@
     <button type="button" data-go="ds">Danh sách</button>
   </nav>
 
-  <section class="tk-card tk-teamview" id="ket-qua-team" data-tab="tong" hidden>
-    <h2>Kết quả team <span id="team-name">—</span></h2>
-    <p class="tk-sum2">Tháng này team có <b id="t-active">—</b>/<b id="t-total">—</b> kênh có đăng, <b id="t-videos">—</b> video, <b id="t-views">—</b> view, <b id="t-hot">—</b> video trên 1.000 view. Còn <b id="t-nochan">—</b> PG chưa có kênh.</p>
-    <details><summary>Xem từng PG của team (<span id="t-count">—</span> bạn, ai cần nhắc xếp trên)</summary><div class="tk-scroll"><table><thead><tr><th>PG</th><th>Kênh</th><th class="n">Video</th><th class="n">View</th><th class="n">Tương tác</th><th class="n">🔥</th><th class="n">✅</th><th class="n">🧊</th><th>Đăng gần nhất</th><th>Tình hình</th></tr></thead><tbody id="team-table"></tbody></table></div></details>
+  <section class="tk-card tk-tm" id="theo-team" data-tab="team" aria-labelledby="tm-tieu-de">
+    <h2 id="tm-tieu-de">👥 Theo dõi theo team Sale · tháng <span id="tm-thang">—</span></h2>
+    <div class="tm-chips" id="tm-chips" role="group" aria-label="Chọn team"></div>
+
+    <div id="tm-ca-kv">
+      <p class="tk-note">So sánh công bằng giữa các team: tính trung bình mỗi PG. Bấm một dòng để xem riêng team đó.</p>
+      <div class="tm-tw"><table class="tm-tb">
+        <thead><tr><th>Team Sale</th><th class="n md">PG</th><th class="n md">Kênh có đăng</th><th class="n md">Video</th><th class="n">Video/PG</th><th class="n">Đạt 20</th><th class="n">Chậm</th><th class="n md">Chưa có video</th><th class="n md">View</th><th class="n md">View/video</th></tr></thead>
+        <tbody id="tm-so-sanh"></tbody></table></div>
+    </div>
+
+    <div id="tm-mot-team" hidden>
+      <div class="tm-hd">
+        <h3 id="tm-ten">—</h3>
+        <button type="button" class="tm-copy" id="tm-copy">🔗 Chép link team</button>
+      </div>
+      <table class="tm-kpi"><tbody><tr id="tm-kpi"></tr></tbody></table>
+      <p class="tk-note" id="tm-nhip">—</p>
+      <div class="tm-tw"><table class="tm-tb">
+        <thead><tr><th>PG</th><th>Video tháng / 20</th><th class="n md">Tuần 1</th><th class="n md">Tuần 2</th><th class="n md">Tuần 3</th><th class="n md">Tuần 4</th><th class="n md">View</th><th class="md">Đăng gần nhất (mọi video)</th><th>Tình hình</th></tr></thead>
+        <tbody id="tm-pg"></tbody></table></div>
+      <p class="tk-note">Bạn cần nhắc xếp trên cùng. Video tháng chỉ tính video gắn hashtag đang chọn ở trên; có bạn vẫn đăng nhưng quên hashtag nên còn 0/20. Bấm tên kênh để mở TikTok của bạn đó.</p>
+    </div>
   </section>
 
   <section class="tk-kpis" id="chi-so" data-tab="tong">
@@ -57,11 +77,7 @@
     <details><summary>Từng PG theo tuần</summary><div class="tk-scroll"><table class="tk-wtable"><thead><tr><th>PG</th><th>Team Sale</th><th class="n">Tuần 1</th><th class="n">Tuần 2</th><th class="n">Tuần 3</th><th class="n">Tuần 4</th><th class="n">Cả tháng</th></tr></thead><tbody id="week-table"></tbody></table></div></details>
   </section>
 
-  <section class="tk-card" id="theo-sale" data-tab="tong">
-      <h2>Xếp hạng team Sale</h2>
-      <p class="tk-note">Thanh dài = nhiều view. Bấm tên Sale để xem riêng team đó.</p>
-      <div class="tk-team" id="sale-bars"></div>
-    </section>
+
 
   
 
@@ -214,6 +230,6 @@
     </ul>
   </details>
 </div>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=30"></script>
 </body>
 </html>

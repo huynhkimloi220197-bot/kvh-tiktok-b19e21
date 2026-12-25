@@ -229,3 +229,49 @@ html,body{margin:0;background:#000}
 /* nút sang Xưởng Dựng Video (mở tab mới) */
 .tk-xuong{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
 @media(max-width:600px){.tk-ctl .tk-xuong{flex:1 1 100%}}
+
+/* ===== Theo team ===== */
+.tk-teambtn{background:rgba(37,244,238,.12)!important;color:var(--cyan)!important}
+.tk-nav button.tk-teambtn.on{background:var(--cyan)!important;color:#001a19!important}
+.tm-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.tm-chips button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;min-height:40px}
+.tm-chips button.on{background:var(--cyan);border-color:var(--cyan);color:#001a19}
+.tm-chips button:focus-visible,.tm-copy:focus-visible,.tm-click:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.tm-tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.tm-tb{width:100%;border-collapse:collapse;font-size:14px}
+.tm-tb th{background:var(--card2);color:var(--mute);font-size:12px;font-weight:700;text-align:left;padding:10px 12px;white-space:nowrap}
+.tm-tb td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.tm-tb .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm-tb td.ok{color:#2ee66b;font-weight:800}.tm-tb td.bad{color:var(--red);font-weight:800}.tm-tb td.mute{color:#52525b}
+.tm-click{cursor:pointer}.tm-click:hover td{background:#1c1c1c}
+.tm-ten{white-space:nowrap}.tm-no{display:inline-block;width:22px;color:var(--mute);font-weight:700}
+.tm-mini{height:4px;background:#2a2a2a;border-radius:9px;margin-top:4px;min-width:60px}.tm-mini i{display:block;height:100%;border-radius:9px;background:var(--cyan)}
+.tm-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tm-hd h3{margin:0;font-size:22px}
+.tm-copy{font:inherit;font-size:14px;font-weight:700;color:var(--cyan);background:rgba(37,244,238,.08);border:1px solid rgba(37,244,238,.4);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
+.tm-kpi{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0 6px}
+.tm-kpi td{padding:10px 12px;border-right:1px solid var(--line);vertical-align:top}.tm-kpi td:last-child{border-right:0}
+.tm-kpi small{display:block;font-size:12px;color:var(--mute)}.tm-kpi b{font-size:22px;font-variant-numeric:tabular-nums}
+.tm-kpi td.ok b{color:#2ee66b}.tm-kpi td.bad b{color:var(--red)}
+.tm-pgc b{display:block}.tm-pgc small{font-size:12px;color:var(--mute)}.tm-pgc small a{color:var(--mute)}
+.tm-vc{min-width:120px}.tm-vc b{font-variant-numeric:tabular-nums}
+.tm-prog{height:6px;background:#2a2a2a;border-radius:9px;margin-top:5px;overflow:hidden}.tm-prog i{display:block;height:100%;background:var(--cyan);border-radius:9px}
+.tm-prog i.ok{background:#2ee66b}.tm-prog i.bad{background:var(--red)}
+.tm-thieu{display:block;font-size:11px;color:var(--mute);margin-top:3px}
+@media(max-width:620px){
+  .tm-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tm-chips button{flex:none;font-size:13px;padding:7px 12px}
+  .tk .tk-tm table thead{display:table-header-group}
+  .tk .tk-tm table tr{display:table-row;padding:0;border:0}
+  .tk .tk-tm table td{display:table-cell;padding:8px 7px;white-space:normal;text-align:left;font-size:13px;font-weight:400;grid-column:auto}
+  .tk .tk-tm table td::before{content:none}
+  .tk .tk-tm table td.n{text-align:right;white-space:nowrap}
+  .tk .tk-tm table td.ok,.tk .tk-tm table td.bad{font-weight:800}
+  .tk .tk-tm table .md{display:none}
+  .tk .tk-tm table th{padding:8px 7px}
+  .tk .tk-tm .tm-kpi tr{display:grid;grid-template-columns:repeat(3,1fr)}
+  .tk .tk-tm .tm-kpi td{display:block;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tk .tk-tm .tm-kpi td:nth-child(3n){border-right:0}.tk .tk-tm .tm-kpi td:nth-child(n+4){border-bottom:0}
+  .tm-kpi b{font-size:18px}.tm-hd h3{font-size:18px}.tm-vc{min-width:90px}}
+.tm-sub{display:none}
+.tm-tb .tk-pill{white-space:nowrap}
+@media(max-width:620px){.tm-no{display:none}.tm-sub{display:block;font-size:11px;color:var(--mute);font-weight:400}.tk .tk-tm table td.tm-ten{white-space:normal}.tm-mini{min-width:44px}}
