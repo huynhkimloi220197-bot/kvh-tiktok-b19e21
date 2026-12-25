@@ -36,8 +36,16 @@ def doc_ns():
     return out
 
 
+def pg_nghi():
+    """25/12/2026: PG anh Loi bao da off (../pg_nghi.json), khong tinh du file PG con ghi Dang lam."""
+    f = os.path.join(GOC, "pg_nghi.json")
+    return {k for k in json.load(open(f, encoding="utf-8")) if not k.startswith("_")} if os.path.exists(f) else set()
+
+
 def dang_lam(ma, ds, ns):
     """Dang lam = (DS PG ghi Dang lam) hoac (DS nhan su ghi Dang lam, chuc danh PG); bo neu 1 trong 2 ghi nghi / thai san / OFF."""
+    if ma in pg_nghi():
+        return False
     d, n = ds.get(ma), ns.get(ma)
     tt = str(d.get("Trạng thái") or "").strip().lower() if d else ""
     ld = n[1].lower() if n else ""
@@ -65,6 +73,8 @@ def kenh_dang_lam():
         d = ds.get(ma)
         if ma in sale_ma:
             loai.append((k["h"], k.get("ten"), k.get("status"))); continue
+        if ma in pg_nghi():
+            loai.append((k["h"], k.get("ten"), "anh Lợi báo off")); continue
         if str(k.get("status") or "").upper().startswith("OFF") and not (ds.get(ma) and str(ds[ma].get("Trạng thái") or "").strip().lower() == "đang làm"):
             loai.append((k["h"], k.get("ten"), k.get("status"))); continue
         if str(k.get("status") or "").lower().startswith("đang làm") or dang_lam(ma, ds, ns):
