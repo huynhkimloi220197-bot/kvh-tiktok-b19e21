@@ -317,3 +317,23 @@ tr.tk-ddout td{color:var(--mute)}
   .bv-av{width:48px;height:48px;font-size:19px}.r1 .bv-av{width:62px;height:62px;font-size:24px}.bv-p b{font-size:14px}.r1 b{font-size:15px}
   .bv-p .sc{font-size:22px}.r1 .sc{font-size:28px}.bv-p .st{display:none}.bv-p .pz{font-size:11px;padding:4px 8px;white-space:nowrap}.bv-p .gl{letter-spacing:.5px;font-size:10px}.bv-crown{font-size:26px;top:-52px}}
 @media(prefers-reduced-motion:reduce){.tk-bv *{animation:none!important;transition:none!important}}
+
+/* Ollie trên Bảng vàng */
+.tk-bv{isolation:isolate}
+.bv-hd{padding-right:120px;min-height:96px}
+.bv-mc{position:absolute;top:8px;right:16px;height:128px;z-index:0;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));animation:bvWave 3.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bvWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg) translateY(-3px)}}
+.bv-hd>*{position:relative;z-index:1}
+.bv-fig{position:relative;height:118px;display:flex;align-items:flex-end;justify-content:center;margin:2px 0 10px}
+.bv-fig:after{content:"";position:absolute;bottom:-4px;left:50%;width:70%;height:14px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:0}
+.bv-fig img{position:relative;z-index:1;max-height:100%;max-width:92%;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.r1 .bv-fig{height:150px}
+.r1 .bv-fig:after{background:radial-gradient(closest-side,rgba(255,197,61,.55),transparent);height:18px}
+.r1 .bv-fig img{animation:bvFloat2 2.8s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,197,61,.45))}
+@keyframes bvFloat2{50%{transform:translateY(-6px)}}
+.bv-r{grid-template-columns:44px 44px minmax(0,1fr) auto}
+.bv-hd-av{width:44px;height:44px;object-fit:contain;border-radius:12px;background:radial-gradient(circle at 50% 40%,#2c2c36,#17171c);padding:3px}
+.bv-r.top10 .bv-hd-av{background:radial-gradient(circle at 50% 40%,#4a3d1a,#1c1810)}
+@media(max-width:620px){.bv-hd{padding-right:78px;min-height:0}.bv-mc{height:92px;top:12px;right:8px}
+  .bv-fig{height:76px}.r1 .bv-fig{height:98px}
+  .bv-r{grid-template-columns:34px 36px minmax(0,1fr) auto;gap:9px;padding:9px 10px}.bv-rk{width:32px;height:32px;font-size:13px}.bv-hd-av{width:36px;height:36px}}

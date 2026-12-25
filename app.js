@@ -724,6 +724,7 @@ function renderDD() {
 }
 /* Bảng vàng: Top PG Đường đua, trình bày kiểu bảng xếp hạng game */
 const BV = {ky: null};
+const ollieSo = (k) => { let x = 0; for (const ch of String(k)) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return x % 7; };   // mỗi PG giữ một Ollie cố định
 const vietTat = (ten) => { const w = (ten || '?').trim().split(/\s+/); return (w[w.length - 1][0] || '?').toUpperCase(); };
 function demSo(e, to) {   // số chạy từ 0 lên điểm thật
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { e.textContent = fNum(to); return; }
@@ -756,7 +757,8 @@ function renderBV() {
   du.slice(0, 3).forEach((r, j) => {
     const c = el('div', 'bv-p r' + (j + 1)); c.append(el('span', 'sh'));
     if (j === 0) c.append(el('span', 'bv-crown', '👑'));
-    c.append(el('span', 'bv-medal', String(j + 1)), el('div', 'bv-av', vietTat(r.ten)));
+    const fg = el('div', 'bv-fig'); const im = document.createElement('img'); im.src = 'img/ollie/top' + (j + 1) + '.webp'; im.alt = ''; im.decoding = 'async'; fg.append(im);
+    c.append(el('span', 'bv-medal', String(j + 1)), fg);
     if (r.giai) c.append(el('span', 'gl', r.giai.toUpperCase()));
     c.append(el('b', '', r.ten), el('span', 'tm', r.sale));
     const sc = el('span', 'sc'); const n = el('span', '', '0'); sc.append(n, el('small', '', 'điểm')); c.append(sc); demSo(n, r.diem);
@@ -774,7 +776,8 @@ function renderBV() {
     const bar = el('div', 'bv-bar'); const bi = el('i'); bi.style.width = Math.max(4, r.diem / top * 100) + '%'; bar.append(bi); nm.append(bar);
     const pt = el('div', 'pt', fNum(r.diem)); const t = truoc[r.ma || r.ten];
     pt.append(k.loai !== 'tuan' || i === 0 ? el('small', '', 'điểm') : !t ? el('small', 'bv-new', '★ mới vào') : t > h ? el('small', 'bv-up', '▲ ' + (t - h)) : t < h ? el('small', 'bv-dn', '▼ ' + (h - t)) : el('small', 'bv-eq', '= giữ hạng'));
-    li.append(el('span', 'bv-rk', String(h)), nm, pt); ls.append(li);
+    const av = document.createElement('img'); av.className = 'bv-hd-av'; av.alt = ''; av.loading = 'lazy'; av.src = 'img/ollie/h' + ollieSo(r.ma || r.ten) + '.webp';
+    li.append(el('span', 'bv-rk', String(h)), av, nm, pt); ls.append(li);
   });
   const con = (k.rows || []).length - du.length;
   set('bv-more', (du.length > 20 ? 'Còn ' + (du.length - 20) + ' PG khác trong bảng. ' : '') + (con ? con + ' PG chưa đủ ' + min + ' video nên chưa lên bảng. Xem chi tiết ở tab 🏁 Đường đua.' : ''));
