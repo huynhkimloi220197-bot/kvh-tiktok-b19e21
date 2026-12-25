@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#000000">
 <title>TikTok PGs Khu vực Huế</title>
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 <div class="tk">
@@ -30,8 +30,7 @@
     <button type="button" data-go="dx" class="tk-dxbtn">Đề xuất xây kênh</button>
     <button type="button" data-go="v20" class="tk-dxbtn">Tiến độ 20 video</button>
     <button type="button" data-go="vor" class="tk-dxbtn">#OPPOHUE + #VOR17</button>
-    <button type="button" data-go="bv" class="tk-bvbtn">🏆 Bảng vàng</button>
-    <button type="button" data-go="dd" class="tk-dxbtn">🏁 Đường đua</button>
+    <button type="button" data-go="bv" class="tk-bvbtn">🏆 Đường đua</button>
     <button type="button" data-go="top">Top PG</button>
     <button type="button" data-go="oppo">Video OPPO</button>
     <button type="button" data-go="nd">Nội dung kênh</button>
@@ -106,29 +105,31 @@
   </section>
 
   <section class="tk-bv" id="bang-vang" data-tab="bv" aria-labelledby="bv-tieu-de">
-    <div class="bv-hd">
-      <div><small class="bv-kicker">ĐƯỜNG ĐUA TIKTOK KV HUẾ</small><h2 id="bv-tieu-de">🏆 Bảng vàng</h2></div>
-      <div class="bv-live"><span class="bv-dot" aria-hidden="true"></span><span id="bv-luc">—</span></div>
-    </div>
     <img class="bv-mc" src="img/ollie/mc.webp" alt="" aria-hidden="true">
-    <div class="bv-seg" id="bv-nguon" role="group" aria-label="Chọn số"></div>
-    <div class="bv-seg" id="bv-ky" role="group" aria-label="Chọn kỳ"></div>
-    <p class="bv-sub" id="bv-sub">—</p>
+    <div class="bv-hd">
+      <small class="bv-kicker">ĐƯỜNG ĐUA TIKTOK KV HUẾ</small>
+      <h2 id="bv-tieu-de">🏆 Bảng vàng</h2>
+      <p class="bv-sub"><span class="bv-dot" aria-hidden="true"></span><span id="bv-sub">—</span></p>
+    </div>
+    <div class="bv-ctl">
+      <div class="bv-seg" id="bv-ky" role="group" aria-label="Chọn kỳ"></div>
+      <select class="bv-sel" id="bv-nguon" aria-label="Chọn tháng"></select>
+      <input class="bv-tim" id="bv-tim" type="search" placeholder="Tìm tên PG hoặc team…" aria-label="Tìm tên PG hoặc team" autocomplete="off">
+    </div>
+    <p class="bv-thu" id="bv-thu" hidden></p>
+    <table class="bv-kpi"><tbody><tr id="bv-kpi"></tr></tbody></table>
     <div class="bv-podium" id="bv-podium"></div>
-    <ol class="bv-list" id="bv-list"></ol>
-    <p class="bv-more" id="bv-more"></p>
-  </section>
-
-  <section class="tk-card tk-v20 tk-dd" id="duong-dua" data-tab="dd">
-    <h2>🏁 Đường đua TikTok KV Huế · tháng <span id="dd-thang">—</span></h2>
-    <p class="tk-sum2" id="dd-sum">—</p>
-    <div class="tk-ddseg" id="dd-nguon" role="group" aria-label="Chọn số"></div>
-    <div class="tk-ddseg" id="dd-ky" role="group" aria-label="Chọn kỳ"></div>
-    <p class="tk-note" id="dd-trang-thai">—</p>
-    <div class="tk-ddwin" id="dd-giai"></div>
-    <div class="tk-scroll"><table><thead><tr><th class="n">Hạng</th><th>PG</th><th>Team Sale</th><th class="n">Video</th><th class="n">View</th><th class="n">Tương tác</th><th class="n">Follower tăng</th><th class="n">Điểm</th><th>Giải</th></tr></thead><tbody id="dd-bang"></tbody></table></div>
-    <details><summary>Cách tính điểm và luật</summary>
-      <ul class="tk-ddluat">
+    <div class="bv-tw"><table class="bv-tb">
+      <thead><tr><th class="c">Hạng</th><th>PG</th><th class="n">Video</th><th class="n">View</th><th class="n md">Tương tác</th><th class="n md">Follower tăng</th><th class="n">Điểm</th><th class="c md">Giải</th></tr></thead>
+      <tbody id="bv-bang"></tbody></table></div>
+    <button type="button" class="bv-them" id="bv-them" hidden></button>
+    <details class="bv-det" id="bv-chua-wrap"><summary id="bv-chua-sum">Chưa đủ điều kiện</summary>
+      <div class="bv-tw"><table class="bv-tb">
+        <thead><tr><th>PG</th><th>Team Sale</th><th class="n">Video</th><th class="n">Còn thiếu</th></tr></thead>
+        <tbody id="bv-chua"></tbody></table></div>
+    </details>
+    <details class="bv-det"><summary>Cách tính điểm và luật</summary>
+      <ul class="bv-luat">
         <li><b>Điểm</b> = 10 điểm mỗi video (video reup 5 điểm) + 1 điểm mỗi 100 view + 1 điểm mỗi 10 tương tác (tim, bình luận, chia sẻ) + 1 điểm mỗi 10 follower tăng thêm.</li>
         <li><b>Video được tính</b>: đăng trong kỳ, nội dung về OPPO, gắn 1 trong 4 hashtag #OPPOMIENTRUNG, #OPPOHUE, #OPPOQUANGTRI, #OPPOQUANGBINH. Không giới hạn số video mỗi ngày.</li>
         <li><b>Điều kiện xét giải</b>: tối thiểu 5 video/tuần, 20 video/tháng.</li>
@@ -250,6 +251,6 @@
     </ul>
   </details>
 </div>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>
