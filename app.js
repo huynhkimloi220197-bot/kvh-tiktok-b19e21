@@ -363,7 +363,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 /* thẻ (tab): mỗi lần chỉ hiện một phần trang */
 let TAB = (location.hash || '').slice(1);
 function showTab(t, push) {
-  const ok = ['tong', 'v20', 'vor', 'dd', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
+  const ok = ['tong', 'v20', 'vor', 'bv', 'dd', 'top', 'oppo', 'nd', 'dx', 'chat', 'ds'];
   if (!ok.includes(t)) t = 'tong';
   TAB = t;
   for (const s of document.querySelectorAll('[data-tab]')) s.hidden = s.dataset.tab !== t || (s.id === 'ket-qua-team' && !S.sale);
@@ -722,6 +722,65 @@ function renderDD() {
   }
   if (!rows.length) tb.append(row([[k.trang_thai === 'chua_toi' ? 'Kỳ này chưa bắt đầu.' : 'Chưa có PG trong phạm vi đang chọn.', '', '']]));
 }
+/* Bảng vàng: Top PG Đường đua, trình bày kiểu bảng xếp hạng game */
+const BV = {ky: null};
+const vietTat = (ten) => { const w = (ten || '?').trim().split(/\s+/); return (w[w.length - 1][0] || '?').toUpperCase(); };
+function demSo(e, to) {   // số chạy từ 0 lên điểm thật
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { e.textContent = fNum(to); return; }
+  const t0 = performance.now(), d = 900;
+  const step = (t) => { const k = Math.min(1, (t - t0) / d); e.textContent = fNum(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function renderBV() {
+  if (!$('bang-vang')) return;
+  const d = DD[DD.nguon] || DD.that || DD.thu;
+  const ng = $('bv-nguon'); ng.replaceChildren();
+  if (!d) { $('bv-podium').replaceChildren(el('p', 'bv-empty', 'Chưa có số Đường đua.')); return; }
+  for (const [k, lab] of [['that', DD.that ? 'Tháng ' + DD.that.thang : null], ['thu', DD.thu ? 'Xem thử tháng ' + DD.thu.thang : null]].filter((x) => x[1])) {
+    const b = el('button', k === DD.nguon ? 'on' : '', lab); b.type = 'button'; b.onclick = () => { DD.nguon = k; BV.ky = null; renderDD(); }; ng.append(b);
+  }
+  const kys = [...d.tuan.map((w) => ({id: 'T' + w.so, lab: 'Tuần ' + w.so, ...w, loai: 'tuan'})), {id: 'TH', lab: 'Cả tháng', ...d.thang_kq, loai: 'thang'}];
+  if (!BV.ky || !kys.some((k) => k.id === BV.ky)) BV.ky = (kys.find((k) => k.loai === 'tuan' && k.trang_thai === 'dang_chay') || [...kys].reverse().find((k) => k.loai === 'tuan' && k.trang_thai !== 'chua_toi') || kys[0]).id;
+  const kb = $('bv-ky'); kb.replaceChildren();
+  for (const k of kys) { const b = el('button', k.id === BV.ky ? 'on' : '', k.lab + (k.trang_thai === 'chot' ? ' ✓' : '')); b.type = 'button'; b.onclick = () => { BV.ky = k.id; renderBV(); }; kb.append(b); }
+  const k = kys.find((x) => x.id === BV.ky), i = kys.indexOf(k);
+  set('bv-luc', d.doc_luc ? 'Cập nhật ' + d.doc_luc.slice(11, 16) + ' · ' + fDay(d.doc_luc) : '—');
+  const min = k.loai === 'tuan' ? d.toi_thieu.tuan : d.toi_thieu.thang;
+  set('bv-sub', (d.xem_thu ? 'Xem thử bằng số tháng ' + d.thang + ', không trao giải. ' : '') + (k.loai === 'tuan' ? 'Tuần ' + k.so + ': ' + fD2(k.tu) + '–' + fD2(k.den) : 'Cả tháng ' + d.thang)
+    + ' · ' + (DD_TT[k.trang_thai] || '') + ' · Xếp hạng PG có từ ' + min + ' video.');
+  const du = (k.rows || []).filter((r) => r.du_dk);
+  // hạng tuần trước để hiện mũi tên lên / xuống
+  const truoc = {}; if (k.loai === 'tuan' && i > 0) (kys[i - 1].rows || []).filter((r) => r.du_dk).forEach((r, j) => { truoc[r.ma || r.ten] = j + 1; });
+  const pod = $('bv-podium'); pod.replaceChildren();
+  if (!du.length) pod.append(el('p', 'bv-empty', k.trang_thai === 'chua_toi' ? 'Kỳ này chưa bắt đầu. Chuẩn bị xuất phát!' : 'Chưa có PG đủ ' + min + ' video.'));
+  du.slice(0, 3).forEach((r, j) => {
+    const c = el('div', 'bv-p r' + (j + 1)); c.append(el('span', 'sh'));
+    if (j === 0) c.append(el('span', 'bv-crown', '👑'));
+    c.append(el('span', 'bv-medal', String(j + 1)), el('div', 'bv-av', vietTat(r.ten)));
+    if (r.giai) c.append(el('span', 'gl', r.giai.toUpperCase()));
+    c.append(el('b', '', r.ten), el('span', 'tm', r.sale));
+    const sc = el('span', 'sc'); const n = el('span', '', '0'); sc.append(n, el('small', '', 'điểm')); c.append(sc); demSo(n, r.diem);
+    const st = el('span', 'st'); st.append(el('span', '', r.video + ' video'), el('span', '', fNum(r.view) + ' view')); c.append(st);
+    if (r.tien) c.append(el('span', 'pz', '🎁 ' + fTien(r.tien)));
+    if (S.sale && r.sale === S.sale) c.style.outline = '2px solid #25f4ee';
+    pod.append(c);
+  });
+  const ls = $('bv-list'); ls.replaceChildren();
+  const top = du[0] ? du[0].diem : 1;
+  du.slice(3, 20).forEach((r, j) => {
+    const h = j + 4, li = el('li', 'bv-r' + (h <= 10 ? ' top10' : '') + (S.sale && r.sale === S.sale ? ' mine' : ''));
+    li.style.animationDelay = (0.5 + j * 0.05) + 's';
+    const nm = el('div', 'nm'); nm.append(el('b', '', r.ten), el('span', '', r.sale + ' · ' + r.video + ' video · ' + fNum(r.view) + ' view'));
+    const bar = el('div', 'bv-bar'); const bi = el('i'); bi.style.width = Math.max(4, r.diem / top * 100) + '%'; bar.append(bi); nm.append(bar);
+    const pt = el('div', 'pt', fNum(r.diem)); const t = truoc[r.ma || r.ten];
+    pt.append(k.loai !== 'tuan' || i === 0 ? el('small', '', 'điểm') : !t ? el('small', 'bv-new', '★ mới vào') : t > h ? el('small', 'bv-up', '▲ ' + (t - h)) : t < h ? el('small', 'bv-dn', '▼ ' + (h - t)) : el('small', 'bv-eq', '= giữ hạng'));
+    li.append(el('span', 'bv-rk', String(h)), nm, pt); ls.append(li);
+  });
+  const con = (k.rows || []).length - du.length;
+  set('bv-more', (du.length > 20 ? 'Còn ' + (du.length - 20) + ' PG khác trong bảng. ' : '') + (con ? con + ' PG chưa đủ ' + min + ' video nên chưa lên bảng. Xem chi tiết ở tab 🏁 Đường đua.' : ''));
+}
+const _renderDD0 = renderDD;
+renderDD = function () { _renderDD0(); renderBV(); };
 $('nut-tai-lai').addEventListener('click', () => loadDD());
 const _render5 = render;
 render = function () { _render5(); renderDD(); showTab(TAB, false); };

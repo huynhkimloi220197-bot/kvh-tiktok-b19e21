@@ -243,3 +243,77 @@ html,body{margin:0;background:#000}
 .tk-ddluat{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:14px;line-height:1.6}.tk-ddluat b{color:var(--ink)}
 tr.tk-ddout td{color:var(--mute)}
 @media(max-width:620px){.tk-ddwin{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Bảng vàng: xếp hạng kiểu game ===== */
+.tk-bvbtn{background:linear-gradient(135deg,#ffd76a,#ff9f1c)!important;color:#1a1200!important}
+.tk-nav button.tk-bvbtn.on{box-shadow:0 0 0 2px #fff,0 0 18px rgba(255,197,61,.6)}
+.tk-bv{position:relative;overflow:hidden;border-radius:22px;padding:22px 22px 18px;margin:16px 0;
+  background:radial-gradient(120% 70% at 50% -10%,rgba(255,197,61,.22),transparent 60%),radial-gradient(80% 50% at 100% 100%,rgba(254,44,85,.12),transparent 60%),#0d0d10;border:1px solid #2b2618}
+.bv-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.bv-kicker{font-size:12px;letter-spacing:3px;color:#d6b25e;font-weight:800}
+.tk-bv h2{font-size:34px;margin:2px 0 0;background:linear-gradient(180deg,#fff6d5,#ffc53d 55%,#c98a12);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.5px}
+.bv-live{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);background:#18181b;border:1px solid #2a2a2a;border-radius:99px;padding:6px 12px;white-space:nowrap}
+.bv-dot{width:8px;height:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 0 rgba(46,230,107,.7);animation:bvPulse 1.8s infinite}
+@keyframes bvPulse{0%{box-shadow:0 0 0 0 rgba(46,230,107,.6)}70%{box-shadow:0 0 0 9px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
+.bv-seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.bv-seg button{font:inherit;font-size:13px;font-weight:800;color:#e4e4e7;background:#18181b;border:1px solid #2a2a2a;border-radius:10px;padding:7px 12px;cursor:pointer;letter-spacing:.2px}
+.bv-seg button.on{color:#1a1200;background:linear-gradient(180deg,#ffe08a,#ffb627);border-color:#ffd76a;box-shadow:0 0 14px rgba(255,197,61,.35)}
+.bv-seg button:focus-visible{outline:2px solid #ffd76a;outline-offset:2px}
+.bv-sub{font-size:13px;color:var(--mute);margin:12px 0 6px}
+/* bục vinh quang */
+.bv-podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:end;gap:14px;margin:72px 0 18px}
+.bv-p{position:relative;border-radius:18px;padding:30px 14px 16px;text-align:center;background:linear-gradient(180deg,#1c1c22,#121216);border:1px solid #2c2c33;
+  animation:bvRise .7s cubic-bezier(.2,.9,.3,1.2) both}
+.bv-p.r1{order:2;padding-top:40px;animation-delay:.25s;border:0;isolation:isolate}
+.bv-p.r2{order:1;animation-delay:.1s}.bv-p.r3{order:3;animation-delay:.4s}
+@keyframes bvRise{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
+/* viền vàng xoay + ánh sáng */
+.bv-p.r1:before{content:"";position:absolute;inset:-2px;border-radius:20px;z-index:-2;background:conic-gradient(from var(--a,0deg),#ffe08a,#ff9f1c,#fff3c4,#c98a12,#ffe08a);animation:bvSpin 4s linear infinite}
+.bv-p.r1:after{content:"";position:absolute;inset:1px;border-radius:17px;z-index:-1;background:radial-gradient(90% 60% at 50% 0%,rgba(255,197,61,.28),transparent 70%),linear-gradient(180deg,#221c0c,#121216)}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes bvSpin{to{--a:360deg}}
+.bv-p.r1{box-shadow:0 0 34px rgba(255,197,61,.35),0 0 80px rgba(255,159,28,.15)}
+.bv-p .sh{position:absolute;inset:0;border-radius:18px;overflow:hidden;pointer-events:none}
+.bv-p.r1 .sh:after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;transform:rotate(20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:bvShine 3.2s ease-in-out infinite 1s}
+@keyframes bvShine{0%{left:-60%}55%,100%{left:130%}}
+.bv-medal{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;color:#1a1200;border:3px solid #0d0d10}
+.r1 .bv-medal{width:54px;height:54px;top:-28px;font-size:22px;background:radial-gradient(circle at 35% 30%,#fff6cf,#ffc53d 45%,#b7790a);box-shadow:0 0 18px rgba(255,197,61,.8)}
+.r2 .bv-medal{background:radial-gradient(circle at 35% 30%,#ffffff,#cfd6df 45%,#7d8794)}
+.r3 .bv-medal{background:radial-gradient(circle at 35% 30%,#ffe2c4,#e0965a 45%,#8a4d1e);color:#1f0e00}
+.bv-crown{position:absolute;top:-62px;left:50%;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 0 10px rgba(255,197,61,.8));animation:bvFloat 2.6s ease-in-out infinite}
+@keyframes bvFloat{50%{transform:translate(-50%,-5px)}}
+.bv-av{width:64px;height:64px;margin:4px auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;background:linear-gradient(135deg,#2a2a33,#3a3a46);border:3px solid #3a3a46}
+.r1 .bv-av{width:84px;height:84px;font-size:32px;border-color:#ffc53d;background:linear-gradient(135deg,#3b2c06,#6b4a07);box-shadow:0 0 22px rgba(255,197,61,.5)}
+.r2 .bv-av{border-color:#cfd6df}.r3 .bv-av{border-color:#e0965a}
+.bv-p b{display:block;font-size:17px;line-height:1.25;color:#fff}
+.r1 b{font-size:20px}
+.bv-p .tm{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+.bv-p .sc{display:block;font-size:30px;font-weight:900;margin-top:10px;font-variant-numeric:tabular-nums;color:#fff}
+.r1 .sc{font-size:40px;background:linear-gradient(180deg,#fff6d5,#ffc53d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bv-p .sc small{font-size:12px;font-weight:700;color:var(--mute);-webkit-text-fill-color:var(--mute);margin-left:3px}
+.bv-p .pz{display:inline-block;margin-top:10px;font-size:13px;font-weight:900;border-radius:99px;padding:5px 12px;color:#1a1200;background:linear-gradient(180deg,#ffe08a,#ffb627)}
+.r2 .pz,.r3 .pz{background:#2a2a33;color:#e4e4e7}
+.bv-p .gl{display:block;font-size:11px;letter-spacing:2px;font-weight:900;color:#d6b25e;margin-bottom:2px}
+.bv-p .st{display:flex;justify-content:center;gap:10px;font-size:11px;color:var(--mute);margin-top:8px}
+/* danh sách hạng 4+ */
+.bv-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.bv-r{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;background:linear-gradient(90deg,#17171c,#131317);border:1px solid #24242b;border-radius:14px;padding:9px 14px;
+  animation:bvIn .45s ease both;transition:transform .15s,border-color .15s}
+.bv-r:hover{transform:translateX(3px);border-color:#4a3d1a}
+@keyframes bvIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.bv-rk{width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#e4e4e7;background:#22222a;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.bv-r.top10 .bv-rk{background:linear-gradient(180deg,#3d3418,#2a2410);color:#ffd76a}
+.bv-r .nm{min-width:0}.bv-r .nm b{display:block;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bv-r .nm span{font-size:12px;color:var(--mute)}
+.bv-bar{height:5px;border-radius:99px;background:#24242b;margin-top:6px;overflow:hidden}.bv-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fe2c55,#ffb627);transform-origin:left;animation:bvGrow .9s ease both}
+@keyframes bvGrow{from{transform:scaleX(0)}}
+.bv-r .pt{text-align:right;font-weight:900;font-size:18px;font-variant-numeric:tabular-nums;color:#fff}
+.bv-r .pt small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
+.bv-up{color:#2ee66b}.bv-dn{color:#fe2c55}.bv-eq{color:#71717a}.bv-new{color:#25f4ee}
+.bv-r.mine{border-color:#25f4ee;box-shadow:inset 3px 0 0 #25f4ee}
+.bv-more{font-size:13px;color:var(--mute);margin:12px 2px 0}
+.bv-empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px 0}
+@media(max-width:620px){.bv-hd{flex-wrap:wrap;align-items:flex-start}.bv-live{font-size:12px;padding:4px 10px}.bv-kicker{letter-spacing:2px}.tk-bv{padding:18px 12px 14px}.tk-bv h2{font-size:28px}.bv-podium{gap:8px}.bv-p{padding:26px 6px 12px}.bv-p.r1{padding-top:34px}
+  .bv-av{width:48px;height:48px;font-size:19px}.r1 .bv-av{width:62px;height:62px;font-size:24px}.bv-p b{font-size:14px}.r1 b{font-size:15px}
+  .bv-p .sc{font-size:22px}.r1 .sc{font-size:28px}.bv-p .st{display:none}.bv-p .pz{font-size:11px;padding:4px 8px;white-space:nowrap}.bv-p .gl{letter-spacing:.5px;font-size:10px}.bv-crown{font-size:26px;top:-52px}}
+@media(prefers-reduced-motion:reduce){.tk-bv *{animation:none!important;transition:none!important}}
