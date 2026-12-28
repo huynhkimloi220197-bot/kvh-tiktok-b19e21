@@ -1525,14 +1525,15 @@
 "sale": "Trương Văn Trọng Nguyên",
 "ma": "26056740",
 "kenh": [
-"@lynh_180903"
+"@lynh_180903",
+"@klynn189.3"
 ],
 "video": 0,
 "reup": 0,
 "view": 0,
 "tt": 0,
 "follow": 0,
-"follow_co": false,
+"follow_co": true,
 "doc_duoc": true,
 "diem_video": 0,
 "diem_view": 0.0,
@@ -1845,6 +1846,31 @@
 "tien": 0
 },
 {
+"ten": "Đặng Thị Khánh Linh",
+"sale": "Trương Văn Trọng Nguyên",
+"ma": "26056740",
+"kenh": [
+"@lynh_180903",
+"@klynn189.3"
+],
+"video": 6,
+"reup": 0,
+"view": 2552,
+"tt": 79,
+"follow": 0,
+"follow_co": true,
+"doc_duoc": true,
+"diem_video": 60,
+"diem_view": 25.5,
+"diem_tt": 7.9,
+"diem_follow": 0.0,
+"diem": 93.4,
+"du_dk": true,
+"hang": 10,
+"giai": null,
+"tien": 0
+},
+{
 "ten": "Nguyễn Thị Luận",
 "sale": "Đặng Hữu Hà",
 "ma": "26015698",
@@ -1864,7 +1890,7 @@
 "diem_follow": 0.9,
 "diem": 88.9,
 "du_dk": true,
-"hang": 10,
+"hang": 11,
 "giai": null,
 "tien": 0
 },
@@ -1888,7 +1914,7 @@
 "diem_follow": 0.0,
 "diem": 84.5,
 "du_dk": true,
-"hang": 11,
+"hang": 12,
 "giai": null,
 "tien": 0
 },
@@ -1912,7 +1938,7 @@
 "diem_follow": 0.0,
 "diem": 74.4,
 "du_dk": true,
-"hang": 12,
+"hang": 13,
 "giai": null,
 "tien": 0
 },
@@ -1936,7 +1962,7 @@
 "diem_follow": 0.0,
 "diem": 73.8,
 "du_dk": true,
-"hang": 13,
+"hang": 14,
 "giai": null,
 "tien": 0
 },
@@ -1960,7 +1986,7 @@
 "diem_follow": 0.0,
 "diem": 67.2,
 "du_dk": true,
-"hang": 14,
+"hang": 15,
 "giai": null,
 "tien": 0
 },
@@ -1984,7 +2010,7 @@
 "diem_follow": 0.2,
 "diem": 62.0,
 "du_dk": true,
-"hang": 15,
+"hang": 16,
 "giai": null,
 "tien": 0
 },
@@ -2007,30 +2033,6 @@
 "diem_tt": 13.8,
 "diem_follow": 0.1,
 "diem": 77.5,
-"du_dk": false,
-"hang": null,
-"giai": null,
-"tien": 0
-},
-{
-"ten": "Đặng Thị Khánh Linh",
-"sale": "Trương Văn Trọng Nguyên",
-"ma": "26056740",
-"kenh": [
-"@lynh_180903"
-],
-"video": 4,
-"reup": 0,
-"view": 2261,
-"tt": 67,
-"follow": 0,
-"follow_co": false,
-"doc_duoc": true,
-"diem_video": 40,
-"diem_view": 22.6,
-"diem_tt": 6.7,
-"diem_follow": 0.0,
-"diem": 69.3,
 "du_dk": false,
 "hang": null,
 "giai": null,
@@ -3394,14 +3396,15 @@
 "sale": "Trương Văn Trọng Nguyên",
 "ma": "26056740",
 "kenh": [
-"@lynh_180903"
+"@lynh_180903",
+"@klynn189.3"
 ],
 "video": 6,
 "reup": 0,
 "view": 4309,
 "tt": 135,
 "follow": 0,
-"follow_co": false,
+"follow_co": true,
 "doc_duoc": true,
 "diem_video": 60,
 "diem_view": 43.1,
@@ -5274,6 +5277,31 @@
 "tien": 0
 },
 {
+"ten": "Đặng Thị Khánh Linh",
+"sale": "Trương Văn Trọng Nguyên",
+"ma": "26056740",
+"kenh": [
+"@lynh_180903",
+"@klynn189.3"
+],
+"video": 14,
+"reup": 12,
+"view": 1007,
+"tt": 30,
+"follow": 0,
+"follow_co": true,
+"doc_duoc": true,
+"diem_video": 80,
+"diem_view": 10.1,
+"diem_tt": 3.0,
+"diem_follow": 0.0,
+"diem": 93.1,
+"du_dk": true,
+"hang": 22,
+"giai": null,
+"tien": 0
+},
+{
 "ten": "Lê Thị Thu Nga",
 "sale": "Dương Thế Toàn",
 "ma": "24030266",
@@ -5293,7 +5321,7 @@
 "diem_follow": 0.1,
 "diem": 90.9,
 "du_dk": true,
-"hang": 22,
+"hang": 23,
 "giai": null,
 "tien": 0
 },
@@ -5317,7 +5345,7 @@
 "diem_follow": 0.5,
 "diem": 88.9,
 "du_dk": true,
-"hang": 23,
+"hang": 24,
 "giai": null,
 "tien": 0
 },
@@ -5341,7 +5369,7 @@
 "diem_follow": 0.0,
 "diem": 87.0,
 "du_dk": true,
-"hang": 24,
+"hang": 25,
 "giai": null,
 "tien": 0
 },
@@ -5365,7 +5393,7 @@
 "diem_follow": 0.2,
 "diem": 80.6,
 "du_dk": true,
-"hang": 25,
+"hang": 26,
 "giai": null,
 "tien": 0
 },
@@ -5389,7 +5417,7 @@
 "diem_follow": 0.3,
 "diem": 78.7,
 "du_dk": true,
-"hang": 26,
+"hang": 27,
 "giai": null,
 "tien": 0
 },
@@ -5413,7 +5441,7 @@
 "diem_follow": 0.0,
 "diem": 77.4,
 "du_dk": true,
-"hang": 27,
+"hang": 28,
 "giai": null,
 "tien": 0
 },
@@ -5437,7 +5465,7 @@
 "diem_follow": 0.0,
 "diem": 76.0,
 "du_dk": true,
-"hang": 28,
+"hang": 29,
 "giai": null,
 "tien": 0
 },
@@ -5461,7 +5489,7 @@
 "diem_follow": 0.2,
 "diem": 75.8,
 "du_dk": true,
-"hang": 29,
+"hang": 30,
 "giai": null,
 "tien": 0
 },
@@ -5485,7 +5513,7 @@
 "diem_follow": 0.0,
 "diem": 75.5,
 "du_dk": true,
-"hang": 30,
+"hang": 31,
 "giai": null,
 "tien": 0
 },
@@ -5509,7 +5537,7 @@
 "diem_follow": 0.0,
 "diem": 73.5,
 "du_dk": true,
-"hang": 31,
+"hang": 32,
 "giai": null,
 "tien": 0
 },
@@ -5533,7 +5561,7 @@
 "diem_follow": 0.0,
 "diem": 73.0,
 "du_dk": true,
-"hang": 32,
+"hang": 33,
 "giai": null,
 "tien": 0
 },
@@ -5557,7 +5585,7 @@
 "diem_follow": 0.0,
 "diem": 72.0,
 "du_dk": true,
-"hang": 33,
+"hang": 34,
 "giai": null,
 "tien": 0
 },
@@ -5581,7 +5609,7 @@
 "diem_follow": 0.0,
 "diem": 71.8,
 "du_dk": true,
-"hang": 34,
+"hang": 35,
 "giai": null,
 "tien": 0
 },
@@ -5606,7 +5634,7 @@
 "diem_follow": 0.0,
 "diem": 71.5,
 "du_dk": true,
-"hang": 35,
+"hang": 36,
 "giai": null,
 "tien": 0
 },
@@ -5630,7 +5658,7 @@
 "diem_follow": 0.2,
 "diem": 71.3,
 "du_dk": true,
-"hang": 36,
+"hang": 37,
 "giai": null,
 "tien": 0
 },
@@ -5654,7 +5682,7 @@
 "diem_follow": 0.2,
 "diem": 70.9,
 "du_dk": true,
-"hang": 37,
+"hang": 38,
 "giai": null,
 "tien": 0
 },
@@ -5678,7 +5706,7 @@
 "diem_follow": 0.1,
 "diem": 70.6,
 "du_dk": true,
-"hang": 38,
+"hang": 39,
 "giai": null,
 "tien": 0
 },
@@ -5702,7 +5730,7 @@
 "diem_follow": 0.0,
 "diem": 69.9,
 "du_dk": true,
-"hang": 39,
+"hang": 40,
 "giai": null,
 "tien": 0
 },
@@ -5726,7 +5754,7 @@
 "diem_follow": 0.0,
 "diem": 69.4,
 "du_dk": true,
-"hang": 40,
+"hang": 41,
 "giai": null,
 "tien": 0
 },
@@ -5750,7 +5778,7 @@
 "diem_follow": 0.1,
 "diem": 65.2,
 "du_dk": true,
-"hang": 41,
+"hang": 42,
 "giai": null,
 "tien": 0
 },
@@ -5774,7 +5802,7 @@
 "diem_follow": 0.1,
 "diem": 60.7,
 "du_dk": true,
-"hang": 42,
+"hang": 43,
 "giai": null,
 "tien": 0
 },
@@ -5798,7 +5826,7 @@
 "diem_follow": 0.6,
 "diem": 60.5,
 "du_dk": true,
-"hang": 43,
+"hang": 44,
 "giai": null,
 "tien": 0
 },
@@ -5822,7 +5850,7 @@
 "diem_follow": 0.0,
 "diem": 60.2,
 "du_dk": true,
-"hang": 44,
+"hang": 45,
 "giai": null,
 "tien": 0
 },
@@ -5846,7 +5874,7 @@
 "diem_follow": 0.1,
 "diem": 45.4,
 "du_dk": true,
-"hang": 45,
+"hang": 46,
 "giai": null,
 "tien": 0
 },
@@ -5870,7 +5898,7 @@
 "diem_follow": 0.1,
 "diem": 31.6,
 "du_dk": true,
-"hang": 46,
+"hang": 47,
 "giai": null,
 "tien": 0
 },
@@ -5893,30 +5921,6 @@
 "diem_tt": 3.0,
 "diem_follow": 0.4,
 "diem": 26.4,
-"du_dk": false,
-"hang": null,
-"giai": null,
-"tien": 0
-},
-{
-"ten": "Đặng Thị Khánh Linh",
-"sale": "Trương Văn Trọng Nguyên",
-"ma": "26056740",
-"kenh": [
-"@lynh_180903"
-],
-"video": 2,
-"reup": 0,
-"view": 190,
-"tt": 17,
-"follow": 0,
-"follow_co": false,
-"doc_duoc": true,
-"diem_video": 20,
-"diem_view": 1.9,
-"diem_tt": 1.7,
-"diem_follow": 0.0,
-"diem": 23.6,
 "du_dk": false,
 "hang": null,
 "giai": null,
@@ -6602,6 +6606,31 @@
 "tien": 0
 },
 {
+"ten": "Đặng Thị Khánh Linh",
+"sale": "Trương Văn Trọng Nguyên",
+"ma": "26056740",
+"kenh": [
+"@lynh_180903",
+"@klynn189.3"
+],
+"video": 26,
+"reup": 12,
+"view": 7868,
+"tt": 244,
+"follow": 0,
+"follow_co": true,
+"doc_duoc": true,
+"diem_video": 200,
+"diem_view": 78.7,
+"diem_tt": 24.4,
+"diem_follow": 0.0,
+"diem": 303.1,
+"du_dk": true,
+"hang": 12,
+"giai": null,
+"tien": 0
+},
+{
 "ten": "Phan Thị Hồng Quyên",
 "sale": "Đặng Hữu Hà",
 "ma": "24051054",
@@ -6621,7 +6650,7 @@
 "diem_follow": 0.0,
 "diem": 282.8,
 "du_dk": true,
-"hang": 12,
+"hang": 13,
 "giai": null,
 "tien": 0
 },
@@ -6645,7 +6674,7 @@
 "diem_follow": 2.4,
 "diem": 281.4,
 "du_dk": true,
-"hang": 13,
+"hang": 14,
 "giai": null,
 "tien": 0
 },
@@ -6669,7 +6698,7 @@
 "diem_follow": 0.8,
 "diem": 279.8,
 "du_dk": true,
-"hang": 14,
+"hang": 15,
 "giai": null,
 "tien": 0
 },
@@ -6693,7 +6722,7 @@
 "diem_follow": 1.0,
 "diem": 245.1,
 "du_dk": true,
-"hang": 15,
+"hang": 16,
 "giai": null,
 "tien": 0
 },
@@ -6717,7 +6746,7 @@
 "diem_follow": 0.0,
 "diem": 242.5,
 "du_dk": true,
-"hang": 16,
+"hang": 17,
 "giai": null,
 "tien": 0
 },
@@ -6741,7 +6770,7 @@
 "diem_follow": 1.0,
 "diem": 235.7,
 "du_dk": true,
-"hang": 17,
+"hang": 18,
 "giai": null,
 "tien": 0
 },
@@ -6765,7 +6794,7 @@
 "diem_follow": 1.2,
 "diem": 232.7,
 "du_dk": true,
-"hang": 18,
+"hang": 19,
 "giai": null,
 "tien": 0
 },
@@ -6789,7 +6818,7 @@
 "diem_follow": 0.0,
 "diem": 231.5,
 "du_dk": true,
-"hang": 19,
+"hang": 20,
 "giai": null,
 "tien": 0
 },
@@ -6813,7 +6842,7 @@
 "diem_follow": 0.6,
 "diem": 198.1,
 "du_dk": true,
-"hang": 20,
+"hang": 21,
 "giai": null,
 "tien": 0
 },
@@ -6837,7 +6866,7 @@
 "diem_follow": 0.2,
 "diem": 184.0,
 "du_dk": true,
-"hang": 21,
+"hang": 22,
 "giai": null,
 "tien": 0
 },
@@ -6861,7 +6890,7 @@
 "diem_follow": 0.6,
 "diem": 174.8,
 "du_dk": true,
-"hang": 22,
+"hang": 23,
 "giai": null,
 "tien": 0
 },
@@ -6885,7 +6914,7 @@
 "diem_follow": 0.1,
 "diem": 149.7,
 "du_dk": true,
-"hang": 23,
+"hang": 24,
 "giai": null,
 "tien": 0
 },
@@ -6932,30 +6961,6 @@
 "diem_tt": 26.3,
 "diem_follow": 0.0,
 "diem": 274.0,
-"du_dk": false,
-"hang": null,
-"giai": null,
-"tien": 0
-},
-{
-"ten": "Đặng Thị Khánh Linh",
-"sale": "Trương Văn Trọng Nguyên",
-"ma": "26056740",
-"kenh": [
-"@lynh_180903"
-],
-"video": 12,
-"reup": 0,
-"view": 6760,
-"tt": 219,
-"follow": 0,
-"follow_co": false,
-"doc_duoc": true,
-"diem_video": 120,
-"diem_view": 67.6,
-"diem_tt": 21.9,
-"diem_follow": 0.0,
-"diem": 209.5,
 "du_dk": false,
 "hang": null,
 "giai": null,
