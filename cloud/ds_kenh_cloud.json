@@ -145,6 +145,14 @@
    "tinh": "Thừa Thiên Huế"
   },
   {
+   "h": "doridung",
+   "ma": "23047849",
+   "ten": "Võ Thị Dung",
+   "sale": "Dương Thế Toàn",
+   "shop": "Mai Huy - Huế - 347 Lý Thánh Tông",
+   "tinh": "Thừa Thiên Huế"
+  },
+  {
    "h": "maihanh2196",
    "ma": "25023298",
    "ten": "Mai Thị Bích Hạnh",
@@ -570,13 +578,6 @@
   }
  ],
  "chua_kenh": [
-  {
-   "Code": "23047849",
-   "Họ và Tên": "Võ Thị Dung",
-   "Sale": "Dương Thế Toàn",
-   "Shop": "Mai Huy - Huế - 347 Lý Thánh Tông",
-   "Tỉnh": "Thừa Thiên Huế"
-  },
   {
    "Code": "26118289",
    "Họ và Tên": "Phan Viết Lưu Khánh",
