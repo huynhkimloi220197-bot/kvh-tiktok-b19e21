@@ -61,14 +61,15 @@
 "sale": "Dương Thế Toàn",
 "ma": "25023298",
 "kenh": [
-"@opposhop.maihuy"
+"@opposhop.maihuy",
+"@maihanh2196"
 ],
 "video": 12,
 "reup": 0,
 "view": 3470,
 "tt": 116,
 "follow": 0,
-"follow_co": false,
+"follow_co": true,
 "doc_duoc": true,
 "diem_video": 120,
 "diem_view": 34.7,
@@ -182,20 +183,21 @@
 "sale": "Ngô Văn Phú",
 "ma": "24092148",
 "kenh": [
-"@opposhop.hongquan"
+"@opposhop.hongquan",
+"@thuytien_1702"
 ],
 "video": 2,
 "reup": 0,
 "view": 5845,
 "tt": 171,
-"follow": 0,
-"follow_co": false,
+"follow": 1,
+"follow_co": true,
 "doc_duoc": true,
 "diem_video": 20,
 "diem_view": 58.5,
 "diem_tt": 17.1,
-"diem_follow": 0.0,
-"diem": 95.6,
+"diem_follow": 0.1,
+"diem": 95.7,
 "du_dk": false,
 "hang": null,
 "giai": null,
@@ -856,14 +858,15 @@
 "sale": "Ngô Văn Phú",
 "ma": "26108097",
 "kenh": [
-"@dienthoaithanhbinh"
+"@dienthoaithanhbinh",
+"@21th.01"
 ],
 "video": 0,
 "reup": 0,
 "view": 0,
 "tt": 0,
 "follow": 0,
-"follow_co": false,
+"follow_co": true,
 "doc_duoc": true,
 "diem_video": 0,
 "diem_view": 0.0,
@@ -1871,6 +1874,31 @@
 "tien": 0
 },
 {
+"ten": "Nguyễn Thị Thủy Tiên",
+"sale": "Ngô Văn Phú",
+"ma": "24092148",
+"kenh": [
+"@opposhop.hongquan",
+"@thuytien_1702"
+],
+"video": 6,
+"reup": 0,
+"view": 2028,
+"tt": 93,
+"follow": 0,
+"follow_co": true,
+"doc_duoc": true,
+"diem_video": 60,
+"diem_view": 20.3,
+"diem_tt": 9.3,
+"diem_follow": 0.0,
+"diem": 89.6,
+"du_dk": true,
+"hang": 11,
+"giai": null,
+"tien": 0
+},
+{
 "ten": "Nguyễn Thị Luận",
 "sale": "Đặng Hữu Hà",
 "ma": "26015698",
@@ -1890,7 +1918,7 @@
 "diem_follow": 0.9,
 "diem": 88.9,
 "du_dk": true,
-"hang": 11,
+"hang": 12,
 "giai": null,
 "tien": 0
 },
@@ -1899,44 +1927,21 @@
 "sale": "Dương Thế Toàn",
 "ma": "25023298",
 "kenh": [
-"@opposhop.maihuy"
+"@opposhop.maihuy",
+"@maihanh2196"
 ],
 "video": 6,
 "reup": 0,
 "view": 1923,
 "tt": 53,
 "follow": 0,
-"follow_co": false,
+"follow_co": true,
 "doc_duoc": true,
 "diem_video": 60,
 "diem_view": 19.2,
 "diem_tt": 5.3,
 "diem_follow": 0.0,
 "diem": 84.5,
-"du_dk": true,
-"hang": 12,
-"giai": null,
-"tien": 0
-},
-{
-"ten": "Nguyễn Thị Thủy Tiên",
-"sale": "Ngô Văn Phú",
-"ma": "24092148",
-"kenh": [
-"@opposhop.hongquan"
-],
-"video": 5,
-"reup": 0,
-"view": 1827,
-"tt": 62,
-"follow": 0,
-"follow_co": false,
-"doc_duoc": true,
-"diem_video": 50,
-"diem_view": 18.3,
-"diem_tt": 6.2,
-"diem_follow": 0.0,
-"diem": 74.5,
 "du_dk": true,
 "hang": 13,
 "giai": null,
@@ -2283,14 +2288,15 @@
 "sale": "Ngô Văn Phú",
 "ma": "26108097",
 "kenh": [
-"@dienthoaithanhbinh"
+"@dienthoaithanhbinh",
+"@21th.01"
 ],
 "video": 1,
 "reup": 0,
 "view": 915,
 "tt": 54,
 "follow": 0,
-"follow_co": false,
+"follow_co": true,
 "doc_duoc": true,
 "diem_video": 10,
 "diem_view": 9.2,
@@ -3252,7 +3258,8 @@
 "sale": "Dương Thế Toàn",
 "ma": "25023298",
 "kenh": [
-"@opposhop.maihuy"
+"@opposhop.maihuy",
+"@maihanh2196"
 ],
 "video": 16,
 "reup": 0,
@@ -3518,7 +3525,8 @@
 "sale": "Ngô Văn Phú",
 "ma": "24092148",
 "kenh": [
-"@opposhop.hongquan"
+"@opposhop.hongquan",
+"@thuytien_1702"
 ],
 "video": 7,
 "reup": 0,
@@ -4264,14 +4272,15 @@
 "sale": "Ngô Văn Phú",
 "ma": "26108097",
 "kenh": [
-"@dienthoaithanhbinh"
+"@dienthoaithanhbinh",
+"@21th.01"
 ],
 "video": 0,
 "reup": 0,
 "view": 0,
 "tt": 0,
 "follow": 0,
-"follow_co": false,
+"follow_co": true,
 "doc_duoc": true,
 "diem_video": 0,
 "diem_view": 0.0,
@@ -4795,6 +4804,31 @@
 "tien": 0
 },
 {
+"ten": "Mai Thị Bích Hạnh",
+"sale": "Dương Thế Toàn",
+"ma": "25023298",
+"kenh": [
+"@opposhop.maihuy",
+"@maihanh2196"
+],
+"video": 20,
+"reup": 12,
+"view": 2823,
+"tt": 56,
+"follow": 4,
+"follow_co": true,
+"doc_duoc": true,
+"diem_video": 140,
+"diem_view": 28.2,
+"diem_tt": 5.6,
+"diem_follow": 0.4,
+"diem": 174.2,
+"du_dk": true,
+"hang": 2,
+"giai": "Đồng Top 2",
+"tien": 0
+},
+{
 "ten": "Nguyễn Thị Luận",
 "sale": "Đặng Hữu Hà",
 "ma": "26015698",
@@ -4814,7 +4848,7 @@
 "diem_follow": 0.7,
 "diem": 164.9,
 "du_dk": true,
-"hang": 2,
+"hang": 3,
 "giai": "Đồng Top 2",
 "tien": 0
 },
@@ -4838,8 +4872,8 @@
 "diem_follow": 0.4,
 "diem": 159.6,
 "du_dk": true,
-"hang": 3,
-"giai": "Đồng Top 2",
+"hang": 4,
+"giai": null,
 "tien": 0
 },
 {
@@ -4862,7 +4896,7 @@
 "diem_follow": 0.3,
 "diem": 157.5,
 "du_dk": true,
-"hang": 4,
+"hang": 5,
 "giai": null,
 "tien": 0
 },
@@ -4887,7 +4921,7 @@
 "diem_follow": 1.9,
 "diem": 157.1,
 "du_dk": true,
-"hang": 5,
+"hang": 6,
 "giai": null,
 "tien": 0
 },
@@ -4911,7 +4945,7 @@
 "diem_follow": 0.6,
 "diem": 155.9,
 "du_dk": true,
-"hang": 6,
+"hang": 7,
 "giai": null,
 "tien": 0
 },
@@ -4935,7 +4969,7 @@
 "diem_follow": 0.0,
 "diem": 150.2,
 "du_dk": true,
-"hang": 7,
+"hang": 8,
 "giai": null,
 "tien": 0
 },
@@ -4959,7 +4993,7 @@
 "diem_follow": 0.1,
 "diem": 149.7,
 "du_dk": true,
-"hang": 8,
+"hang": 9,
 "giai": null,
 "tien": 0
 },
@@ -4983,7 +5017,7 @@
 "diem_follow": 0.1,
 "diem": 145.3,
 "du_dk": true,
-"hang": 9,
+"hang": 10,
 "giai": null,
 "tien": 0
 },
@@ -5007,7 +5041,7 @@
 "diem_follow": 0.7,
 "diem": 143.6,
 "du_dk": true,
-"hang": 10,
+"hang": 11,
 "giai": null,
 "tien": 0
 },
@@ -5031,7 +5065,7 @@
 "diem_follow": 0.3,
 "diem": 142.1,
 "du_dk": true,
-"hang": 11,
+"hang": 12,
 "giai": null,
 "tien": 0
 },
@@ -5055,7 +5089,7 @@
 "diem_follow": 0.5,
 "diem": 139.2,
 "du_dk": true,
-"hang": 12,
+"hang": 13,
 "giai": null,
 "tien": 0
 },
@@ -5079,7 +5113,7 @@
 "diem_follow": 0.0,
 "diem": 130.1,
 "du_dk": true,
-"hang": 13,
+"hang": 14,
 "giai": null,
 "tien": 0
 },
@@ -5103,7 +5137,7 @@
 "diem_follow": 0.6,
 "diem": 127.1,
 "du_dk": true,
-"hang": 14,
+"hang": 15,
 "giai": null,
 "tien": 0
 },
@@ -5127,7 +5161,7 @@
 "diem_follow": 4.1,
 "diem": 123.4,
 "du_dk": true,
-"hang": 15,
+"hang": 16,
 "giai": null,
 "tien": 0
 },
@@ -5151,7 +5185,7 @@
 "diem_follow": 0.0,
 "diem": 116.9,
 "du_dk": true,
-"hang": 16,
+"hang": 17,
 "giai": null,
 "tien": 0
 },
@@ -5175,7 +5209,7 @@
 "diem_follow": 0.6,
 "diem": 115.5,
 "du_dk": true,
-"hang": 17,
+"hang": 18,
 "giai": null,
 "tien": 0
 },
@@ -5197,30 +5231,6 @@
 "diem_view": 13.8,
 "diem_tt": 1.1,
 "diem_follow": 0.5,
-"diem": 115.4,
-"du_dk": true,
-"hang": 18,
-"giai": null,
-"tien": 0
-},
-{
-"ten": "Mai Thị Bích Hạnh",
-"sale": "Dương Thế Toàn",
-"ma": "25023298",
-"kenh": [
-"@opposhop.maihuy"
-],
-"video": 10,
-"reup": 2,
-"view": 2002,
-"tt": 50,
-"follow": 4,
-"follow_co": true,
-"doc_duoc": true,
-"diem_video": 90,
-"diem_view": 20.0,
-"diem_tt": 5.0,
-"diem_follow": 0.4,
 "diem": 115.4,
 "du_dk": true,
 "hang": 19,
@@ -5426,7 +5436,8 @@
 "sale": "Ngô Văn Phú",
 "ma": "26108097",
 "kenh": [
-"@dienthoaithanhbinh"
+"@dienthoaithanhbinh",
+"@21th.01"
 ],
 "video": 11,
 "reup": 11,
@@ -5442,6 +5453,31 @@
 "diem": 88.6,
 "du_dk": true,
 "hang": 28,
+"giai": null,
+"tien": 0
+},
+{
+"ten": "Nguyễn Thị Thủy Tiên",
+"sale": "Ngô Văn Phú",
+"ma": "24092148",
+"kenh": [
+"@opposhop.hongquan",
+"@thuytien_1702"
+],
+"video": 13,
+"reup": 11,
+"view": 1136,
+"tt": 8,
+"follow": 7,
+"follow_co": true,
+"doc_duoc": true,
+"diem_video": 75,
+"diem_view": 11.4,
+"diem_tt": 0.8,
+"diem_follow": 0.7,
+"diem": 87.9,
+"du_dk": true,
+"hang": 29,
 "giai": null,
 "tien": 0
 },
@@ -5465,7 +5501,7 @@
 "diem_follow": 0.0,
 "diem": 87.1,
 "du_dk": true,
-"hang": 29,
+"hang": 30,
 "giai": null,
 "tien": 0
 },
@@ -5489,7 +5525,7 @@
 "diem_follow": 0.0,
 "diem": 77.7,
 "du_dk": true,
-"hang": 30,
+"hang": 31,
 "giai": null,
 "tien": 0
 },
@@ -5513,7 +5549,7 @@
 "diem_follow": 0.2,
 "diem": 76.4,
 "du_dk": true,
-"hang": 31,
+"hang": 32,
 "giai": null,
 "tien": 0
 },
@@ -5537,7 +5573,7 @@
 "diem_follow": 0.1,
 "diem": 76.2,
 "du_dk": true,
-"hang": 32,
+"hang": 33,
 "giai": null,
 "tien": 0
 },
@@ -5561,7 +5597,7 @@
 "diem_follow": 0.0,
 "diem": 76.1,
 "du_dk": true,
-"hang": 33,
+"hang": 34,
 "giai": null,
 "tien": 0
 },
@@ -5585,7 +5621,7 @@
 "diem_follow": 0.0,
 "diem": 75.6,
 "du_dk": true,
-"hang": 34,
+"hang": 35,
 "giai": null,
 "tien": 0
 },
@@ -5609,7 +5645,7 @@
 "diem_follow": 0.0,
 "diem": 73.6,
 "du_dk": true,
-"hang": 35,
+"hang": 36,
 "giai": null,
 "tien": 0
 },
@@ -5633,7 +5669,7 @@
 "diem_follow": 0.0,
 "diem": 73.5,
 "du_dk": true,
-"hang": 36,
+"hang": 37,
 "giai": null,
 "tien": 0
 },
@@ -5657,7 +5693,7 @@
 "diem_follow": 0.1,
 "diem": 72.3,
 "du_dk": true,
-"hang": 37,
+"hang": 38,
 "giai": null,
 "tien": 0
 },
@@ -5681,7 +5717,7 @@
 "diem_follow": 0.0,
 "diem": 72.0,
 "du_dk": true,
-"hang": 38,
+"hang": 39,
 "giai": null,
 "tien": 0
 },
@@ -5705,7 +5741,7 @@
 "diem_follow": 0.0,
 "diem": 71.8,
 "du_dk": true,
-"hang": 39,
+"hang": 40,
 "giai": null,
 "tien": 0
 },
@@ -5730,7 +5766,7 @@
 "diem_follow": 0.0,
 "diem": 71.5,
 "du_dk": true,
-"hang": 40,
+"hang": 41,
 "giai": null,
 "tien": 0
 },
@@ -5754,7 +5790,7 @@
 "diem_follow": 0.2,
 "diem": 71.3,
 "du_dk": true,
-"hang": 41,
+"hang": 42,
 "giai": null,
 "tien": 0
 },
@@ -5778,7 +5814,7 @@
 "diem_follow": 0.2,
 "diem": 70.9,
 "du_dk": true,
-"hang": 42,
+"hang": 43,
 "giai": null,
 "tien": 0
 },
@@ -5802,7 +5838,7 @@
 "diem_follow": 0.1,
 "diem": 70.7,
 "du_dk": true,
-"hang": 43,
+"hang": 44,
 "giai": null,
 "tien": 0
 },
@@ -5826,7 +5862,7 @@
 "diem_follow": 0.0,
 "diem": 69.9,
 "du_dk": true,
-"hang": 44,
+"hang": 45,
 "giai": null,
 "tien": 0
 },
@@ -5850,7 +5886,7 @@
 "diem_follow": 0.0,
 "diem": 69.5,
 "du_dk": true,
-"hang": 45,
+"hang": 46,
 "giai": null,
 "tien": 0
 },
@@ -5874,7 +5910,7 @@
 "diem_follow": 0.0,
 "diem": 60.3,
 "du_dk": true,
-"hang": 46,
+"hang": 47,
 "giai": null,
 "tien": 0
 },
@@ -5898,7 +5934,7 @@
 "diem_follow": 0.1,
 "diem": 59.9,
 "du_dk": true,
-"hang": 47,
+"hang": 48,
 "giai": null,
 "tien": 0
 },
@@ -5922,7 +5958,7 @@
 "diem_follow": 0.1,
 "diem": 45.5,
 "du_dk": true,
-"hang": 48,
+"hang": 49,
 "giai": null,
 "tien": 0
 },
@@ -5969,30 +6005,6 @@
 "diem_tt": 0.6,
 "diem_follow": 0.9,
 "diem": 23.9,
-"du_dk": false,
-"hang": null,
-"giai": null,
-"tien": 0
-},
-{
-"ten": "Nguyễn Thị Thủy Tiên",
-"sale": "Ngô Văn Phú",
-"ma": "24092148",
-"kenh": [
-"@opposhop.hongquan"
-],
-"video": 2,
-"reup": 0,
-"view": 155,
-"tt": 0,
-"follow": 7,
-"follow_co": true,
-"doc_duoc": true,
-"diem_video": 20,
-"diem_view": 1.6,
-"diem_tt": 0.0,
-"diem_follow": 0.7,
-"diem": 22.2,
 "du_dk": false,
 "hang": null,
 "giai": null,
@@ -6393,20 +6405,21 @@
 "sale": "Dương Thế Toàn",
 "ma": "25023298",
 "kenh": [
-"@opposhop.maihuy"
+"@opposhop.maihuy",
+"@maihanh2196"
 ],
-"video": 44,
-"reup": 2,
-"view": 11035,
-"tt": 331,
+"video": 54,
+"reup": 12,
+"view": 11856,
+"tt": 337,
 "follow": 0,
-"follow_co": false,
+"follow_co": true,
 "doc_duoc": true,
-"diem_video": 430,
-"diem_view": 110.3,
-"diem_tt": 33.1,
+"diem_video": 480,
+"diem_view": 118.6,
+"diem_tt": 33.7,
 "diem_follow": 0.0,
-"diem": 573.5,
+"diem": 632.3,
 "du_dk": true,
 "hang": 3,
 "giai": "Giải Ba",
@@ -6557,6 +6570,31 @@
 "tien": 0
 },
 {
+"ten": "Nguyễn Thị Thủy Tiên",
+"sale": "Ngô Văn Phú",
+"ma": "24092148",
+"kenh": [
+"@opposhop.hongquan",
+"@thuytien_1702"
+],
+"video": 28,
+"reup": 11,
+"view": 10106,
+"tt": 303,
+"follow": 1,
+"follow_co": true,
+"doc_duoc": true,
+"diem_video": 225,
+"diem_view": 101.1,
+"diem_tt": 30.3,
+"diem_follow": 0.1,
+"diem": 356.5,
+"du_dk": true,
+"hang": 10,
+"giai": null,
+"tien": 0
+},
+{
 "ten": "Lê Thị Lan",
 "sale": "Đặng Hữu Hà",
 "ma": "15070054",
@@ -6577,7 +6615,7 @@
 "diem_follow": 6.3,
 "diem": 354.1,
 "du_dk": true,
-"hang": 10,
+"hang": 11,
 "giai": null,
 "tien": 0
 },
@@ -6601,7 +6639,7 @@
 "diem_follow": 0.6,
 "diem": 345.5,
 "du_dk": true,
-"hang": 11,
+"hang": 12,
 "giai": null,
 "tien": 0
 },
@@ -6625,7 +6663,7 @@
 "diem_follow": 1.1,
 "diem": 330.4,
 "du_dk": true,
-"hang": 12,
+"hang": 13,
 "giai": null,
 "tien": 0
 },
@@ -6649,7 +6687,7 @@
 "diem_follow": 0.0,
 "diem": 315.9,
 "du_dk": true,
-"hang": 13,
+"hang": 14,
 "giai": null,
 "tien": 0
 },
@@ -6674,7 +6712,7 @@
 "diem_follow": 0.0,
 "diem": 309.3,
 "du_dk": true,
-"hang": 14,
+"hang": 15,
 "giai": null,
 "tien": 0
 },
@@ -6698,7 +6736,7 @@
 "diem_follow": 2.6,
 "diem": 282.8,
 "du_dk": true,
-"hang": 15,
+"hang": 16,
 "giai": null,
 "tien": 0
 },
@@ -6722,7 +6760,7 @@
 "diem_follow": 0.8,
 "diem": 280.1,
 "du_dk": true,
-"hang": 16,
+"hang": 17,
 "giai": null,
 "tien": 0
 },
@@ -6746,7 +6784,7 @@
 "diem_follow": 1.1,
 "diem": 270.2,
 "du_dk": true,
-"hang": 17,
+"hang": 18,
 "giai": null,
 "tien": 0
 },
@@ -6770,7 +6808,7 @@
 "diem_follow": 1.0,
 "diem": 245.3,
 "du_dk": true,
-"hang": 18,
+"hang": 19,
 "giai": null,
 "tien": 0
 },
@@ -6794,7 +6832,7 @@
 "diem_follow": 0.0,
 "diem": 242.7,
 "du_dk": true,
-"hang": 19,
+"hang": 20,
 "giai": null,
 "tien": 0
 },
@@ -6818,7 +6856,7 @@
 "diem_follow": 1.2,
 "diem": 232.9,
 "du_dk": true,
-"hang": 20,
+"hang": 21,
 "giai": null,
 "tien": 0
 },
@@ -6842,7 +6880,7 @@
 "diem_follow": 0.0,
 "diem": 231.7,
 "du_dk": true,
-"hang": 21,
+"hang": 22,
 "giai": null,
 "tien": 0
 },
@@ -6866,7 +6904,7 @@
 "diem_follow": 0.6,
 "diem": 198.1,
 "du_dk": true,
-"hang": 22,
+"hang": 23,
 "giai": null,
 "tien": 0
 },
@@ -6890,7 +6928,7 @@
 "diem_follow": 0.2,
 "diem": 184.0,
 "du_dk": true,
-"hang": 23,
+"hang": 24,
 "giai": null,
 "tien": 0
 },
@@ -6914,7 +6952,7 @@
 "diem_follow": 0.6,
 "diem": 174.8,
 "du_dk": true,
-"hang": 24,
+"hang": 25,
 "giai": null,
 "tien": 0
 },
@@ -6938,31 +6976,7 @@
 "diem_follow": 0.1,
 "diem": 149.7,
 "du_dk": true,
-"hang": 25,
-"giai": null,
-"tien": 0
-},
-{
-"ten": "Nguyễn Thị Thủy Tiên",
-"sale": "Ngô Văn Phú",
-"ma": "24092148",
-"kenh": [
-"@opposhop.hongquan"
-],
-"video": 16,
-"reup": 0,
-"view": 8924,
-"tt": 264,
-"follow": 0,
-"follow_co": false,
-"doc_duoc": true,
-"diem_video": 160,
-"diem_view": 89.2,
-"diem_tt": 26.4,
-"diem_follow": 0.0,
-"diem": 275.6,
-"du_dk": false,
-"hang": null,
+"hang": 26,
 "giai": null,
 "tien": 0
 },
@@ -7236,14 +7250,15 @@
 "sale": "Ngô Văn Phú",
 "ma": "26108097",
 "kenh": [
-"@dienthoaithanhbinh"
+"@dienthoaithanhbinh",
+"@21th.01"
 ],
 "video": 12,
 "reup": 11,
 "view": 3620,
 "tt": 117,
 "follow": 0,
-"follow_co": false,
+"follow_co": true,
 "doc_duoc": true,
 "diem_video": 65,
 "diem_view": 36.2,
